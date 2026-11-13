@@ -97,7 +97,7 @@ export const ARCHIVE_BUILDS: BuildSummary[] = [
     capacityMax: 70,
     imageUrl: `${CDN_BASE}/KhoraPrime.png`,
     helminthSkill: 'Spectrorphe (Slot 3 - Spectrosiphon)',
-    exilusMod: 'Enemy Radar',
+    exilusMod: 'Cunning Drift',
     auraMod: 'Brief Respite / Steel Charge',
     platYieldPerHour: '~150 Platino / Ora',
     primarySynergy: 'Venari Bodyguard + Smeeta Kavat / Chesa Kubrow',
@@ -108,7 +108,7 @@ export const ARCHIVE_BUILDS: BuildSummary[] = [
       'Accumulating Whipclaw',
       'Overextended',
       'Streamline',
-      'Brief Respite',
+      'Augur Reach',
       'Stretch',
       'Primed Continuity',
       'Equilibrium',
@@ -119,11 +119,11 @@ export const ARCHIVE_BUILDS: BuildSummary[] = [
     stats: {
       duration: 100,
       efficiency: 160,
-      range: 235,
+      range: 280,
       strength: 130,
     },
     whyItWorks:
-      'Il raggio al 235% con Overextended copre interi corridoi bloccando tutti i nemici nella Strangledome. Pilfering Strangledome garantisce +65% probabilità di drop extra su ogni uccisione.',
+      'Il raggio al 280% con Overextended, Stretch, Augur Reach e Cunning Drift copre interi corridoi bloccando tutti i nemici nella Strangledome. Pilfering Strangledome garantisce +65% probabilità di drop extra su ogni uccisione.',
     howItWorks: [
       'Posizionati in una stanza chiusa con pochi accessi (dead-end tile) per concentrare gli spawn.',
       'Lancia Strangledome (4) e attiva Spectrosiphon (3) sui nemici intrappolati per generare sfere di energia infinite.',

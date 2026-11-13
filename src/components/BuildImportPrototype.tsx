@@ -21,7 +21,10 @@ import {
   Printer
 } from 'lucide-react';
 import { WarframeModCard } from './WarframeModCard';
-import { ModItem, CDN_ITEM_ICONS } from '../data/warframeData';
+import { ModItem, CDN_ITEM_ICONS, CDN_BASE } from '../data/warframeData';
+import { resolveModItem } from '../utils/modResolver';
+import { BuildSummary } from '../utils/buildCatalog';
+import { BuildPrintDossier } from './BuildPrintDossier';
 
 // Mock preset builds to simulate parsing different URLs and formats
 interface MockParsedBuild {
@@ -79,130 +82,17 @@ const PRESET_BUILDS: Record<string, MockParsedBuild> = {
     synergyNote:
       'Massimizza il raggio della cupola (Strangledome) mantenendo alta l\'efficienza per spam continuo. Il potenziamento Pilfering garantisce +65% di drop risorse aggiuntive dai nemici intrappolati senza richiedere alcun Forma.',
     marketCostEstimate: '~35-45 Platini totali (tutte mod base scambiabili)',
-    aura: {
-      id: 'mock-khora-aura',
-      name: 'Brief Respite',
-      drain: -14,
-      polarity: 'vazarin',
-      rarity: 'rare',
-      imageUrl: 'https://static.wikia.nocookie.net/warframe/images/6/69/BriefRespiteMod.png',
-      rank: 5,
-      maxRank: 5,
-      description: 'Converte il 150% dell\'energia spesa per le abilità in Scudi mentre i sovrasscudi sono inattivi.',
-      isAura: true,
-      compatibility: 'WARFRAME'
-    },
-    exilus: {
-      id: 'mock-khora-exilus',
-      name: 'Cunning Drift',
-      drain: 9,
-      polarity: 'madurai',
-      rarity: 'rare',
-      imageUrl: 'https://static.wikia.nocookie.net/warframe/images/c/c8/CunningDriftMod.png',
-      rank: 5,
-      maxRank: 5,
-      description: '+12% Portata Abilità, +12% Efficacia Scivolata, -30% Attrito.',
-      isExilus: true,
-      compatibility: 'WARFRAME'
-    },
+    aura: resolveModItem('Brief Respite', { isAura: true, slotIndex: 0 }),
+    exilus: resolveModItem('Cunning Drift', { isExilus: true, slotIndex: 1 }),
     mainMods: [
-      {
-        id: 'mock-khora-1',
-        name: 'Pilfering Strangledome',
-        drain: 9,
-        polarity: 'zenurik',
-        rarity: 'augment',
-        isAugment: true,
-        imageUrl: 'https://static.wikia.nocookie.net/warframe/images/b/b8/PilferingStrangledomeMod.png',
-        rank: 3,
-        maxRank: 3,
-        description: 'Augment Strangledome: I nemici intrappolati hanno il 65% di probabilità di rilasciare bottino aggiuntivo.',
-        compatibility: 'WARFRAME'
-      },
-      {
-        id: 'mock-khora-2',
-        name: 'Overextended',
-        drain: 11,
-        polarity: 'vazarin',
-        rarity: 'rare',
-        imageUrl: 'https://static.wikia.nocookie.net/warframe/images/7/75/OverextendedMod.png',
-        rank: 5,
-        maxRank: 5,
-        description: '+90% Portata Abilità, -60% Potenza Abilità.',
-        compatibility: 'WARFRAME'
-      },
-      {
-        id: 'mock-khora-3',
-        name: 'Stretch',
-        drain: 9,
-        polarity: 'naramon',
-        rarity: 'uncommon',
-        imageUrl: 'https://static.wikia.nocookie.net/warframe/images/a/a2/StretchMod.png',
-        rank: 5,
-        maxRank: 5,
-        description: '+45% Portata Abilità.',
-        compatibility: 'WARFRAME'
-      },
-      {
-        id: 'mock-khora-4',
-        name: 'Streamline',
-        drain: 9,
-        polarity: 'naramon',
-        rarity: 'rare',
-        imageUrl: 'https://static.wikia.nocookie.net/warframe/images/b/ba/StreamlineMod.png',
-        rank: 5,
-        maxRank: 5,
-        description: '+30% Efficienza Abilità.',
-        compatibility: 'WARFRAME'
-      },
-      {
-        id: 'mock-khora-5',
-        name: 'Fleeting Expertise',
-        drain: 11,
-        polarity: 'naramon',
-        rarity: 'rare',
-        imageUrl: 'https://static.wikia.nocookie.net/warframe/images/1/14/FleetingExpertiseMod.png',
-        rank: 5,
-        maxRank: 5,
-        description: '+60% Efficienza Abilità, -60% Durata Abilità.',
-        compatibility: 'WARFRAME'
-      },
-      {
-        id: 'mock-khora-6',
-        name: 'Continuity',
-        drain: 9,
-        polarity: 'madurai',
-        rarity: 'rare',
-        imageUrl: 'https://static.wikia.nocookie.net/warframe/images/2/23/ContinuityMod.png',
-        rank: 5,
-        maxRank: 5,
-        description: '+30% Durata Abilità.',
-        compatibility: 'WARFRAME'
-      },
-      {
-        id: 'mock-khora-7',
-        name: 'Flow',
-        drain: 9,
-        polarity: 'naramon',
-        rarity: 'rare',
-        imageUrl: 'https://static.wikia.nocookie.net/warframe/images/7/79/FlowMod.png',
-        rank: 5,
-        maxRank: 5,
-        description: '+150% Energia Massima.',
-        compatibility: 'WARFRAME'
-      },
-      {
-        id: 'mock-khora-8',
-        name: 'Augur Reach',
-        drain: 7,
-        polarity: 'naramon',
-        rarity: 'common',
-        imageUrl: 'https://static.wikia.nocookie.net/warframe/images/f/f9/AugurReachMod.png',
-        rank: 5,
-        maxRank: 5,
-        description: '+30% Portata Abilità. 40% di energia spesa per abilità convertita in scudi.',
-        compatibility: 'WARFRAME'
-      }
+      resolveModItem('Pilfering Strangledome', { slotIndex: 2 }),
+      resolveModItem('Overextended', { slotIndex: 3 }),
+      resolveModItem('Stretch', { slotIndex: 4 }),
+      resolveModItem('Streamline', { slotIndex: 5 }),
+      resolveModItem('Fleeting Expertise', { slotIndex: 6 }),
+      resolveModItem('Continuity', { slotIndex: 7 }),
+      resolveModItem('Flow', { slotIndex: 8 }),
+      resolveModItem('Augur Reach', { slotIndex: 9 }),
     ]
   },
   saryn: {
@@ -230,129 +120,17 @@ const PRESET_BUILDS: Record<string, MockParsedBuild> = {
     synergyNote:
       'Configurazione ad altissima portata per diffondere le spore attraverso intere mappe di ESO in pochi secondi. 1 solo Forma Vazarin sull\'Aura basta per montare l\'intero assetto.',
     marketCostEstimate: '~40 Platini',
-    aura: {
-      id: 'mock-saryn-aura',
-      name: 'Corrosive Projection',
-      drain: -14,
-      polarity: 'naramon',
-      rarity: 'rare',
-      imageUrl: 'https://static.wikia.nocookie.net/warframe/images/e/e5/CorrosiveProjectionMod.png',
-      rank: 5,
-      maxRank: 5,
-      description: '-18% Armatura Nemica per tutti i membri della squadra.',
-      isAura: true,
-      compatibility: 'WARFRAME'
-    },
-    exilus: {
-      id: 'mock-saryn-exilus',
-      name: 'Handspring',
-      drain: 9,
-      polarity: 'naramon',
-      rarity: 'rare',
-      imageUrl: 'https://static.wikia.nocookie.net/warframe/images/3/30/HandspringMod.png',
-      rank: 5,
-      maxRank: 5,
-      description: '+160% Velocità di Recupero dagli atterramenti.',
-      isExilus: true,
-      compatibility: 'WARFRAME'
-    },
+    aura: resolveModItem('Corrosive Projection', { isAura: true, slotIndex: 10 }),
+    exilus: resolveModItem('Handspring', { isExilus: true, slotIndex: 11 }),
     mainMods: [
-      {
-        id: 'mock-saryn-1',
-        name: 'Overextended',
-        drain: 11,
-        polarity: 'vazarin',
-        rarity: 'rare',
-        imageUrl: 'https://static.wikia.nocookie.net/warframe/images/7/75/OverextendedMod.png',
-        rank: 5,
-        maxRank: 5,
-        description: '+90% Portata Abilità, -60% Potenza Abilità.',
-        compatibility: 'WARFRAME'
-      },
-      {
-        id: 'mock-saryn-2',
-        name: 'Stretch',
-        drain: 9,
-        polarity: 'naramon',
-        rarity: 'uncommon',
-        imageUrl: 'https://static.wikia.nocookie.net/warframe/images/a/a2/StretchMod.png',
-        rank: 5,
-        maxRank: 5,
-        description: '+45% Portata Abilità.',
-        compatibility: 'WARFRAME'
-      },
-      {
-        id: 'mock-saryn-3',
-        name: 'Intensify',
-        drain: 11,
-        polarity: 'madurai',
-        rarity: 'rare',
-        imageUrl: 'https://static.wikia.nocookie.net/warframe/images/6/64/IntensifyMod.png',
-        rank: 5,
-        maxRank: 5,
-        description: '+30% Potenza Abilità.',
-        compatibility: 'WARFRAME'
-      },
-      {
-        id: 'mock-saryn-4',
-        name: 'Streamline',
-        drain: 9,
-        polarity: 'naramon',
-        rarity: 'rare',
-        imageUrl: 'https://static.wikia.nocookie.net/warframe/images/b/ba/StreamlineMod.png',
-        rank: 5,
-        maxRank: 5,
-        description: '+30% Efficienza Abilità.',
-        compatibility: 'WARFRAME'
-      },
-      {
-        id: 'mock-saryn-5',
-        name: 'Augur Reach',
-        drain: 7,
-        polarity: 'naramon',
-        rarity: 'common',
-        imageUrl: 'https://static.wikia.nocookie.net/warframe/images/f/f9/AugurReachMod.png',
-        rank: 5,
-        maxRank: 5,
-        description: '+30% Portata Abilità.',
-        compatibility: 'WARFRAME'
-      },
-      {
-        id: 'mock-saryn-6',
-        name: 'Vitality',
-        drain: 12,
-        polarity: 'vazarin',
-        rarity: 'common',
-        imageUrl: 'https://static.wikia.nocookie.net/warframe/images/8/87/VitalityMod.png',
-        rank: 10,
-        maxRank: 10,
-        description: '+440% Salute Massima.',
-        compatibility: 'WARFRAME'
-      },
-      {
-        id: 'mock-saryn-7',
-        name: 'Flow',
-        drain: 9,
-        polarity: 'naramon',
-        rarity: 'rare',
-        imageUrl: 'https://static.wikia.nocookie.net/warframe/images/7/79/FlowMod.png',
-        rank: 5,
-        maxRank: 5,
-        description: '+150% Energia Massima.',
-        compatibility: 'WARFRAME'
-      },
-      {
-        id: 'mock-saryn-8',
-        name: 'Continuity',
-        drain: 9,
-        polarity: 'madurai',
-        rarity: 'rare',
-        imageUrl: 'https://static.wikia.nocookie.net/warframe/images/2/23/ContinuityMod.png',
-        rank: 5,
-        maxRank: 5,
-        description: '+30% Durata Abilità.',
-        compatibility: 'WARFRAME'
-      }
+      resolveModItem('Overextended', { slotIndex: 12 }),
+      resolveModItem('Stretch', { slotIndex: 13 }),
+      resolveModItem('Intensify', { slotIndex: 14 }),
+      resolveModItem('Streamline', { slotIndex: 15 }),
+      resolveModItem('Augur Reach', { slotIndex: 16 }),
+      resolveModItem('Vitality', { slotIndex: 17 }),
+      resolveModItem('Flow', { slotIndex: 18 }),
+      resolveModItem('Continuity', { slotIndex: 19 }),
     ]
   },
   wukong: {
@@ -380,132 +158,58 @@ const PRESET_BUILDS: Record<string, MockParsedBuild> = {
     synergyNote:
       'Cloud Walker attraversa le barriere laser di spionaggio senza far scattare allarmi e ricarica tutta la salute. Questa configurazione a 0 Forma massimizza durata e velocità per run sotto i 90 secondi.',
     marketCostEstimate: '~25-30 Platini',
-    aura: {
-      id: 'mock-wukong-aura',
-      name: 'Sprint Boost',
-      drain: -14,
-      polarity: 'naramon',
-      rarity: 'rare',
-      imageUrl: 'https://static.wikia.nocookie.net/warframe/images/4/4e/SprintBoostMod.png',
-      rank: 5,
-      maxRank: 5,
-      description: '+15% Velocità di Scatto per l\'intera squadra.',
-      isAura: true,
-      compatibility: 'WARFRAME'
-    },
-    exilus: {
-      id: 'mock-wukong-exilus',
-      name: 'Rush',
-      drain: 9,
-      polarity: 'naramon',
-      rarity: 'uncommon',
-      imageUrl: 'https://static.wikia.nocookie.net/warframe/images/7/75/RushMod.png',
-      rank: 5,
-      maxRank: 5,
-      description: '+30% Velocità di Scatto.',
-      isExilus: true,
-      compatibility: 'WARFRAME'
-    },
+    aura: resolveModItem('Sprint Boost', { isAura: true, slotIndex: 20 }),
+    exilus: resolveModItem('Rush', { isExilus: true, slotIndex: 21 }),
     mainMods: [
-      {
-        id: 'mock-wukong-1',
-        name: 'Primed Continuity',
-        drain: 14,
-        polarity: 'madurai',
-        rarity: 'primed',
-        imageUrl: 'https://static.wikia.nocookie.net/warframe/images/4/4d/PrimedContinuityMod.png',
-        rank: 10,
-        maxRank: 10,
-        description: '+55% Durata Abilità.',
-        compatibility: 'WARFRAME'
-      },
-      {
-        id: 'mock-wukong-2',
-        name: 'Fleeting Expertise',
-        drain: 11,
-        polarity: 'naramon',
-        rarity: 'rare',
-        imageUrl: 'https://static.wikia.nocookie.net/warframe/images/1/14/FleetingExpertiseMod.png',
-        rank: 5,
-        maxRank: 5,
-        description: '+60% Efficienza Abilità, -60% Durata Abilità.',
-        compatibility: 'WARFRAME'
-      },
-      {
-        id: 'mock-wukong-3',
-        name: 'Streamline',
-        drain: 9,
-        polarity: 'naramon',
-        rarity: 'rare',
-        imageUrl: 'https://static.wikia.nocookie.net/warframe/images/b/ba/StreamlineMod.png',
-        rank: 5,
-        maxRank: 5,
-        description: '+30% Efficienza Abilità.',
-        compatibility: 'WARFRAME'
-      },
-      {
-        id: 'mock-wukong-4',
-        name: 'Narrow Minded',
-        drain: 16,
-        polarity: 'vazarin',
-        rarity: 'rare',
-        imageUrl: 'https://static.wikia.nocookie.net/warframe/images/5/53/NarrowMindedMod.png',
-        rank: 10,
-        maxRank: 10,
-        description: '+99% Durata Abilità, -66% Portata Abilità.',
-        compatibility: 'WARFRAME'
-      },
-      {
-        id: 'mock-wukong-5',
-        name: 'Flow',
-        drain: 9,
-        polarity: 'naramon',
-        rarity: 'rare',
-        imageUrl: 'https://static.wikia.nocookie.net/warframe/images/7/79/FlowMod.png',
-        rank: 5,
-        maxRank: 5,
-        description: '+150% Energia Massima.',
-        compatibility: 'WARFRAME'
-      },
-      {
-        id: 'mock-wukong-6',
-        name: 'Vitality',
-        drain: 12,
-        polarity: 'vazarin',
-        rarity: 'common',
-        imageUrl: 'https://static.wikia.nocookie.net/warframe/images/8/87/VitalityMod.png',
-        rank: 10,
-        maxRank: 10,
-        description: '+440% Salute Massima.',
-        compatibility: 'WARFRAME'
-      },
-      {
-        id: 'mock-wukong-7',
-        name: 'Augur Message',
-        drain: 7,
-        polarity: 'naramon',
-        rarity: 'common',
-        imageUrl: 'https://static.wikia.nocookie.net/warframe/images/9/90/AugurMessageMod.png',
-        rank: 5,
-        maxRank: 5,
-        description: '+24% Durata Abilità. 40% energia spesa convertita in scudi.',
-        compatibility: 'WARFRAME'
-      },
-      {
-        id: 'mock-wukong-8',
-        name: 'Armored Agility',
-        drain: 11,
-        polarity: 'vazarin',
-        rarity: 'rare',
-        imageUrl: 'https://static.wikia.nocookie.net/warframe/images/d/d4/ArmoredAgilityMod.png',
-        rank: 5,
-        maxRank: 5,
-        description: '+15% Velocità di Scatto, +45% Armatura.',
-        compatibility: 'WARFRAME'
-      }
+      resolveModItem('Primed Continuity', { slotIndex: 22 }),
+      resolveModItem('Fleeting Expertise', { slotIndex: 23 }),
+      resolveModItem('Streamline', { slotIndex: 24 }),
+      resolveModItem('Narrow Minded', { slotIndex: 25 }),
+      resolveModItem('Flow', { slotIndex: 26 }),
+      resolveModItem('Vitality', { slotIndex: 27 }),
+      resolveModItem('Augur Message', { slotIndex: 28 }),
+      resolveModItem('Armored Agility', { slotIndex: 29 }),
     ]
   }
 };
+
+function mockParsedToBuildSummary(parsed: MockParsedBuild): BuildSummary {
+  const wfFile = parsed.warframeName.replace(/\s+/g, '') + '.png';
+  return {
+    id: parsed.id,
+    name: parsed.warframeName.toUpperCase(),
+    subTitle: parsed.subtitle,
+    category: 'Farm Platini & Risorse',
+    formaCount: parsed.forma,
+    capacityUsed: parsed.capacityUsed,
+    capacityMax: parsed.capacityMax,
+    imageUrl: `${CDN_BASE}/${wfFile}`,
+    helminthSkill: 'Configurazione Parsata Automaticamente',
+    exilusMod: parsed.exilus.name,
+    auraMod: parsed.aura.name,
+    platYieldPerHour: parsed.marketCostEstimate,
+    primarySynergy: `${parsed.aura.name} + ${parsed.exilus.name}`,
+    description: parsed.synergyNote,
+    keyMods: parsed.mainMods.map((m) => m.name),
+    isOfficialVideoBuild: parsed.sourceType === 'youtube',
+    videoAuthor: parsed.author,
+    videoUrl: parsed.sourceUrl,
+    isDetailedGuideAvailable: false,
+    stats: {
+      duration: parsed.stats.duration,
+      efficiency: parsed.stats.efficiency,
+      range: parsed.stats.range,
+      strength: parsed.stats.strength,
+    },
+    whyItWorks: parsed.synergyNote,
+    howItWorks: [
+      `Attiva la configurazione ${parsed.warframeName} con Aura ${parsed.aura.name} e Exilus ${parsed.exilus.name}.`,
+      'Sfrutta l’equilibrio di Durata/Efficienza per mantenere le abilità core sempre attive.',
+      'Mantieni le sinergie principali e verifica i costi stimati su Warframe.market.',
+    ],
+    extraNotes: `Fonte importata (${parsed.sourceType.toUpperCase()}): ${parsed.sourceUrl} • Costo stimato: ${parsed.marketCostEstimate}.`,
+  };
+}
 
 export const BuildImportPrototype: React.FC<{ onNavigateHome: () => void; isLightTheme?: boolean }> = ({
   onNavigateHome,
@@ -776,33 +480,13 @@ export const BuildImportPrototype: React.FC<{ onNavigateHome: () => void; isLigh
 
       {/* RESULTING PARSED BUILD VIEW IN OFFICIAL WARFRAME MOD UI */}
       {parsedBuild && !isParsing && (
-        <div className="space-y-6">
-          {/* PRINT-ONLY DOSSIER HEADER WITH SITE NAME, LOGO & EXACT LINK */}
-          <div className="print-only pb-2.5 mb-2 border-b-2 border-[#c5a059] items-center justify-between text-xs w-full">
-            <div className="flex items-center space-x-3">
-              <img
-                src="./favicon.ico"
-                alt="Warframe Arsenal"
-                className="w-9 h-9 rounded border-2 border-[#c5a059] object-cover"
-              />
-              <div>
-                <div className={`font-chakra font-black text-sm uppercase tracking-wider ${isLightTheme ? 'text-slate-900' : 'text-white'}`}>
-                  WARFRAME ARSENAL • SCHEDA BUILD IMPORTATA
-                </div>
-                <div className={`text-[10px] font-mono ${isLightTheme ? 'text-slate-600' : 'text-slate-400'}`}>
-                  Design Ufficiale Tenno Arsenal • {parsedBuild.date}
-                </div>
-              </div>
-            </div>
-            <div className="text-right font-mono text-[10px]">
-              <div className={`font-bold uppercase ${goldText}`}>
-                {parsedBuild.warframeName} ({parsedBuild.forma} FORMA)
-              </div>
-              <a href={exactUrl} className={`underline font-bold block ${cyanText}`}>
-                {exactUrl}
-              </a>
-            </div>
-          </div>
+        <>
+          <BuildPrintDossier
+            build={mockParsedToBuildSummary(parsedBuild)}
+            isLightTheme={isLightTheme}
+            overrideExactUrl={exactUrl}
+          />
+          <div className="space-y-6 no-print">
 
           {/* Output Header Card */}
           <div
@@ -999,17 +683,8 @@ export const BuildImportPrototype: React.FC<{ onNavigateHome: () => void; isLigh
             </button>
           </div>
 
-          {/* PRINT-ONLY FOOTER LINK */}
-          <div className="print-only pt-2 border-t border-[#c5a059]/60 items-center justify-between text-[9px] font-mono w-full">
-            <div className="flex items-center space-x-2">
-              <img src="./favicon.ico" alt="Logo" className="w-4 h-4 rounded" />
-              <span className="font-bold">WARFRAME ARSENAL • {parsedBuild.warframeName}</span>
-            </div>
-            <a href={exactUrl} className={`underline font-bold ${cyanText}`}>
-              Fonte Esatta Build: {exactUrl}
-            </a>
           </div>
-        </div>
+        </>
       )}
     </div>
   );
