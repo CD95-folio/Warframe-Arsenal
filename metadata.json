@@ -1,0 +1,6 @@
+{
+  "name": "Warframe Forbidden Spy Speedrun & Farm Guide",
+  "description": "Guida tecnica e schede build per lo Speedrun e Farm Spionaggi di Warframe (Pago, Pavlov, Sedna, Oceanum) con Teletrasporto Amar/Rift Strike e MOA Security Override.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
