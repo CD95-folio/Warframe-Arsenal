@@ -1,4 +1,5 @@
 import { CDN_BASE } from '../data/warframeData';
+import type { AppLang } from '../i18n/langUtils';
 
 export type BuildCategory =
   | 'Spionaggi Speedrun'
@@ -314,6 +315,143 @@ export const ARCHIVE_BUILDS: BuildSummary[] = [
   },
 ];
 
+export const CATEGORY_LABELS_EN: Record<BuildCategory | 'Tutte', string> = {
+  Tutte: 'All',
+  'Spionaggi Speedrun': 'Spy Speedrun',
+  'Farm Platini & Risorse': 'Platinum & Resource Farm',
+  'Nuke & ESO': 'Nuke & ESO',
+  'Fessure Void & Capture': 'Void Fissures & Capture',
+  'Boss & Eidolon': 'Boss & Eidolon',
+  'Steel Path': 'Steel Path',
+};
+
+export function getCategoryLabel(
+  category: BuildCategory | 'Tutte',
+  lang: AppLang
+): string {
+  if (lang === 'it') return category;
+  return CATEGORY_LABELS_EN[category] ?? category;
+}
+
+type BuildTranslationFields = Partial<
+  Pick<
+    BuildSummary,
+    | 'subTitle'
+    | 'helminthSkill'
+    | 'exilusMod'
+    | 'auraMod'
+    | 'platYieldPerHour'
+    | 'primarySynergy'
+    | 'description'
+    | 'whyItWorks'
+    | 'howItWorks'
+    | 'extraNotes'
+    | 'videoAuthor'
+  >
+>;
+
+export const BUILD_TRANSLATIONS_EN: Record<string, BuildTranslationFields> = {
+  'titania-spy': {
+    platYieldPerHour: '~220 Platinum / Hour',
+    description:
+      'Sub-40s speedrun for Pago and Pavlov vaults. Teleport straight through glass via Heavy Attack raycast and auto-hack consoles with zero alarm risk.',
+    whyItWorks:
+      "Preparation provides full 755 Energy on spawn; 160% Efficiency and 194% Duration bring Razorwing drain down to 1.25 energy/s. Subsumed Master's Summons warps your Oloro MOA directly in front of the vault terminal to auto-hack in 2s.",
+    howItWorks: [
+      'Cast Razorwing (4) immediately on spawn and trigger Spellbind (1) to activate Razorwing Blitz speed stacks.',
+      'Fly into Vault A, spot the patrolling guard behind the glass, and execute a Heavy Attack with Twin Basolk (Rift Strike + Amar Set = 30m blink).',
+      "Cast Master's Summons (2): your Oloro MOA appears next to the console and activates Security Override (instant auto-hack).",
+      'Finish Vault A and fly straight to extraction (45s total cycle to farm high-yield Rotation A endlessly).',
+    ],
+    extraNotes:
+      'Requires only 1 Forma. Budget alternatives: Archon Flow / Archon Continuity from Chipper (Kahl-175) cost 0 Platinum, saving over 250p versus maxed Primed mods.',
+  },
+  'khora-loot': {
+    helminthSkill: 'Spectrorage (Slot 3 - Spectrosiphon)',
+    platYieldPerHour: '~150 Platinum / Hour',
+    description:
+      'Max-range Strangledome covering entire rooms to trap full enemy waves. Doubles Toroids, Steel Essence, and Prime Relic drops at 0 Forma cost.',
+    whyItWorks:
+      'Reaching 280% Ability Range via Overextended, Stretch, Augur Reach, and Cunning Drift locks down chokepoints completely. Pilfering Strangledome adds a +65% extra loot roll on every trapped kill.',
+    howItWorks: [
+      'Anchor inside a closed dead-end tile with limited entrances to funnel enemy spawns tightly.',
+      'Cast Strangledome (4) and drop Spectrosiphon (3) over trapped targets to generate endless Energy Orbs.',
+      'Strike the dome with Whipclaw (1): AoE damage chains across every dangling enemy simultaneously.',
+    ],
+    extraNotes:
+      'Works cleanly at 0 Forma alongside any crit + initial-combo melee stat-stick. Ideal for Orokin Cells, Argon, Mutalist Alad V, and Steel Essence.',
+  },
+  'saryn-eso': {
+    platYieldPerHour: 'Max Focus & 0-30 Weapon Leveling in 2 min',
+    description:
+      'Viral-corrosive 280% range contagion wiping all 8 Elite Sanctuary Onslaught zones effortlessly for massive Focus and affinity gains.',
+    whyItWorks:
+      'At 280% Ability Range, each burst spore spreads corrosive contagion up to 44.8m through walls, scaling passive map-wide DPS exponentially.',
+    howItWorks: [
+      'Cast Spores (1) on the first pack right as a new ESO Zone begins.',
+      'Activate Toxic Lash (3) and shoot or strike an infected target to pop and chain all spores.',
+      'Trigger Miasma (4) once 20+ enemies are infected to blanket the map with Viral and reset waves.',
+    ],
+    extraNotes:
+      'Avoid executing the very last stray target before spores jump—keep 1 or 2 carriers alive during wave transitions.',
+  },
+  'wukong-rusher': {
+    platYieldPerHour: '~180 Platinum / Hour (Prime Junk & Relics)',
+    description:
+      'Supersonic Cloud Walker flight with full immunity to laser sensors. Engineered for nonstop Lith, Meso, and Neo Capture Fissure loops.',
+    whyItWorks:
+      'Stacking 220% Duration extends Cloud Walker (2), keeping you invisible, invulnerable, healed to 100%, and immune to every laser barrier at sprint speed.',
+    howItWorks: [
+      'Summon Celestial Twin (1) at mission start so it clears packs and collects Reactant for you.',
+      'Phase across corridors and vertical shafts using Cloud Walker (2) at full velocity.',
+      'If any console locks, press Perspicacity (4) for guaranteed 100% single-click auto-hacking.',
+    ],
+    extraNotes:
+      'Zero Forma required. Negative Range (45%) does not impact Cloud Walker and stops your Twin from wandering too far away.',
+  },
+  'volt-eidolon': {
+    platYieldPerHour: 'Legendary Arcane Hunt (~300p / set)',
+    description:
+      'Stacked Electric Shields multiplying Critical and Electricity damage to shatter Eidolon shields and synovia limbs in milliseconds.',
+    whyItWorks:
+      'Electric Shield (3) grants +200% Critical Damage and +50% Electricity per stacked shield (up to 6 shields for Operator Amp shots).',
+    howItWorks: [
+      'Place 3-6 angled Electric Shields facing the Eidolon to supercharge Operator Amp bursts.',
+      'Maintain Shock Trooper (hold [1]) plus Eclipse to inject pure Radiation multiplier into your sniper.',
+      'Fire straight through the stacked shields as soon as limbs turn vulnerable for instant one-shots.',
+    ],
+    extraNotes:
+      'Requires 2 Forma and Rank 5 Arcane Nullifier to ignore Eidolon Magnetic energy spikes completely.',
+  },
+  'mesa-peacemaker': {
+    platYieldPerHour: 'Zariman Bounties & Steel Path Incursions',
+    description:
+      'Full armor strip paired with nonstop 360-degree Peacemaker bullet hail while walking freely with the Mesa’s Waltz augment.',
+    whyItWorks:
+      'Precision Intensify (+90% Strength on Ability 4) plus 160% Efficiency and 180% Duration lowers Peacemaker drain to the floor while keeping 95% damage reduction on Shatter Shield.',
+    howItWorks: [
+      'Maintain Shatter Shield (3) at all times for 95% incoming projectile damage reduction.',
+      'Cast Pillage (1) into armored Steel Path groups to strip shields and 100% armor.',
+      "Channel Peacemaker (4), sweep your reticle across spawns, and reposition smoothly with Mesa's Waltz.",
+    ],
+    extraNotes:
+      'Pair with Rank 5 Arcane Velocity (+120% Pistol Fire Rate on crit) to double Regulators Prime DPS instantly.',
+  },
+};
+
+export function getLocalizedBuild(
+  build: BuildSummary,
+  lang: AppLang
+): BuildSummary {
+  if (lang === 'it') return build;
+  const tr = BUILD_TRANSLATIONS_EN[build.id];
+  if (!tr) return build;
+  return {
+    ...build,
+    ...tr,
+  };
+}
+
 export interface BuildFilterOptions {
   searchQuery: string;
   category: string;
@@ -326,7 +464,7 @@ export function filterBuilds(
 ): BuildSummary[] {
   const { searchQuery, category, forma } = options;
   return builds.filter((build) => {
-    if (category !== 'Tutte' && build.category !== category) {
+    if (category !== 'Tutte' && category !== 'All' && build.category !== category) {
       return false;
     }
 

@@ -1,23 +1,20 @@
 import React from 'react';
-import {
-  CDN_ITEM_ICONS,
-  TITANIA_CONFIGS,
-  TITANIA_BUDGET_ALTERNATIVES,
-  TWIN_BASOLK_STANCE,
-  TWIN_BASOLK_VIDEO_MODS,
-  TWIN_BASOLK_OPTIONAL_UPGRADES,
-  MOA_BUILD_PARTS,
-  MOA_VIDEO_MODS,
-  MOA_OPTIONAL_UPGRADES,
-  PARAZON_VIDEO_MODS,
-  PARAZON_OPTIONAL_UPGRADES,
-  USEFUL_GEAR,
-  GLASS_MECHANICS,
-  SPY_NODES_DATA,
-  TECHNICAL_EXPLANATIONS,
-} from '../data/warframeData';
+import { CDN_ITEM_ICONS } from '../data/warframeData';
 import { getBuildExactUrl } from '../utils/buildCatalog';
 import { PrintModCard } from './PrintModCard';
+import { useLanguage } from '../i18n/LanguageContext';
+import { appendLangToUrl } from '../i18n/langUtils';
+import {
+  getLocalizedBudgetMods,
+  getLocalizedCompanionData,
+  getLocalizedGear,
+  getLocalizedGlassMechanics,
+  getLocalizedParazonMods,
+  getLocalizedSpyNodes,
+  getLocalizedTechnicalExplanations,
+  getLocalizedTitaniaConfigs,
+  getLocalizedWeaponMods,
+} from '../i18n/warframeDataEn';
 
 interface TitaniaPrintCarouselProps {
   isLightTheme: boolean;
@@ -26,11 +23,24 @@ interface TitaniaPrintCarouselProps {
 export const TitaniaPrintCarousel: React.FC<TitaniaPrintCarouselProps> = ({
   isLightTheme,
 }) => {
-  const activeConfig = TITANIA_CONFIGS[0]; // Meet The SPY (Official Video Build)
-  const exactUrl =
+  const { lang, t } = useLanguage();
+
+  const configs = getLocalizedTitaniaConfigs(lang);
+  const activeConfig = configs[0]; // Meet The SPY (Official Video Build)
+  const budgetMods = getLocalizedBudgetMods(lang);
+  const weaponData = getLocalizedWeaponMods(lang);
+  const companionData = getLocalizedCompanionData(lang);
+  const parazonData = getLocalizedParazonMods(lang);
+  const gearItems = getLocalizedGear(lang);
+  const glassRules = getLocalizedGlassMechanics(lang);
+  const spyNodes = getLocalizedSpyNodes(lang);
+  const techExplanations = getLocalizedTechnicalExplanations(lang);
+
+  const rawExactUrl =
     typeof window !== 'undefined'
       ? getBuildExactUrl('titania-spy', window.location.origin, window.location.pathname)
       : 'https://warframe-arsenal.app/#/build';
+  const exactUrl = appendLangToUrl(rawExactUrl, lang);
 
   // Theme-preserving surface & accent tokens (keeps active Light or Dark theme)
   const sheetBase = isLightTheme
@@ -67,14 +77,14 @@ export const TitaniaPrintCarousel: React.FC<TitaniaPrintCarouselProps> = ({
             WARFRAME ARSENAL • TITANIA PRIME [30] — THE FORBIDDEN SPY FARM
           </div>
           <div className={`text-[8.5px] font-mono mt-0.5 ${mutedText}`}>
-            {sectionLabel} • Build Verificata 1-Forma (IllusionBoi Reference)
+            {sectionLabel} • {t('Build Verificata 1-Forma (IllusionBoi Reference)', 'Verified 1-Forma Build (IllusionBoi Reference)')}
           </div>
         </div>
       </div>
 
       <div className="text-right font-mono text-[8.5px] shrink-0 ml-2">
         <div className="inline-block px-2 py-0.5 rounded bg-[#060b14] text-[#ffd54f] border border-[#c5a059] font-bold">
-          PAGINA {pageNum} / 4
+          {t('PAGINA', 'PAGE')} {pageNum} / 4
         </div>
         <a
           href={exactUrl}
@@ -93,14 +103,14 @@ export const TitaniaPrintCarousel: React.FC<TitaniaPrintCarouselProps> = ({
         <span className="font-bold">WARFRAME ARSENAL • {slideName}</span>
       </div>
       <a href={exactUrl} className={`underline font-bold ${cyanAccent}`}>
-        Build Diretta: {exactUrl}
+        {t('Build Diretta:', 'Direct Build:')} {exactUrl}
       </a>
       <span className="font-bold">{pageNum} / 4</span>
     </div>
   );
 
-  const pavlov = SPY_NODES_DATA.find((n) => n.id === 'lua-pavlov')!;
-  const otherNodes = SPY_NODES_DATA.filter((n) => n.id !== 'lua-pavlov');
+  const pavlov = spyNodes.find((n) => n.id === 'lua-pavlov')!;
+  const otherNodes = spyNodes.filter((n) => n.id !== 'lua-pavlov');
 
   return (
     <div id="titania-print-carousel" className={`print-only w-full ${sheetBase}`}>
@@ -108,7 +118,10 @@ export const TitaniaPrintCarousel: React.FC<TitaniaPrintCarouselProps> = ({
       {/* SLIDE 1 / 4: TUTTA LA SEZIONE 1 — WARFRAME TITANIA PRIME            */}
       {/* =================================================================== */}
       <section className={`print-carousel-sheet ${sheetBase}`}>
-        {renderTopHeader(1, 'SEZIONE 1 • SCHEDA TECNICA WARFRAME COMPLETA')}
+        {renderTopHeader(
+          1,
+          t('SEZIONE 1 • SCHEDA TECNICA WARFRAME COMPLETA', 'SECTION 1 • COMPLETE WARFRAME TECHNICAL SHEET')
+        )}
 
         <div className="flex-1 flex flex-col gap-2.5 py-2 min-h-0">
           {/* Identity Banner (Authentic Void Dark Arsenal Header) */}
@@ -132,14 +145,19 @@ export const TitaniaPrintCarousel: React.FC<TitaniaPrintCarouselProps> = ({
                     <span>1 FORMA</span>
                   </span>
                   <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#083344] border border-cyan-400/60 text-cyan-200 font-mono text-[8.5px] font-bold">
-                    <img src={CDN_ITEM_ICONS.orokinReactor} alt="Reattore Orokin" className="w-3.5 h-3.5" referrerPolicy="no-referrer" />
-                    <span>REATTORE OROKIN (CAP 2/74)</span>
+                    <img src={CDN_ITEM_ICONS.orokinReactor} alt="Orokin Reactor" className="w-3.5 h-3.5" referrerPolicy="no-referrer" />
+                    <span>{t('REATTORE OROKIN', 'OROKIN REACTOR')} (CAP 2/74)</span>
                   </span>
                 </div>
                 <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-gradient-to-r from-purple-950 via-fuchsia-950 to-purple-900 border border-fuchsia-400 text-[8.8px]">
-                  <span className="font-chakra font-black text-fuchsia-200">⚡ HELMINTH INFUSA:</span>
+                  <span className="font-chakra font-black text-fuchsia-200">
+                    ⚡ {t('HELMINTH INFUSA:', 'HELMINTH INFUSED:')}
+                  </span>
                   <span className="font-mono font-bold text-white">
-                    Slot 2 (Tribute ➔ Master&apos;s Summons) • Cura &amp; Teletrasporto MOA
+                    {t(
+                      "Slot 2 (Tribute ➔ Master's Summons) • Cura & Teletrasporto MOA",
+                      "Slot 2 (Tribute ➔ Master's Summons) • Heals & Warps MOA"
+                    )}
                   </span>
                 </div>
               </div>
@@ -147,11 +165,11 @@ export const TitaniaPrintCarousel: React.FC<TitaniaPrintCarouselProps> = ({
 
             {/* Compact 6-Stat Matrix */}
             <div className="grid grid-cols-3 gap-x-3 gap-y-1.5 bg-black/75 border border-white/15 rounded-md px-3 py-2 font-mono text-[8.5px] shrink-0">
-              <div><span className="text-slate-400 block text-[7px]">HP / SCUDI</span><strong className="text-white">465 / 370</strong></div>
-              <div><span className="text-slate-400 block text-[7px]">ENERGIA</span><strong className="text-[#00e5ff]">755 MAX</strong></div>
-              <div><span className="text-slate-400 block text-[7px]">ARMATURA</span><strong className="text-slate-200">125</strong></div>
-              <div><span className="text-slate-400 block text-[7px]">DURATA</span><strong className="text-[#00ff88]">194%</strong></div>
-              <div><span className="text-slate-400 block text-[7px]">EFFICIENZA</span><strong className="text-[#00ff88]">160%</strong></div>
+              <div><span className="text-slate-400 block text-[7px]">{t('HP / SCUDI', 'HP / SHIELD')}</span><strong className="text-white">465 / 370</strong></div>
+              <div><span className="text-slate-400 block text-[7px]">{t('ENERGIA', 'ENERGY')}</span><strong className="text-[#00e5ff]">755 MAX</strong></div>
+              <div><span className="text-slate-400 block text-[7px]">{t('ARMATURA', 'ARMOR')}</span><strong className="text-slate-200">125</strong></div>
+              <div><span className="text-slate-400 block text-[7px]">{t('DURATA', 'DURATION')}</span><strong className="text-[#00ff88]">194%</strong></div>
+              <div><span className="text-slate-400 block text-[7px]">{t('EFFICIENZA', 'EFFICIENCY')}</span><strong className="text-[#00ff88]">160%</strong></div>
               <div><span className="text-slate-400 block text-[7px]">RNG / STR 4°</span><strong className="text-[#ffd54f]">34% / 220%</strong></div>
             </div>
           </div>
@@ -179,12 +197,12 @@ export const TitaniaPrintCarousel: React.FC<TitaniaPrintCarouselProps> = ({
               {/* 4 Abilita Titania */}
               <div className={`rounded-lg border p-2.5 ${cardSurface}`}>
                 <div className={`font-chakra font-bold text-[8.8px] uppercase tracking-wider mb-1.5 flex items-center justify-between ${cyanAccent}`}>
-                  <span>RANK BONUSES / ABILITÀ TITANIA (1 INFUSA HELMINTH)</span>
+                  <span>{t('RANK BONUSES / ABILITÀ TITANIA (1 INFUSA HELMINTH)', 'RANK BONUSES / TITANIA ABILITIES (1 HELMINTH SUBSUMED)')}</span>
                   <span className={`font-mono text-[8px] ${mutedText}`}>Razorwing Drain: 1.25 en/sec</span>
                 </div>
                 <div className="grid grid-cols-4 gap-1.5 text-center">
                   <div className={`rounded border p-1.5 ${subtleBox}`}>
-                    <div className="text-[7px] font-mono opacity-75">ABILITÀ 1</div>
+                    <div className="text-[7px] font-mono opacity-75">{t('ABILITÀ 1', 'ABILITY 1')}</div>
                     <div className="font-chakra font-bold text-[9px]">Spellbind</div>
                     <div className="text-[7px] opacity-75">Status Immunity</div>
                   </div>
@@ -194,14 +212,14 @@ export const TitaniaPrintCarousel: React.FC<TitaniaPrintCarouselProps> = ({
                     <div className="text-[7px] text-fuchsia-200">Teleport MOA</div>
                   </div>
                   <div className={`rounded border p-1.5 ${subtleBox}`}>
-                    <div className="text-[7px] font-mono opacity-75">ABILITÀ 3</div>
+                    <div className="text-[7px] font-mono opacity-75">{t('ABILITÀ 3', 'ABILITY 3')}</div>
                     <div className="font-chakra font-bold text-[9px]">Lantern</div>
-                    <div className="text-[7px] opacity-75">Distr. Nemici</div>
+                    <div className="text-[7px] opacity-75">{t('Distr. Nemici', 'Crowd Decoy')}</div>
                   </div>
                   <div className="rounded border border-[#c5a059] bg-[#1c1507] p-1.5 text-[#ffd54f]">
                     <div className="text-[7px] font-mono">CORE 4 • 220%</div>
                     <div className="font-chakra font-bold text-[9px]">Razorwing</div>
-                    <div className="text-[7px] text-amber-200">Volo + Blitz</div>
+                    <div className="text-[7px] text-amber-200">{t('Volo + Blitz', 'Flight + Blitz')}</div>
                   </div>
                 </div>
               </div>
@@ -212,22 +230,34 @@ export const TitaniaPrintCarousel: React.FC<TitaniaPrintCarouselProps> = ({
                   <div className={`rounded border p-2 ${subtleBox}`}>
                     <div className={`font-chakra font-bold text-[8.5px] ${goldAccent}`}>ARCANE ENERGIZE (R5)</div>
                     <div className="text-[7.8px] leading-snug mt-0.5">
-                      60% prob. di ripristinare +150 energia entro 15m su raccolta sfera (CD 15s). Mantiene infinito il volo Razorwing.
+                      {activeConfig.arcanes[0].description}
                     </div>
                   </div>
                   <div className={`rounded border p-2 ${subtleBox}`}>
                     <div className={`font-chakra font-bold text-[8.5px] ${cyanAccent}`}>ARCANE PISTOLEER (R5)</div>
                     <div className="text-[7.8px] leading-snug mt-0.5">
-                      60% su headshot con Dex Pixia: +100% efficienza munizioni per 12 secondi. Svuota droni e guardie istantaneamente.
+                      {activeConfig.arcanes[1].description}
                     </div>
                   </div>
                 </div>
                 <div className={`rounded border-l-4 border-[#00ff88] px-2.5 py-1.5 text-[8.2px] leading-snug ${subtleBox}`}>
-                  <strong className={emeraldAccent}>Perché Basta 1 Solo Forma &amp; Alternativa Archon Budget:</strong>{' '}
-                  <strong>Preparation</strong> garantisce <strong>755 energia piena allo spawn</strong>; 160% Eff. + 194% Dur. riducono Razorwing a <strong>1.25 en/s</strong>; <strong>Precision Intensify</strong> porta la 4ª abilità al <strong>220%</strong>.{' '}
-                  <span className={mutedText}>
-                    (Alternativa economica: {TITANIA_BUDGET_ALTERNATIVES[0].name} e {TITANIA_BUDGET_ALTERNATIVES[1].name} già R10 da Kahl a ~25p!).
-                  </span>
+                  {lang === 'en' ? (
+                    <>
+                      <strong className={emeraldAccent}>Why 1 Forma Suffices &amp; Budget Archon Option:</strong>{' '}
+                      <strong>Preparation</strong> spawns you with <strong>755 full Energy</strong>; 160% Eff. + 194% Dur. drop Razorwing to <strong>1.25 en/s</strong>; <strong>Precision Intensify</strong> pushes Ability 4 to <strong>220%</strong>.{' '}
+                      <span className={mutedText}>
+                        (Budget option: {budgetMods[0].name} and {budgetMods[1].name} pre-R10 from Kahl at ~25p!).
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      <strong className={emeraldAccent}>Perché Basta 1 Solo Forma &amp; Alternativa Archon Budget:</strong>{' '}
+                      <strong>Preparation</strong> garantisce <strong>755 energia piena allo spawn</strong>; 160% Eff. + 194% Dur. riducono Razorwing a <strong>1.25 en/s</strong>; <strong>Precision Intensify</strong> porta la 4ª abilità al <strong>220%</strong>.{' '}
+                      <span className={mutedText}>
+                        (Alternativa economica: {budgetMods[0].name} e {budgetMods[1].name} già R10 da Kahl a ~25p!).
+                      </span>
+                    </>
+                  )}
                 </div>
               </div>
             </div>
@@ -236,7 +266,12 @@ export const TitaniaPrintCarousel: React.FC<TitaniaPrintCarouselProps> = ({
           {/* Row 3 & 4: All 8 Main Warframe Mod Cards (4 per row, large & unclipped) */}
           <div className="flex-1 flex flex-col justify-between min-h-0">
             <div className={`font-chakra font-bold text-[9px] uppercase tracking-wider flex items-center justify-between border-b border-[#c5a059]/45 pb-1 mb-1.5 shrink-0 ${goldAccent}`}>
-              <span>ALLOGGIAMENTI MOD PRINCIPALI (8 SLOT ARSENAL — NESSUNA TRONCATURA)</span>
+              <span>
+                {t(
+                  'ALLOGGIAMENTI MOD PRINCIPALI (8 SLOT ARSENAL — NESSUNA TRONCATURA)',
+                  'CORE MOD SLOTS (ALL 8 ARSENAL CARDS — ZERO CLIPPING)'
+                )}
+              </span>
               <span className={`font-mono text-[8.2px] ${mutedText}`}>
                 PRIMED FLOW • CONTINUITY • BLITZ SPEED CAP
               </span>
@@ -254,14 +289,20 @@ export const TitaniaPrintCarousel: React.FC<TitaniaPrintCarouselProps> = ({
           </div>
         </div>
 
-        {renderFooter(1, 'SEZIONE 1 • WARFRAME TITANIA PRIME')}
+        {renderFooter(1, t('SEZIONE 1 • WARFRAME TITANIA PRIME', 'SECTION 1 • WARFRAME TITANIA PRIME'))}
       </section>
 
       {/* =================================================================== */}
       {/* SLIDE 2 / 4: SEZIONE 2 (ARMA TWIN BASOLK) + SEZIONE 3 (MOA OLORO)   */}
       {/* =================================================================== */}
       <section className={`print-carousel-sheet ${sheetBase}`}>
-        {renderTopHeader(2, 'SEZIONE 2 (ARMA MISCHIA TELETRASPORTO) + SEZIONE 3 (COMPAGNO AUTO-HACKER)')}
+        {renderTopHeader(
+          2,
+          t(
+            'SEZIONE 2 (ARMA MISCHIA TELETRASPORTO) + SEZIONE 3 (COMPAGNO AUTO-HACKER)',
+            'SECTION 2 (MELEE TELEPORT) + SECTION 3 (AUTO-HACKING COMPANION)'
+          )
+        )}
 
         <div className="flex-1 flex flex-col gap-3 py-2 min-h-0">
           {/* SEZIONE 2: TWIN BASOLK */}
@@ -269,7 +310,7 @@ export const TitaniaPrintCarousel: React.FC<TitaniaPrintCarouselProps> = ({
             <div className="flex items-center justify-between border-b border-[#f97316]/30 pb-1.5">
               <div className="flex items-center space-x-2">
                 <span className="px-2 py-0.5 rounded bg-[#f97316] text-black font-chakra font-black text-[8.5px] uppercase">
-                  SEZIONE 2 • ARMA DA MISCHIA
+                  {t('SEZIONE 2 • ARMA DA MISCHIA', 'SECTION 2 • MELEE WEAPON')}
                 </span>
                 <h2 className="font-chakra font-extrabold text-sm uppercase tracking-wider">
                   TWIN BASOLK [30] — RAYCAST TELEPORT
@@ -280,14 +321,17 @@ export const TitaniaPrintCarousel: React.FC<TitaniaPrintCarouselProps> = ({
                 </span>
               </div>
               <span className={`font-mono text-[8.2px] font-bold ${emeraldAccent}`}>
-                Caricamento Attacco Pesante: 0.25s (Swirling Tiger +10 Cap)
+                {t(
+                  'Caricamento Attacco Pesante: 0.25s (Swirling Tiger +10 Cap)',
+                  'Heavy Attack Wind-Up: 0.25s (Swirling Tiger +10 Cap)'
+                )}
               </span>
             </div>
 
             {/* 5 Twin Basolk Video Mods (Stance + 4 Core) */}
             <div className="grid grid-cols-5 gap-2 my-1.5">
-              <PrintModCard mod={TWIN_BASOLK_STANCE} heightClass="h-[248px]" isLightTheme={isLightTheme} />
-              {TWIN_BASOLK_VIDEO_MODS.map((mod) => (
+              <PrintModCard mod={weaponData.stance} heightClass="h-[248px]" isLightTheme={isLightTheme} />
+              {weaponData.videoMods.map((mod) => (
                 <PrintModCard key={mod.id} mod={mod} heightClass="h-[248px]" isLightTheme={isLightTheme} />
               ))}
             </div>
@@ -296,18 +340,26 @@ export const TitaniaPrintCarousel: React.FC<TitaniaPrintCarouselProps> = ({
             <div className="grid grid-cols-12 gap-2.5 items-stretch">
               <div className={`col-span-6 rounded-lg border p-2.5 text-[8.2px] leading-snug flex flex-col justify-center ${subtleBox}`}>
                 <div className={`font-chakra font-bold uppercase text-[8.8px] mb-1 ${goldAccent}`}>
-                  Sinergia Rift Strike (25m) + Set Amar (➔ 30m Massimi)
+                  {t('Sinergia Rift Strike (25m) + Set Amar (➔ 30m Massimi)', 'Rift Strike (25m) + Amar Set Synergy (➔ 30m Max)')}
                 </div>
                 <p>
-                  L&apos;attacco pesante combinato con <strong>Amalgam Organ Shatter (+60%)</strong>, <strong>Killing Blow (+60%)</strong> e <strong>Melee Elementalist (+60%)</strong> riduce la carica a <strong>0.25s</strong>, traslando Titania oltre vetrate spesse e barriere laser verso il nemico bersagliato senza allarmi.
+                  {lang === 'en' ? (
+                    <>
+                      Stacking <strong>Amalgam Organ Shatter (+60%)</strong>, <strong>Killing Blow (+60%)</strong>, and <strong>Melee Elementalist (+60%)</strong> compresses Heavy Attack wind-up to <strong>0.25s</strong>, blinking Titania through thick vault glass and laser barriers straight onto enemies with zero alarms.
+                    </>
+                  ) : (
+                    <>
+                      L&apos;attacco pesante combinato con <strong>Amalgam Organ Shatter (+60%)</strong>, <strong>Killing Blow (+60%)</strong> e <strong>Melee Elementalist (+60%)</strong> riduce la carica a <strong>0.25s</strong>, traslando Titania oltre vetrate spesse e barriere laser verso il nemico bersagliato senza allarmi.
+                    </>
+                  )}
                 </p>
               </div>
               <div className={`col-span-6 rounded-lg border p-2.5 text-[8px] flex flex-col justify-center ${subtleBox}`}>
                 <div className={`font-chakra font-bold uppercase text-[8.8px] mb-1 ${cyanAccent}`}>
-                  Upgrade Opzionali per Variante 8-Slot (+30m Teletrasporto)
+                  {t('Upgrade Opzionali per Variante 8-Slot (+30m Teletrasporto)', 'Optional 8-Slot Upgrades (+30m Teleport)')}
                 </div>
                 <ul className="space-y-0.5 leading-snug">
-                  {TWIN_BASOLK_OPTIONAL_UPGRADES.slice(0, 3).map((u) => (
+                  {weaponData.optionalUpgrades.slice(0, 3).map((u) => (
                     <li key={u.id}>
                       <strong>{u.name}</strong> ({u.priceEstimate}): {u.description}
                     </li>
@@ -322,7 +374,7 @@ export const TitaniaPrintCarousel: React.FC<TitaniaPrintCarouselProps> = ({
             <div className="flex items-center justify-between border-b border-[#10b981]/30 pb-1.5">
               <div className="flex items-center space-x-2">
                 <span className="px-2 py-0.5 rounded bg-[#10b981] text-black font-chakra font-black text-[8.5px] uppercase">
-                  SEZIONE 3 • COMPAGNO
+                  {t('SEZIONE 3 • COMPAGNO', 'SECTION 3 • COMPANION')}
                 </span>
                 <h2 className="font-chakra font-extrabold text-sm uppercase tracking-wider">
                   MOA OLORO [30] — AUTO-HACKING 100% (2.0s)
@@ -333,14 +385,14 @@ export const TitaniaPrintCarousel: React.FC<TitaniaPrintCarouselProps> = ({
                 </span>
               </div>
               <span className={`font-mono text-[8.2px] font-bold ${cyanAccent}`}>
-                {MOA_BUILD_PARTS.vendor}
+                {companionData.parts.vendor}
               </span>
             </div>
 
             {/* 4 Essential MOA Video Mods + Assembly Box */}
             <div className="grid grid-cols-12 gap-2.5 items-stretch my-1.5">
               <div className="col-span-9 grid grid-cols-4 gap-2">
-                {MOA_VIDEO_MODS.map((mod) => (
+                {companionData.videoMods.map((mod) => (
                   <PrintModCard key={mod.id} mod={mod} heightClass="h-[246px]" isLightTheme={isLightTheme} />
                 ))}
               </div>
@@ -348,39 +400,60 @@ export const TitaniaPrintCarousel: React.FC<TitaniaPrintCarouselProps> = ({
               <div className={`col-span-3 rounded-lg border p-2.5 flex flex-col justify-between text-[8px] ${subtleBox}`}>
                 <div>
                   <div className={`font-chakra font-bold uppercase text-[8.8px] mb-1.5 ${emeraldAccent}`}>
-                    Componenti da Legs (Fortuna)
+                    {t('Componenti da Legs (Fortuna)', 'Legs Components (Fortuna)')}
                   </div>
                   <ul className="space-y-1 leading-snug">
-                    <li><strong>Testa:</strong> {MOA_BUILD_PARTS.modelHead}</li>
+                    <li><strong>{t('Testa:', 'Head:')}</strong> {companionData.parts.modelHead}</li>
                     <li><strong>Core:</strong> Drex / Aegisron</li>
                     <li><strong>Gyro:</strong> Athelar</li>
                     <li><strong>Bracket:</strong> Tian (Vazarin/Madurai)</li>
-                    <li className="text-[7.5px] opacity-85">Gildare a R30 per polarità.</li>
+                    <li className="text-[7.5px] opacity-85">
+                      {t('Gildare a R30 per polarità.', 'Gild at R30 for free polarity.')}
+                    </li>
                   </ul>
                 </div>
                 <div className="pt-2 border-t border-current/15 space-y-1">
-                  <div className={`font-chakra font-bold uppercase text-[8.2px] ${goldAccent}`}>Mod Radar &amp; Utility:</div>
+                  <div className={`font-chakra font-bold uppercase text-[8.2px] ${goldAccent}`}>
+                    {t('Mod Radar & Utility:', 'Radar & Utility Mods:')}
+                  </div>
                   <div className="leading-snug">
-                    <strong>{MOA_OPTIONAL_UPGRADES[0].name}</strong> (+55m Radar nemici dietro i vetri) • <strong>Tractor Beam</strong> (-50% Gravità Planata) • <strong>Medi-Ray</strong> (+12% HP).
+                    <strong>{companionData.optionalUpgrades[0].name}</strong>{' '}
+                    ({t('+55m Radar nemici dietro i vetri', '+55m Enemy Radar behind glass')}) •{' '}
+                    <strong>Tractor Beam</strong> ({t('-50% Gravità Planata', '-50% Aim Glide Gravity')}) •{' '}
+                    <strong>Medi-Ray</strong> (+12% HP).
                   </div>
                 </div>
               </div>
             </div>
 
             <div className={`rounded-lg border-l-4 border-[#10b981] px-3 py-2 text-[8.3px] leading-snug ${subtleBox}`}>
-              <strong className={emeraldAccent}>Come Funziona in Caveau:</strong> Con <em>Master&apos;s Summons</em> (Helminth Slot 2) teletrasporti il MOA direttamente sul terminale protetto alle tue spalle; il precetto <strong>Security Override</strong> avvia e completa automaticamente l&apos;hack al 100% in 2.0s senza mai scendere da Razorwing!
+              {lang === 'en' ? (
+                <>
+                  <strong className={emeraldAccent}>Inside the Vault:</strong> Cast <em>Master&apos;s Summons</em> (Helminth Slot 2) to teleport your MOA straight onto the vault terminal behind you; <strong>Security Override</strong> immediately triggers 100% auto-hacking in 2.0s without leaving Razorwing!
+                </>
+              ) : (
+                <>
+                  <strong className={emeraldAccent}>Come Funziona in Caveau:</strong> Con <em>Master&apos;s Summons</em> (Helminth Slot 2) teletrasporti il MOA direttamente sul terminale protetto alle tue spalle; il precetto <strong>Security Override</strong> avvia e completa automaticamente l&apos;hack al 100% in 2.0s senza mai scendere da Razorwing!
+                </>
+              )}
             </div>
           </div>
         </div>
 
-        {renderFooter(2, 'SEZIONI 2 & 3 • TWIN BASOLK & MOA OLORO')}
+        {renderFooter(2, t('SEZIONI 2 & 3 • TWIN BASOLK & MOA OLORO', 'SECTIONS 2 & 3 • TWIN BASOLK & MOA OLORO'))}
       </section>
 
       {/* =================================================================== */}
       {/* SLIDE 3 / 4: SEZIONE 4 (PARAZON + GEAR) & SEZIONE 5 (MECCANICA VETRI) */}
       {/* =================================================================== */}
       <section className={`print-carousel-sheet ${sheetBase}`}>
-        {renderTopHeader(3, 'SEZIONE 4 (PARAZON & GEAR FAILSAFE) + SEZIONE 5 (MECCANICA ATTRAVERSO I VETRI)')}
+        {renderTopHeader(
+          3,
+          t(
+            'SEZIONE 4 (PARAZON & GEAR FAILSAFE) + SEZIONE 5 (MECCANICA ATTRAVERSO I VETRI)',
+            'SECTION 4 (PARAZON & FAILSAFE GEAR) + SECTION 5 (GLASS BLINK MECHANICS)'
+          )
+        )}
 
         <div className="flex-1 flex flex-col gap-3 py-2 min-h-0">
           {/* SEZIONE 4: PARAZON 4 MOD + GEAR WHEEL 4 ITEMS */}
@@ -388,33 +461,33 @@ export const TitaniaPrintCarousel: React.FC<TitaniaPrintCarouselProps> = ({
             <div className="flex items-center justify-between border-b border-[#6366f1]/30 pb-1.5">
               <div className="flex items-center space-x-2">
                 <span className="px-2 py-0.5 rounded bg-[#6366f1] text-white font-chakra font-black text-[8.5px] uppercase">
-                  SEZIONE 4 • PARAZON &amp; GEAR
+                  {t('SEZIONE 4 • PARAZON & GEAR', 'SECTION 4 • PARAZON & GEAR')}
                 </span>
                 <h2 className="font-chakra font-extrabold text-sm uppercase tracking-wider">
-                  UPGRADES PARAZON (CONFIG B) + KIT FAIL-SAFE
+                  UPGRADES PARAZON (CONFIG B) + {t('KIT FAIL-SAFE', 'FAIL-SAFE KIT')}
                 </h2>
               </div>
               <span className={`font-mono text-[8.2px] font-bold ${cyanAccent}`}>
-                30% Instant Hack + 15s Invisibilità post-hack + Runtime Sprint
+                {t('30% Instant Hack + 15s Invisibilità post-hack + Runtime Sprint', '30% Instant Hack + 15s Post-Hack Invisibility + Runtime Sprint')}
               </span>
             </div>
 
             {/* 4 Parazon Mods */}
             <div className="grid grid-cols-4 gap-2.5">
-              {PARAZON_VIDEO_MODS.map((mod) => (
+              {parazonData.videoMods.map((mod) => (
                 <PrintModCard
                   key={mod.id}
                   mod={mod}
-                  slotTag="SLOT HACKING"
+                  slotTag={t('SLOT HACKING', 'HACKING SLOT')}
                   heightClass="h-[224px]"
                   isLightTheme={isLightTheme}
                 />
               ))}
-              {PARAZON_OPTIONAL_UPGRADES.map((mod) => (
+              {parazonData.optionalUpgrades.map((mod) => (
                 <PrintModCard
                   key={mod.id}
                   mod={mod}
-                  slotTag="OPZIONALE"
+                  slotTag={t('OPZIONALE', 'OPTIONAL')}
                   slotTagRight="SPRINT +75%"
                   heightClass="h-[224px]"
                   isLightTheme={isLightTheme}
@@ -422,9 +495,9 @@ export const TitaniaPrintCarousel: React.FC<TitaniaPrintCarouselProps> = ({
               ))}
             </div>
 
-            {/* 4 Useful Gear Items (All CDN icons verified + full Obtain + Effect details) */}
+            {/* 4 Useful Gear Items */}
             <div className="grid grid-cols-4 gap-2.5">
-              {USEFUL_GEAR.map((g) => (
+              {gearItems.map((g) => (
                 <div key={g.id} className={`rounded-lg border p-2.5 text-[7.8px] flex flex-col justify-between ${subtleBox}`}>
                   <div>
                     <div className="flex items-center space-x-2 mb-1.5">
@@ -440,11 +513,11 @@ export const TitaniaPrintCarousel: React.FC<TitaniaPrintCarouselProps> = ({
                       </div>
                     </div>
                     <p className="leading-snug mb-1 opacity-90">
-                      <strong>Ottenimento:</strong> {g.howToGet}
+                      <strong>{t('Ottenimento:', 'Obtain:')}</strong> {g.howToGet}
                     </p>
                   </div>
                   <p className={`leading-snug pt-1 border-t border-current/15 font-medium ${isLightTheme ? 'text-sky-900' : 'text-cyan-200'}`}>
-                    <strong>Effetto:</strong> {g.utilityEffect}
+                    <strong>{t('Effetto:', 'Effect:')}</strong> {g.utilityEffect}
                   </p>
                 </div>
               ))}
@@ -456,19 +529,22 @@ export const TitaniaPrintCarousel: React.FC<TitaniaPrintCarouselProps> = ({
             <div className="flex items-center justify-between border-b border-[#06b6d4]/30 pb-1.5">
               <div className="flex items-center space-x-2">
                 <span className="px-2 py-0.5 rounded bg-[#0891b2] text-white font-chakra font-black text-[8.5px] uppercase">
-                  SEZIONE 5 • FISICA RAYCAST
+                  {t('SEZIONE 5 • FISICA RAYCAST', 'SECTION 5 • RAYCAST PHYSICS')}
                 </span>
                 <h2 className="font-chakra font-extrabold text-sm uppercase tracking-wider">
-                  COME FUNZIONA IL TELETRASPORTO ATTRAVERSO I VETRI (4 SCENARI)
+                  {t(
+                    'COME FUNZIONA IL TELETRASPORTO ATTRAVERSO I VETRI (4 SCENARI)',
+                    'HOW HEAVY ATTACK GLASS TELEPORT WORKS (4 SCENARIOS)'
+                  )}
                 </h2>
               </div>
               <span className={`font-mono text-[8.2px] font-bold ${emeraldAccent}`}>
-                Raggio Massimo: 25m Base ➔ 30m Set Amar
+                {t('Raggio Massimo: 25m Base ➔ 30m Set Amar', 'Max Range: 25m Base ➔ 30m Amar Set')}
               </span>
             </div>
 
             <div className="grid grid-cols-2 gap-2.5 flex-1 mt-2">
-              {GLASS_MECHANICS.map((rule) => {
+              {glassRules.map((rule) => {
                 const isDanger = rule.illustrationType === 'no-enemy';
                 return (
                   <div
@@ -493,12 +569,12 @@ export const TitaniaPrintCarousel: React.FC<TitaniaPrintCarouselProps> = ({
                       >
                         {rule.title}
                       </div>
-                      <div><strong>Condizione:</strong> {rule.triggerCondition}</div>
-                      <div><strong>Azione:</strong> {rule.actionRequired}</div>
-                      <div><strong>Esito:</strong> {rule.outcome}</div>
+                      <div><strong>{t('Condizione:', 'Condition:')}</strong> {rule.triggerCondition}</div>
+                      <div><strong>{t('Azione:', 'Action:')}</strong> {rule.actionRequired}</div>
+                      <div><strong>{t('Esito:', 'Outcome:')}</strong> {rule.outcome}</div>
                     </div>
                     <div className="pt-1.5 mt-1 border-t border-current/15 text-[7.8px] opacity-90">
-                      <strong className={goldAccent}>Perché Funziona:</strong> {rule.whyItWorks}
+                      <strong className={goldAccent}>{t('Perché Funziona:', 'Why It Works:')}</strong> {rule.whyItWorks}
                     </div>
                   </div>
                 );
@@ -507,42 +583,76 @@ export const TitaniaPrintCarousel: React.FC<TitaniaPrintCarouselProps> = ({
           </div>
         </div>
 
-        {renderFooter(3, 'SEZIONI 4 & 5 • PARAZON, GEAR & MECCANICA VETRI')}
+        {renderFooter(3, t('SEZIONI 4 & 5 • PARAZON, GEAR & MECCANICA VETRI', 'SECTIONS 4 & 5 • PARAZON, GEAR & GLASS BLINK'))}
       </section>
 
       {/* =================================================================== */}
       {/* SLIDE 4 / 4: SEZIONE 6 (RESET SPEEDRUN & DROP TABLES) + SEZ. 7 NOTE */}
       {/* =================================================================== */}
       <section className={`print-carousel-sheet ${sheetBase}`}>
-        {renderTopHeader(4, 'SEZIONE 6 (FUNZIONAMENTO SPEEDRUN & TABELLE DROP) + SEZIONE 7 (NOTE FINALI)')}
+        {renderTopHeader(
+          4,
+          t(
+            'SEZIONE 6 (FUNZIONAMENTO SPEEDRUN & TABELLE DROP) + SEZIONE 7 (NOTE FINALI)',
+            'SECTION 6 (SPEEDRUN LOOP & DROP TABLES) + SECTION 7 (FINAL NOTES)'
+          )
+        )}
 
         <div className="flex-1 flex flex-col gap-2.5 py-2 min-h-0">
           {/* Speedrun Reset Flow (4 Steps) */}
           <div className={`rounded-xl border p-2.5 space-y-2 ${cardSurface}`}>
             <div className="flex items-center justify-between">
               <div className={`font-chakra font-extrabold text-[10px] uppercase ${goldAccent}`}>
-                MECCANICA &quot;RESET LEGALE&quot; IN 45 SECONDI (NON USARE ABBANDONA MISSIONE!)
+                {t(
+                  'MECCANICA "RESET LEGALE" IN 45 SECONDI (NON USARE ABBANDONA MISSIONE!)',
+                  '45-SECOND "LEGAL RESET" MECHANIC (NEVER ABORT MISSION!)'
+                )}
               </div>
               <span className={`font-mono text-[8.5px] font-bold ${emeraldAccent}`}>
-                Caveau A Solo: ~220 Pl/Ora vs A+B+C: ~85 Pl/Ora
+                {t('Caveau A Solo: ~220 Pl/Ora vs A+B+C: ~85 Pl/Ora', 'Vault A Only: ~220 Plat/Hr vs A+B+C: ~85 Plat/Hr')}
               </span>
             </div>
             <div className="grid grid-cols-4 gap-2 text-[8.2px] leading-snug">
               <div className={`rounded border p-2 ${subtleBox}`}>
                 <div className={`font-mono font-bold text-[8.5px] mb-0.5 ${cyanAccent}`}>00:00 • SPAWN</div>
-                <div>755 Energia piena da Preparation. Attiva Razorwing (4) + Razorwing Blitz e raggiungi il primo Caveau.</div>
+                <div>
+                  {t(
+                    '755 Energia piena da Preparation. Attiva Razorwing (4) + Razorwing Blitz e raggiungi il primo Caveau.',
+                    'Full 755 Energy via Preparation. Cast Razorwing (4) + Razorwing Blitz and blitz straight to Vault A.'
+                  )}
+                </div>
               </div>
               <div className={`rounded border p-2 ${subtleBox}`}>
-                <div className={`font-mono font-bold text-[8.5px] mb-0.5 ${goldAccent}`}>00:25 • CAVEAU A</div>
-                <div>Teleport 30m oltre il vetro + Master&apos;s Summons: il MOA Oloro hackerizza il terminale al 100% in 2.0s.</div>
+                <div className={`font-mono font-bold text-[8.5px] mb-0.5 ${goldAccent}`}>00:25 • {t('CAVEAU A', 'VAULT A')}</div>
+                <div>
+                  {t(
+                    "Teleport 30m oltre il vetro + Master's Summons: il MOA Oloro hackerizza il terminale al 100% in 2.0s.",
+                    "30m Heavy blink through glass + Master's Summons: Oloro MOA auto-hacks the terminal at 100% in 2.0s."
+                  )}
+                </div>
               </div>
               <div className={`rounded border p-2 ${subtleBox}`}>
-                <div className={`font-mono font-bold text-[8.5px] mb-0.5 ${emeraldAccent}`}>00:40 • ESTRAZIONE</div>
-                <div><strong>1 caveau estratto = vittoria</strong> (su Pavlov basta il Caveau A!). Ignora B e C, vola dritto a Estrazione Verde.</div>
+                <div className={`font-mono font-bold text-[8.5px] mb-0.5 ${emeraldAccent}`}>00:40 • {t('ESTRAZIONE', 'EXTRACTION')}</div>
+                <div>
+                  {lang === 'en' ? (
+                    <>
+                      <strong>1 vault extracted = win</strong> (on Pavlov Vault A alone clears mission!). Skip B &amp; C and fly straight to Extraction.
+                    </>
+                  ) : (
+                    <>
+                      <strong>1 caveau estratto = vittoria</strong> (su Pavlov basta il Caveau A!). Ignora B e C, vola dritto a Estrazione Verde.
+                    </>
+                  )}
+                </div>
               </div>
               <div className="rounded border-2 border-[#c5a059] bg-[#060b14] text-slate-100 p-2">
-                <div className="font-mono font-bold text-[8.5px] text-[#ffd54f] mb-0.5">00:45 • RILANCIO</div>
-                <div>Riscuoti subito i drop (Blood Rush 11.28% = ~20p) e premi &quot;Riprova Missione&quot; per riavviare.</div>
+                <div className="font-mono font-bold text-[8.5px] text-[#ffd54f] mb-0.5">00:45 • {t('RILANCIO', 'REPEAT')}</div>
+                <div>
+                  {t(
+                    'Riscuoti subito i drop (Blood Rush 11.28% = ~20p) e premi "Riprova Missione" per riavviare.',
+                    'Keep rewards instantly (Blood Rush 11.28% = ~20p) and hit "Repeat Mission" to restart.'
+                  )}
+                </div>
               </div>
             </div>
           </div>
@@ -551,10 +661,11 @@ export const TitaniaPrintCarousel: React.FC<TitaniaPrintCarouselProps> = ({
           <div className={`rounded-xl border p-2.5 space-y-2 ${cardSurface}`}>
             <div className="flex items-center justify-between border-b border-[#c5a059]/40 pb-1">
               <div className="font-chakra font-extrabold text-[10px] uppercase">
-                NODO TOP: {pavlov.nodeName.toUpperCase()} • {pavlov.planet} ({pavlov.tier})
+                {t('NODO TOP:', 'TOP NODE:')} {pavlov.nodeName.toUpperCase()} • {pavlov.planet} ({pavlov.tier})
               </div>
               <div className={`font-mono text-[8.5px] font-bold ${emeraldAccent}`}>
-                Tempo Medio: {pavlov.avgClearTimeSec}s • Resa: ~{pavlov.platPerHour} Platino/Ora (Rotazione Migliore: {pavlov.bestRotationForProfit})
+                {t('Tempo Medio:', 'Avg Clear:')} {pavlov.avgClearTimeSec}s • {t('Resa:', 'Yield:')} ~{pavlov.platPerHour}{' '}
+                {t('Platino/Ora (Rotazione Migliore:', 'Plat/Hr (Best Rotation:')} {pavlov.bestRotationForProfit})
               </div>
             </div>
 
@@ -567,12 +678,12 @@ export const TitaniaPrintCarousel: React.FC<TitaniaPrintCarouselProps> = ({
                         rot.rotation === 'A' ? emeraldAccent : rot.rotation === 'C' ? cyanAccent : goldAccent
                       }`}
                     >
-                      ROTAZIONE {rot.rotation} • Caveau {rot.rotation}
+                      {t(`ROTAZIONE ${rot.rotation} • Caveau ${rot.rotation}`, `ROTATION ${rot.rotation} • Vault ${rot.rotation}`)}
                     </div>
                     <table className="w-full text-left border-collapse">
                       <thead>
                         <tr className="opacity-70 font-mono text-[7.2px]">
-                          <th>Oggetto</th>
+                          <th>{t('Oggetto', 'Item')}</th>
                           <th>%</th>
                           <th className="text-right">Med. PL</th>
                         </tr>
@@ -596,7 +707,7 @@ export const TitaniaPrintCarousel: React.FC<TitaniaPrintCarouselProps> = ({
             </div>
 
             <div className={`rounded border-l-4 border-[#c5a059] px-2.5 py-1 text-[8px] leading-snug ${subtleBox}`}>
-              <strong className={goldAccent}>Regola Specifica Pavlov Lua:</strong> {pavlov.whyThisRotation}
+              <strong className={goldAccent}>{t('Regola Specifica Pavlov Lua:', 'Pavlov Lua Special Rule:')}</strong> {pavlov.whyThisRotation}
             </div>
           </div>
 
@@ -604,20 +715,23 @@ export const TitaniaPrintCarousel: React.FC<TitaniaPrintCarouselProps> = ({
           <div className={`rounded-xl border p-2.5 space-y-1.5 ${cardSurface}`}>
             <div className="flex items-center justify-between">
               <div className={`font-chakra font-bold text-[9.5px] uppercase ${cyanAccent}`}>
-                ALTRI NODI SPY PROFITTEVOLI (MEDIANA 30GG WARFRAME.MARKET NOV 2026)
+                {t(
+                  'ALTRI NODI SPY PROFITTEVOLI (MEDIANA 30GG WARFRAME.MARKET NOV 2026)',
+                  'OTHER PROFITABLE SPY NODES (30-DAY MEDIAN WARFRAME.MARKET NOV 2026)'
+                )}
               </div>
               <span className={`font-mono text-[7.8px] ${mutedText}`}>
-                Nodi Standard: 1° = Rot A • 2° = Rot B • 3° = Rot C
+                {t('Nodi Standard: 1° = Rot A • 2° = Rot B • 3° = Rot C', 'Standard Nodes: 1st = Rot A • 2nd = Rot B • 3rd = Rot C')}
               </span>
             </div>
             <table className="w-full text-left text-[8.2px] border-collapse">
               <thead>
                 <tr className="bg-[#060b14] text-[#ffd54f] font-chakra uppercase text-[8px]">
-                  <th className="p-1.5">Nodo &amp; Pianeta</th>
+                  <th className="p-1.5">{t('Nodo & Pianeta', 'Node & Planet')}</th>
                   <th className="p-1.5">Tier</th>
-                  <th className="p-1.5">Tempo Run</th>
-                  <th className="p-1.5">Pl / Ora</th>
-                  <th className="p-1.5">Drop Chiave Rotazione C / B</th>
+                  <th className="p-1.5">{t('Tempo Run', 'Run Time')}</th>
+                  <th className="p-1.5">{t('Pl / Ora', 'Plat / Hr')}</th>
+                  <th className="p-1.5">{t('Drop Chiave Rotazione C / B', 'Key Drops Rotation C / B')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -645,10 +759,10 @@ export const TitaniaPrintCarousel: React.FC<TitaniaPrintCarouselProps> = ({
           <div className="grid grid-cols-12 gap-2.5 flex-1">
             <div className={`col-span-7 rounded-xl border p-2.5 flex flex-col justify-between ${cardSurface}`}>
               <div className={`font-chakra font-bold text-[9.2px] uppercase mb-1.5 ${goldAccent}`}>
-                SEZIONE 7 • NOTE TECNICHE E SPIEGAZIONE SINTETICA
+                {t('SEZIONE 7 • NOTE TECNICHE E SPIEGAZIONE SINTETICA', 'SECTION 7 • TECHNICAL NOTES & 2-LINE SUMMARY')}
               </div>
               <div className="grid grid-cols-2 gap-2 text-[7.9px] leading-snug flex-1">
-                {TECHNICAL_EXPLANATIONS.map((item) => (
+                {techExplanations.map((item) => (
                   <div key={item.id} className={`rounded border p-2 ${subtleBox}`}>
                     <strong className={`block mb-0.5 ${cyanAccent}`}>{item.title}</strong>
                     <span>{item.summaryTwoLines}</span>
@@ -660,14 +774,23 @@ export const TitaniaPrintCarousel: React.FC<TitaniaPrintCarouselProps> = ({
             <div className={`col-span-5 rounded-xl border p-2.5 flex flex-col justify-between ${cardSurface}`}>
               <div>
                 <div className={`font-chakra font-bold text-[9.2px] uppercase mb-1.5 ${emeraldAccent}`}>
-                  REPERIMENTO RAPIDO &amp; PROTOCOLLO ANTI-FALLIMENTO
+                  {t('REPERIMENTO RAPIDO & PROTOCOLLO ANTI-FALLIMENTO', 'FAST SOURCING & ANTI-FAIL PROTOCOL')}
                 </div>
-                <ul className="space-y-1.5 text-[8px] leading-snug">
-                  <li><strong>1. Twin Basolk:</strong> Schema nel Lab. Chimico del Dojo Clan (richiede Dual Zoren + Dual Cleavers). 0 Forma necessari grazie a Swirling Tiger (+10 Cap).</li>
-                  <li><strong>2. Set Amar &amp; Rift Strike:</strong> Taglie Narmer (Terra/Vallis) o scambio rapido su Warframe.market (~10-15p totali).</li>
-                  <li><strong>3. MOA Oloro:</strong> Assemblato da Legs a Fortuna (Venere); gildare a Rango 30 per sbloccare la polarità gratuita.</li>
-                  <li><strong>4. Mod Archon Kahl:</strong> Sostituisci Primed Flow/Continuity con Archon Flow/Continuity (~25p già R10).</li>
-                </ul>
+                {lang === 'en' ? (
+                  <ul className="space-y-1.5 text-[8px] leading-snug">
+                    <li><strong>1. Twin Basolk:</strong> Blueprint in Clan Dojo Chem Lab (builds from Dual Zoren + Dual Cleavers). 0 Forma needed via Swirling Tiger (+10 Cap).</li>
+                    <li><strong>2. Amar Set &amp; Rift Strike:</strong> Narmer Bounties (Earth/Vallis) or instant trade on Warframe.market (~10-15p total).</li>
+                    <li><strong>3. MOA Oloro:</strong> Crafted by Legs in Fortuna (Venus); gild at Rank 30 to unlock a free polarity slot.</li>
+                    <li><strong>4. Kahl Archon Mods:</strong> Swap Primed Flow/Continuity for Archon Flow/Continuity (~25p pre-maxed R10).</li>
+                  </ul>
+                ) : (
+                  <ul className="space-y-1.5 text-[8px] leading-snug">
+                    <li><strong>1. Twin Basolk:</strong> Schema nel Lab. Chimico del Dojo Clan (richiede Dual Zoren + Dual Cleavers). 0 Forma necessari grazie a Swirling Tiger (+10 Cap).</li>
+                    <li><strong>2. Set Amar &amp; Rift Strike:</strong> Taglie Narmer (Terra/Vallis) o scambio rapido su Warframe.market (~10-15p totali).</li>
+                    <li><strong>3. MOA Oloro:</strong> Assemblato da Legs a Fortuna (Venere); gildare a Rango 30 per sbloccare la polarità gratuita.</li>
+                    <li><strong>4. Mod Archon Kahl:</strong> Sostituisci Primed Flow/Continuity con Archon Flow/Continuity (~25p già R10).</li>
+                  </ul>
+                )}
               </div>
               <div
                 className={`p-2 rounded border text-[8px] leading-snug ${
@@ -676,13 +799,21 @@ export const TitaniaPrintCarousel: React.FC<TitaniaPrintCarouselProps> = ({
                     : 'bg-[#1a070c] border-rose-500/60 text-rose-200'
                 }`}
               >
-                <strong>PROTOCOLLO FAILSAFE:</strong> Se scatta un allarme o parte il countdown purge, attiva subito <strong>Liset Air Support</strong> dalla Gear Wheel per congelare il timer!
+                {lang === 'en' ? (
+                  <>
+                    <strong>FAILSAFE PROTOCOL:</strong> If an alarm triggers a data purge countdown, immediately deploy <strong>Liset Air Support</strong> from your Gear Wheel to freeze the timer!
+                  </>
+                ) : (
+                  <>
+                    <strong>PROTOCOLLO FAILSAFE:</strong> Se scatta un allarme o parte il countdown purge, attiva subito <strong>Liset Air Support</strong> dalla Gear Wheel per congelare il timer!
+                  </>
+                )}
               </div>
             </div>
           </div>
         </div>
 
-        {renderFooter(4, 'SEZIONI 6 & 7 • SPEEDRUN RESET, DROP & NOTE')}
+        {renderFooter(4, t('SEZIONI 6 & 7 • SPEEDRUN RESET, DROP & NOTE', 'SECTIONS 6 & 7 • SPEEDRUN RESET, DROPS & NOTES'))}
       </section>
     </div>
   );

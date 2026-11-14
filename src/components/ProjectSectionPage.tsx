@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useLanguage } from '../i18n/LanguageContext';
 import {
   Sparkles,
   GitBranch,
@@ -14,6 +15,7 @@ export const ProjectSectionPage: React.FC<{ onNavigateHome: () => void; isLightT
   onNavigateHome,
   isLightTheme = false,
 }) => {
+  const { t } = useLanguage();
   const [activeTab, setActiveTab] = useState<'progetto' | 'changelog' | 'scalabilita'>('scalabilita');
 
   const cyanText = isLightTheme ? 'text-sky-800' : 'text-[#00e5ff]';
@@ -42,12 +44,12 @@ export const ProjectSectionPage: React.FC<{ onNavigateHome: () => void; isLightT
             }`}
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Torna al Catalogo Build</span>
+            <span>{t('Torna al Catalogo Build', 'Back to Build Catalog')}</span>
           </button>
           <span className={`hidden sm:inline ${isLightTheme ? 'text-slate-400' : 'text-slate-600'}`}>•</span>
           <div className={`flex items-center space-x-2 text-xs font-chakra ${goldText}`}>
             <Sparkles className={`w-4 h-4 ${cyanText}`} />
-            <span className="font-bold uppercase tracking-wider">Sezione Riservata • Il Progetto &amp; Visione</span>
+            <span className="font-bold uppercase tracking-wider">{t('Sezione Riservata • Il Progetto & Visione', 'Project Section • Idea & Vision')}</span>
           </div>
         </div>
 
@@ -67,7 +69,7 @@ export const ProjectSectionPage: React.FC<{ onNavigateHome: () => void; isLightT
                 : 'text-slate-400 hover:text-white hover:bg-white/5'
             }`}
           >
-            Scalabilità &amp; Piattaforma 2.0
+            {t('Scalabilità & Piattaforma 2.0', 'Scalability & Platform 2.0')}
           </button>
           <button
             onClick={() => setActiveTab('progetto')}
@@ -79,7 +81,7 @@ export const ProjectSectionPage: React.FC<{ onNavigateHome: () => void; isLightT
                 : 'text-slate-400 hover:text-white hover:bg-white/5'
             }`}
           >
-            L&apos;Idea &amp; Visione
+            {t("L'Idea & Visione", 'Concept & Vision')}
           </button>
           <button
             onClick={() => setActiveTab('changelog')}
@@ -91,7 +93,7 @@ export const ProjectSectionPage: React.FC<{ onNavigateHome: () => void; isLightT
                 : 'text-slate-400 hover:text-white hover:bg-white/5'
             }`}
           >
-            Changelog Sviluppo
+            {t('Changelog Sviluppo', 'Dev Changelog')}
           </button>
         </div>
       </div>
@@ -110,14 +112,14 @@ export const ProjectSectionPage: React.FC<{ onNavigateHome: () => void; isLightT
             <div>
               <div className={`flex items-center space-x-2 text-xs font-chakra font-bold uppercase tracking-wider ${goldText}`}>
                 <GitBranch className={`w-4 h-4 ${cyanText}`} />
-                <span>Roadmap di Evoluzione &amp; Scalabilità della Piattaforma</span>
+                <span>{t('Roadmap di Evoluzione & Scalabilità della Piattaforma', 'Platform Evolution & Scalability Roadmap')}</span>
               </div>
               <h3
                 className={`font-chakra text-xl md:text-2xl font-bold uppercase tracking-wider mt-1 ${
                   isLightTheme ? 'text-slate-900' : 'text-white'
                 }`}
               >
-                Verso la Piattaforma 2.0: Hub Comunitario &amp; AI Build Creator
+                {t('Verso la Piattaforma 2.0: Hub Comunitario & AI Build Creator', 'Toward Platform 2.0: Community Hub & AI Build Creator')}
               </h3>
             </div>
             <div
@@ -128,7 +130,7 @@ export const ProjectSectionPage: React.FC<{ onNavigateHome: () => void; isLightT
               }`}
             >
               <Sparkles className={`w-3.5 h-3.5 ${cyanText}`} />
-              <span>Visione Strategica &amp; Obiettivo Finale</span>
+              <span>{t('Visione Strategica & Obiettivo Finale', 'Strategic Vision & Endgame Goal')}</span>
             </div>
           </div>
 
@@ -156,7 +158,7 @@ export const ProjectSectionPage: React.FC<{ onNavigateHome: () => void; isLightT
                     isLightTheme ? 'text-slate-900' : 'text-white'
                   }`}
                 >
-                  VERSO COSA PUNTA TUTTO QUESTO? IL TRAGUARDO FINALE
+                  {t('VERSO COSA PUNTA TUTTO QUESTO? IL TRAGUARDO FINALE', 'WHERE IS THIS ALL HEADED? THE ENDGAME VISION')}
                 </h4>
               </div>
               <span
@@ -166,34 +168,41 @@ export const ProjectSectionPage: React.FC<{ onNavigateHome: () => void; isLightT
                     : 'text-[#00ff88] bg-black/60 border-[#00ff88]/30'
                 }`}
               >
-                OBIETTIVO: NUOVO STANDARD MONDIALE PER WARFRAME
+                {t('OBIETTIVO: NUOVO STANDARD MONDIALE PER WARFRAME', 'GOAL: THE NEW GLOBAL STANDARD FOR WARFRAME')}
               </span>
             </div>
 
             <p className={`text-sm leading-relaxed font-sans ${isLightTheme ? 'text-slate-800' : 'text-slate-200'}`}>
-              Tutto il lavoro di ingegnerizzazione, la fedeltà visiva 1:1 e l&apos;integrazione del motore AI puntano a un unico, chiaro traguardo:
-              <strong> superare ed eliminare le piattaforme attuali (come Overframe, screenshot sgranati o fogli di calcolo disordinati)</strong>,
-              creando il <strong>primo Portale SaaS Comunitario di nuova generazione</strong> per il theorycrafting, le guide e l&apos;economia di Warframe.
+              {t(
+                'Tutto il lavoro di ingegnerizzazione, la fedeltà visiva 1:1 e l\'integrazione del motore AI puntano a un unico, chiaro traguardo: superare ed eliminare le piattaforme attuali (come Overframe, screenshot sgranati o fogli di calcolo disordinati), creando il primo Portale SaaS Comunitario di nuova generazione per il theorycrafting, le guide e l\'economia di Warframe.',
+                'All our engineering, 1:1 in-game visual fidelity, and AI schema pipelines converge on one objective: replacing outdated builders, blurry screenshots, and messy spreadsheets with a next-generation Community Portal for Warframe theorycrafting, guides, and live Platinum economics.'
+              )}
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
               <div className={`p-3.5 rounded-xl border space-y-1.5 ${isLightTheme ? 'bg-white border-sky-300 shadow-sm' : 'bg-black/60 border-cyan-500/30'}`}>
                 <div className={`text-xs font-chakra font-bold uppercase flex items-center space-x-1.5 ${cyanText}`}>
                   <span className={`w-2 h-2 rounded-full ${isLightTheme ? 'bg-sky-700' : 'bg-[#00e5ff]'}`} />
-                  <span>1. Il Nuovo Overframe</span>
+                  <span>{t('1. Il Nuovo Overframe', '1. Beyond Overframe')}</span>
                 </div>
                 <p className={`text-[11px] leading-normal ${bodyText}`}>
-                  Sostituire le vecchie UI piatte con le <strong>vere Mod Card 3D animate di Warframe</strong>, calcolo esatto di drain, polarità e asset ufficiali da CDN.
+                  {t(
+                    'Sostituire le vecchie UI piatte con le vere Mod Card 3D animate di Warframe, calcolo esatto di drain, polarità e asset ufficiali da CDN.',
+                    'Replace flat legacy tables with authentic chamfered Warframe Mod Cards, accurate drain/polarity math, and official CDN art.'
+                  )}
                 </p>
               </div>
 
               <div className={`p-3.5 rounded-xl border space-y-1.5 ${isLightTheme ? 'bg-white border-amber-300 shadow-sm' : 'bg-black/60 border-amber-500/30'}`}>
                 <div className={`text-xs font-chakra font-bold uppercase flex items-center space-x-1.5 ${goldText}`}>
                   <span className={`w-2 h-2 rounded-full ${isLightTheme ? 'bg-amber-700' : 'bg-[#ffd54f]'}`} />
-                  <span>2. Democratizzazione AI</span>
+                  <span>{t('2. Democratizzazione AI', '2. AI Build Creation')}</span>
                 </div>
                 <p className={`text-[11px] leading-normal ${bodyText}`}>
-                  Permettere a <strong>qualsiasi giocatore o creator</strong> di generare una guida completa di livello editoriale in 30 secondi semplicemente parlando all&apos;AI.
+                  {t(
+                    'Permettere a qualsiasi giocatore o creator di generare una guida completa di livello editoriale in 30 secondi semplicemente parlando all\'AI.',
+                    'Let any Tenno or creator generate an editorial-grade visual guide & A4 print carousel in 30 seconds from natural prompts or links.'
+                  )}
                 </p>
               </div>
 
@@ -203,17 +212,23 @@ export const ProjectSectionPage: React.FC<{ onNavigateHome: () => void; isLightT
                   <span>3. Stop Endgame Inflation</span>
                 </div>
                 <p className={`text-[11px] leading-normal ${bodyText}`}>
-                  Risolvere il problema delle guide ingannevoli: indicizzare le build per <strong>costo reale di Platini e Forma</strong> (es. 1 Forma vs 5 Forma) con metriche oggettive di ROI.
+                  {t(
+                    'Risolvere il problema delle guide ingannevoli: indicizzare le build per costo reale di Platini e Forma (es. 1 Forma vs 5 Forma) con metriche oggettive di ROI.',
+                    'Solve misleading endgame inflation: index builds by true Forma & Platinum investment (e.g., 1 Forma vs 5 Forma) with clear ROI.'
+                  )}
                 </p>
               </div>
 
               <div className={`p-3.5 rounded-xl border space-y-1.5 ${isLightTheme ? 'bg-white border-purple-300 shadow-sm' : 'bg-black/60 border-purple-500/30'}`}>
                 <div className={`text-xs font-chakra font-bold uppercase flex items-center space-x-1.5 ${isLightTheme ? 'text-purple-800' : 'text-purple-300'}`}>
                   <span className={`w-2 h-2 rounded-full ${isLightTheme ? 'bg-purple-700' : 'bg-purple-400'}`} />
-                  <span>4. Ecosistema Monetizzabile</span>
+                  <span>{t('4. Ecosistema Monetizzabile', '4. Creator Ecosystem')}</span>
                 </div>
                 <p className={`text-[11px] leading-normal ${bodyText}`}>
-                  Un prodotto scalabile con profili creator verificati, badge clan, pagine sponsorizzabili e partnership con content creator e community di gioco.
+                  {t(
+                    'Un prodotto scalabile con profili creator verificati, badge clan, pagine sponsorizzabili e partnership con content creator e community di gioco.',
+                    'A scalable hub featuring verified creator profiles, clan badges, deep-linked build pages, and community partnerships.'
+                  )}
                 </p>
               </div>
             </div>
@@ -240,30 +255,41 @@ export const ProjectSectionPage: React.FC<{ onNavigateHome: () => void; isLightT
                   <Sparkles className="w-5 h-5" />
                 </div>
                 <h4 className={`font-chakra text-base font-bold uppercase tracking-wider ${isLightTheme ? 'text-slate-900' : 'text-white'}`}>
-                  1. Come Funzionerebbe (Flusso Utente + AI)
+                  {t('1. Come Funzionerebbe (Flusso Utente + AI)', '1. How It Works (User + AI Pipeline)')}
                 </h4>
                 <div className={`text-xs space-y-2 font-sans leading-relaxed ${bodyText}`}>
                   <p>
-                    <strong className={cyanSubText}>Descrizione Naturale o Screenshot:</strong> Il giocatore accede e descrive
-                    la propria build in linguaggio naturale (es. <em>&quot;Khora Steel Path farm con Pilfering Strangledome a 0 Forma&quot;</em>)
-                    o carica lo screenshot del suo Arsenal / link YouTube.
+                    <strong className={cyanSubText}>{t('Descrizione Naturale o Screenshot:', 'Natural Prompt or Screenshot:')}</strong>{' '}
+                    {t(
+                      'Il giocatore accede e descrive la propria build in linguaggio naturale (es. "Khora Steel Path farm con Pilfering Strangledome a 0 Forma") o carica lo screenshot del suo Arsenal / link YouTube.',
+                      'Players describe their loadout in plain language (e.g., "0-Forma Khora Steel Path loot farm") or drop in an Arsenal screenshot or YouTube link.'
+                    )}
                   </p>
                   <p>
-                    <strong className={cyanSubText}>Elaborazione AI con Rigido Schema:</strong> L&apos;AI analizza la sinergia,
-                    mappa le mod nei rispettivi alloggiamenti (Aura, Exilus, 8 slot) calcolando capacità residua, polarità e drop source.
+                    <strong className={cyanSubText}>{t('Elaborazione AI con Rigido Schema:', 'Strict-Schema AI Parsing:')}</strong>{' '}
+                    {t(
+                      "L'AI analizza la sinergia, mappa le mod nei rispettivi alloggiamenti (Aura, Exilus, 8 slot) calcolando capacità residua, polarità e drop source.",
+                      'Structured AI maps every Aura, Exilus, and 8 main mod slots while validating drain, polarity matches, and acquisition sources.'
+                    )}
                   </p>
                   <p>
-                    <strong className={cyanSubText}>Generazione Pagina Ufficiale:</strong> Viene creata all&apos;istante la pagina web
-                    completa, con le Mod Card tridimensionali autentiche, note tattiche e prezzi di mercato in tempo reale.
+                    <strong className={cyanSubText}>{t('Generazione Pagina Ufficiale:', 'Instant Official Page:')}</strong>{' '}
+                    {t(
+                      "Viene creata all'istante la pagina web completa, con le Mod Card tridimensionali autentiche, note tattiche e prezzi di mercato in tempo reale.",
+                      'Generates the full Warframe Arsenal card showcase, tactical notes, and live market pricing automatically.'
+                    )}
                   </p>
                   <p>
-                    <strong className={cyanSubText}>Editor e Pubblicazione:</strong> L&apos;autore può rifinire visivamente gli slot con
-                    catalogo mod a ricerca rapida e pubblicare la pagina con un link unico e PDF stampabile.
+                    <strong className={cyanSubText}>{t('Editor e Pubblicazione:', 'Edit & Export:')}</strong>{' '}
+                    {t(
+                      "L'autore può rifinire visivamente gli slot con catalogo mod a ricerca rapida e pubblicare la pagina con un link unico e PDF stampabile.",
+                      'Creators can fine-tune slots visually and share a direct deep-link plus an A4 Carousel PDF export.'
+                    )}
                   </p>
                 </div>
               </div>
               <div className={`pt-2 border-t text-[11px] font-mono font-semibold ${isLightTheme ? 'border-sky-200 text-sky-800' : 'border-white/5 text-[#00e5ff]'}`}>
-                Zero codice richiesto all&apos;utente: l&apos;AI adatta tutto al nostro Design System.
+                {t("Zero codice richiesto all'utente: l'AI adatta tutto al nostro Design System.", 'Zero code needed: structured parsing adapts everything to our Design System.')}
               </div>
             </div>
 
@@ -286,29 +312,41 @@ export const ProjectSectionPage: React.FC<{ onNavigateHome: () => void; isLightT
                   <Layers className="w-5 h-5" />
                 </div>
                 <h4 className={`font-chakra text-base font-bold uppercase tracking-wider ${isLightTheme ? 'text-slate-900' : 'text-white'}`}>
-                  2. Cosa Servirebbe (Stack Tecnico &amp; Database)
+                  {t('2. Cosa Servirebbe (Stack Tecnico & Database)', '2. Tech Stack & Infrastructure')}
                 </h4>
                 <div className={`text-xs space-y-2 font-sans leading-relaxed ${bodyText}`}>
                   <p>
-                    <strong className={goldText}>Database Dedicato:</strong> Un database relazionale (PostgreSQL / Cloud SQL)
-                    o NoSQL (Firebase Firestore) per memorizzare account utente, schede build, voti, commenti e cronologia revisioni.
+                    <strong className={goldText}>{t('Database Dedicato:', 'Dedicated Database:')}</strong>{' '}
+                    {t(
+                      'Un database relazionale (PostgreSQL / Cloud SQL) o NoSQL (Firebase Firestore) per memorizzare account utente, schede build, voti, commenti e cronologia revisioni.',
+                      'PostgreSQL / Cloud SQL or Firestore to store published builds, revision history, votes, and creator profiles.'
+                    )}
                   </p>
                   <p>
-                    <strong className={goldText}>Autenticazione &amp; Profili:</strong> Login sicuro con Discord, Google o account
-                    Warframe per attribuire paternità, crediti dell&apos;autore e badge di affidabilità.
+                    <strong className={goldText}>{t('Autenticazione & Profili:', 'Auth & Creator Profiles:')}</strong>{' '}
+                    {t(
+                      "Login sicuro con Discord, Google o account Warframe per attribuire paternità, crediti dell'autore e badge di affidabilità.",
+                      'Secure Discord or Google sign-in for build ownership, creator attribution, and verified trust badges.'
+                    )}
                   </p>
                   <p>
-                    <strong className={goldText}>Microservizio AI Server-Side:</strong> Endpoint protetto che usa Gemini con
-                    output JSON strutturato vincolato, così che l&apos;AI popoli solo i dati grezzi senza alterare la grafica.
+                    <strong className={goldText}>{t('Microservizio AI Server-Side:', 'Server-Side AI Endpoint:')}</strong>{' '}
+                    {t(
+                      "Endpoint protetto che usa Gemini con output JSON strutturato vincolato, così che l'AI popoli solo i dati grezzi senza alterare la grafica.",
+                      'Protected JSON-schema backend service so AI populates validated build data cleanly inside the card layout.'
+                    )}
                   </p>
                   <p>
-                    <strong className={goldText}>Live Sync con Warframe.market:</strong> Worker asincrono che mantiene aggiornati
-                    automaticamente i prezzi mediani in Platini ogni 24 ore.
+                    <strong className={goldText}>{t('Live Sync con Warframe.market:', 'Warframe.market Sync:')}</strong>{' '}
+                    {t(
+                      'Worker asincrono che mantiene aggiornati automaticamente i prezzi mediani in Platini ogni 24 ore.',
+                      'Automated background worker refreshing 30-day rolling Platinum median values every 24 hours.'
+                    )}
                   </p>
                 </div>
               </div>
               <div className={`pt-2 border-t text-[11px] font-mono font-semibold ${isLightTheme ? 'border-amber-200 text-amber-800' : 'border-white/5 text-amber-400'}`}>
-                Tempi stimati MVP completo: 4-6 settimane (1 sviluppatore full-stack).
+                {t('Tempi stimati MVP completo: 4-6 settimane (1 sviluppatore full-stack).', 'Estimated full MVP timeline: 4-6 weeks (1 full-stack engineer).')}
               </div>
             </div>
 
@@ -331,29 +369,41 @@ export const ProjectSectionPage: React.FC<{ onNavigateHome: () => void; isLightT
                   <Shield className="w-5 h-5" />
                 </div>
                 <h4 className={`font-chakra text-base font-bold uppercase tracking-wider ${isLightTheme ? 'text-slate-900' : 'text-white'}`}>
-                  3. A Chi è Rivolto (Target &amp; Valore)
+                  {t('3. A Chi è Rivolto (Target & Valore)', '3. Target Audience & Value')}
                 </h4>
                 <div className={`text-xs space-y-2 font-sans leading-relaxed ${bodyText}`}>
                   <p>
-                    <strong className={emeraldText}>Content Creator &amp; Streamer:</strong> Possono sostituire documenti spogli o
-                    fogli Excel con una landing page spettacolare con animazioni 3D da mostrare in diretta o linkare sotto i video.
+                    <strong className={emeraldText}>{t('Content Creator & Streamer:', 'Content Creators & Streamers:')}</strong>{' '}
+                    {t(
+                      'Possono sostituire documenti spogli o fogli Excel con una landing page spettacolare con animazioni 3D da mostrare in diretta o linkare sotto i video.',
+                      'Replace bare spreadsheets with crisp visual build pages to showcase live on stream or link in video descriptions.'
+                    )}
                   </p>
                   <p>
-                    <strong className={emeraldText}>Clan &amp; Community:</strong> Possono creare la propria enciclopedia interna di
-                    strategie verificate (Tricap Eidolon, Level Cap, Steel Path) accessibile a tutti i membri.
+                    <strong className={emeraldText}>{t('Clan & Community:', 'Clans & Communities:')}</strong>{' '}
+                    {t(
+                      'Possono creare la propria enciclopedia interna di strategie verificate (Tricap Eidolon, Level Cap, Steel Path) accessibile a tutti i membri.',
+                      'Maintain a shared clan library of verified strategies (Eidolon, Level Cap, Steel Path, Spy) accessible to every member.'
+                    )}
                   </p>
                   <p>
-                    <strong className={emeraldText}>Giocatori Free-to-Play &amp; Nuovi Utenti:</strong> Trovano alternative economiche
-                    a basso investimento senza cadere nelle trappole delle build costose ed inefficienti.
+                    <strong className={emeraldText}>{t('Giocatori Free-to-Play & Nuovi Utenti:', 'Free-to-Play & New Tenno:')}</strong>{' '}
+                    {t(
+                      'Troveranno alternative economiche a basso investimento senza cadere nelle trappole delle build costose ed inefficienti.',
+                      'Find zero-burnout budget setups right next to endgame builds without wasting Forma or Platinum.'
+                    )}
                   </p>
                   <p>
-                    <strong className={emeraldText}>Sponsor &amp; Investitori:</strong> Una piattaforma di riferimento per il theorycrafting
-                    estetico e tecnico di Warframe, ad altissimo valore di permanenza utente.
+                    <strong className={emeraldText}>{t('Sponsor & Investitori:', 'Sponsors & Partners:')}</strong>{' '}
+                    {t(
+                      'Una piattaforma di riferimento per il theorycrafting estetico e tecnico di Warframe, ad altissimo valore di permanenza utente.',
+                      'A flagship Warframe theorycrafting portal built for speed, visual clarity, and high retention.'
+                    )}
                   </p>
                 </div>
               </div>
               <div className={`pt-2 border-t text-[11px] font-mono font-semibold ${isLightTheme ? 'border-emerald-200 text-emerald-800' : 'border-white/5 text-[#00ff88]'}`}>
-                Alternativa moderna, rigorosa e visivamente fedele a Overframe.
+                {t('Alternativa moderna, rigorosa e visivamente fedele a Overframe.', 'A modern, rigorous, visually faithful alternative to legacy builders.')}
               </div>
             </div>
           </div>
@@ -362,46 +412,54 @@ export const ProjectSectionPage: React.FC<{ onNavigateHome: () => void; isLightT
           <div className={`p-4 rounded-xl border space-y-3 ${subCardBg}`}>
             <h4 className={`font-chakra text-sm font-bold uppercase tracking-wider flex items-center space-x-2 ${isLightTheme ? 'text-slate-900' : 'text-white'}`}>
               <History className={`w-4 h-4 ${goldText}`} />
-              <span>Cronoprogramma di Realizzazione &amp; Risorse Necessarie</span>
+              <span>{t('Cronoprogramma di Realizzazione & Risorse Necessarie', 'Execution Roadmap & Engineering Timeline')}</span>
             </h4>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs font-sans">
                 <thead>
                   <tr className={`border-b font-chakra uppercase text-[11px] ${isLightTheme ? 'border-slate-300 text-slate-700' : 'border-white/10 text-slate-400'}`}>
-                    <th className="pb-2 font-bold">Fase</th>
-                    <th className="pb-2 font-bold">Modulo Tecnico</th>
-                    <th className="pb-2 font-bold">Descrizione Operativa</th>
-                    <th className="pb-2 font-bold text-right">Durata Stimata</th>
+                    <th className="pb-2 font-bold">{t('Fase', 'Phase')}</th>
+                    <th className="pb-2 font-bold">{t('Modulo Tecnico', 'Technical Module')}</th>
+                    <th className="pb-2 font-bold">{t('Descrizione Operativa', 'Operational Scope')}</th>
+                    <th className="pb-2 font-bold text-right">{t('Durata Stimata', 'Est. Duration')}</th>
                   </tr>
                 </thead>
                 <tbody className={`divide-y ${isLightTheme ? 'divide-slate-200 text-slate-700' : 'divide-white/5 text-slate-300'}`}>
                   <tr>
-                    <td className={`py-2 font-mono font-bold ${cyanSubText}`}>Fase 1</td>
-                    <td className={`py-2 font-semibold ${isLightTheme ? 'text-slate-900' : 'text-white'}`}>Database &amp; Auth Utente</td>
-                    <td className={isLightTheme ? 'py-2 text-slate-600' : 'py-2 text-slate-400'}>Setup PostgreSQL/Firestore, autenticazione Discord/Google, ruoli creatore/utente, schema per build e mod.</td>
-                    <td className={`py-2 text-right font-mono font-bold ${goldText}`}>1 - 2 Settimane</td>
+                    <td className={`py-2 font-mono font-bold ${cyanSubText}`}>{t('Fase 1', 'Phase 1')}</td>
+                    <td className={`py-2 font-semibold ${isLightTheme ? 'text-slate-900' : 'text-white'}`}>{t('Database & Auth Utente', 'Database & User Auth')}</td>
+                    <td className={isLightTheme ? 'py-2 text-slate-600' : 'py-2 text-slate-400'}>
+                      {t('Setup PostgreSQL/Firestore, autenticazione Discord/Google, ruoli creatore/utente, schema per build e mod.', 'PostgreSQL/Firestore setup, Discord/Google OAuth, creator roles, and build/mod data schema.')}
+                    </td>
+                    <td className={`py-2 text-right font-mono font-bold ${goldText}`}>{t('1 - 2 Settimane', '1 - 2 Weeks')}</td>
                   </tr>
                   <tr>
-                    <td className={`py-2 font-mono font-bold ${cyanSubText}`}>Fase 2</td>
-                    <td className={`py-2 font-semibold ${isLightTheme ? 'text-slate-900' : 'text-white'}`}>AI Build Engine (Gemini)</td>
-                    <td className={isLightTheme ? 'py-2 text-slate-600' : 'py-2 text-slate-400'}>Microservizio di elaborazione testuale e da screenshot con JSON Schema rigido per generare nodi Arsenal.</td>
-                    <td className={`py-2 text-right font-mono font-bold ${goldText}`}>1 Settimana</td>
+                    <td className={`py-2 font-mono font-bold ${cyanSubText}`}>{t('Fase 2', 'Phase 2')}</td>
+                    <td className={`py-2 font-semibold ${isLightTheme ? 'text-slate-900' : 'text-white'}`}>AI Build Engine</td>
+                    <td className={isLightTheme ? 'py-2 text-slate-600' : 'py-2 text-slate-400'}>
+                      {t('Microservizio di elaborazione testuale e da screenshot con JSON Schema rigido per generare nodi Arsenal.', 'Text & screenshot parsing pipeline with strict JSON schema generating validated Arsenal build cards.')}
+                    </td>
+                    <td className={`py-2 text-right font-mono font-bold ${goldText}`}>{t('1 Settimana', '1 Week')}</td>
                   </tr>
                   <tr>
-                    <td className={`py-2 font-mono font-bold ${cyanSubText}`}>Fase 3</td>
+                    <td className={`py-2 font-mono font-bold ${cyanSubText}`}>{t('Fase 3', 'Phase 3')}</td>
                     <td className={`py-2 font-semibold ${isLightTheme ? 'text-slate-900' : 'text-white'}`}>Visual Arsenal Builder</td>
-                    <td className={isLightTheme ? 'py-2 text-slate-600' : 'py-2 text-slate-400'}>Editor interattivo drag-and-drop con ricerca mod da CDN ufficiale, controllo polarità, drain e calcolo capacità.</td>
-                    <td className={`py-2 text-right font-mono font-bold ${goldText}`}>1.5 - 2 Settimane</td>
+                    <td className={isLightTheme ? 'py-2 text-slate-600' : 'py-2 text-slate-400'}>
+                      {t('Editor interattivo drag-and-drop con ricerca mod da CDN ufficiale, controllo polarità, drain e calcolo capacità.', 'Interactive slot editor with live CDN mod lookup, polarity matching, drain calculation, and capacity validation.')}
+                    </td>
+                    <td className={`py-2 text-right font-mono font-bold ${goldText}`}>{t('1.5 - 2 Settimane', '1.5 - 2 Weeks')}</td>
                   </tr>
                   <tr>
-                    <td className={`py-2 font-mono font-bold ${cyanSubText}`}>Fase 4</td>
+                    <td className={`py-2 font-mono font-bold ${cyanSubText}`}>{t('Fase 4', 'Phase 4')}</td>
                     <td className={`py-2 font-semibold ${isLightTheme ? 'text-slate-900' : 'text-white'}`}>Community Hub &amp; Market API</td>
-                    <td className={isLightTheme ? 'py-2 text-slate-600' : 'py-2 text-slate-400'}>Feed pubblico di build con filtri (Warframe, attività, popolarità), votazioni, URL univoci e sync Warframe.market.</td>
-                    <td className={`py-2 text-right font-mono font-bold ${goldText}`}>1 Settimana</td>
+                    <td className={isLightTheme ? 'py-2 text-slate-600' : 'py-2 text-slate-400'}>
+                      {t('Feed pubblico di build con filtri (Warframe, attività, popolarità), votazioni, URL univoci e sync Warframe.market.', 'Filterable community feed, upvotes, shareable deep-links, A4 PDF carousels, and Warframe.market sync.')}
+                    </td>
+                    <td className={`py-2 text-right font-mono font-bold ${goldText}`}>{t('1 Settimana', '1 Week')}</td>
                   </tr>
                   <tr className={`font-semibold ${isLightTheme ? 'bg-emerald-50 text-slate-900' : 'bg-white/5 text-white'}`}>
-                    <td className={`py-2.5 font-chakra ${emeraldText}`} colSpan={3}>TOTALE STIMATO MVP DI PRODUZIONE</td>
-                    <td className={`py-2.5 text-right font-mono text-sm ${emeraldText}`}>4 - 6 Settimane</td>
+                    <td className={`py-2.5 font-chakra ${emeraldText}`} colSpan={3}>{t('TOTALE STIMATO MVP DI PRODUZIONE', 'ESTIMATED PRODUCTION MVP TOTAL')}</td>
+                    <td className={`py-2.5 text-right font-mono text-sm ${emeraldText}`}>{t('4 - 6 Settimane', '4 - 6 Weeks')}</td>
                   </tr>
                 </tbody>
               </table>
@@ -420,13 +478,13 @@ export const ProjectSectionPage: React.FC<{ onNavigateHome: () => void; isLightT
               <Info className="w-5 h-5" />
             </div>
             <h3 className={`font-chakra text-lg font-bold uppercase tracking-wider ${isLightTheme ? 'text-slate-900' : 'text-white'}`}>
-              1. Perché Nasce Questo Sito
+              {t('1. Perché Nasce Questo Sito', '1. Why This Platform Exists')}
             </h3>
             <p className={`text-xs leading-relaxed font-sans ${bodyText}`}>
-              La maggior parte delle guide di Warframe online pecca di <strong>&quot;Endgame Inflation&quot;</strong>: consigliano
-              costose build da 5-6 Forma, mod Primed maxate al Rango 10 da centinaia di platini e set assurdi per fare ciò
-              che in realtà richiede un investimento minimo. Questo sito nasce per ristabilire la verità operativa: mostrare
-              come con <strong>1 solo Forma</strong> e le mod corrette si ottengano performance da record.
+              {t(
+                'La maggior parte delle guide di Warframe online pecca di "Endgame Inflation": consigliano costose build da 5-6 Forma, mod Primed maxate al Rango 10 da centinaia di platini e set assurdi per fare ciò che in realtà richiede un investimento minimo. Questo sito nasce per ristabilire la verità operativa: mostrare come con 1 solo Forma e le mod corrette si ottengano performance da record.',
+                'Most online Warframe guides suffer from "Endgame Inflation"—pushing 5-6 Forma and 400p Primed setups where minimal investment excels. This hub highlights high-ROI efficiency: showing how 1 Forma and smart synergies hit record clear times.'
+              )}
             </p>
           </div>
 
@@ -435,13 +493,13 @@ export const ProjectSectionPage: React.FC<{ onNavigateHome: () => void; isLightT
               <CheckCircle2 className="w-5 h-5" />
             </div>
             <h3 className={`font-chakra text-lg font-bold uppercase tracking-wider ${isLightTheme ? 'text-slate-900' : 'text-white'}`}>
-              2. Protocollo Dati Verificati
+              {t('2. Protocollo Dati Verificati', '2. Verified Data Protocol')}
             </h3>
             <p className={`text-xs leading-relaxed font-sans ${bodyText}`}>
-              Zero supposizioni o statistiche inventate. Ogni drop rate rispetta le tabelle ufficiali Digital Extremes,
-              ogni valore in Platini riflette la <strong>mediana mobile a 30 giorni calcolata su Warframe.market (Novembre 2026)</strong>,
-              e ogni equipaggiamento (Titania, Twin Basolk, MOA Oloro, Parazon) riflette fotogramma per fotogramma la guida
-              speedrun di IllusionBoi.
+              {t(
+                'Zero supposizioni o statistiche inventate. Ogni drop rate rispetta le tabelle ufficiali Digital Extremes, ogni valore in Platini riflette la mediana mobile a 30 giorni calcolata su Warframe.market (Novembre 2026), e ogni equipaggiamento (Titania, Twin Basolk, MOA Oloro, Parazon) riflette fotogramma per fotogramma la guida speedrun di IllusionBoi.',
+                'Zero guesswork. Every drop probability follows official Digital Extremes drop tables, Platinum estimates use 30-day Warframe.market rolling medians (November 2026), and loadouts mirror verified speedrun benchmarks frame-for-frame.'
+              )}
             </p>
           </div>
 
@@ -450,13 +508,13 @@ export const ProjectSectionPage: React.FC<{ onNavigateHome: () => void; isLightT
               <Layers className="w-5 h-5" />
             </div>
             <h3 className={`font-chakra text-lg font-bold uppercase tracking-wider ${isLightTheme ? 'text-slate-900' : 'text-white'}`}>
-              3. Design Ufficiale Tenno Arsenal
+              {t('3. Design Ufficiale Tenno Arsenal', '3. Authentic Tenno Arsenal Design')}
             </h3>
             <p className={`text-xs leading-relaxed font-sans ${bodyText}`}>
-              Non ci limitiamo a fornire tabelle di testo: abbiamo ricostruito le <strong>Mod Card autentiche di Warframe</strong>,
-              con artwork ad alta risoluzione a schermo pieno, angoli tagliati a 45° anti-sbordamento, cornici metalliche SVG,
-              targhette di compatibilità e binari luminescenti con i pips di rango, ottimizzati sia per visualizzazione da desktop
-              e smartphone sia per la stampa pulita in PDF.
+              {t(
+                'Non ci limitiamo a fornire tabelle di testo: abbiamo ricostruito le Mod Card autentiche di Warframe, con artwork ad alta risoluzione a schermo pieno, angoli tagliati a 45° anti-sbordamento, cornici metalliche SVG, targhette di compatibilità e binari luminescenti con i pips di rango, ottimizzati sia per visualizzazione da desktop e smartphone sia per la stampa pulita in PDF.',
+                'Beyond plain text tables: we engineered authentic chamfered 45° Warframe Mod Cards with full-bleed CDN art, rank pips, polarity badges, and clean A4 Carousel PDF rendering across both Orokin Light and Void Dark themes.'
+              )}
             </p>
           </div>
         </div>
@@ -469,47 +527,58 @@ export const ProjectSectionPage: React.FC<{ onNavigateHome: () => void; isLightT
         <div className={`p-6 md:p-8 rounded-2xl border space-y-5 ${cardBg}`}>
           <div className={`flex items-center space-x-2 font-chakra font-bold text-lg uppercase tracking-wider ${isLightTheme ? 'text-slate-900' : 'text-white'}`}>
             <History className={`w-5 h-5 ${cyanText}`} />
-            <span>Registro delle Versioni &amp; Iterazioni di Sviluppo</span>
+            <span>{t('Registro delle Versioni & Iterazioni di Sviluppo', 'Release History & Development Changelog')}</span>
           </div>
 
           <div className={`space-y-4 border-l-2 pl-4 ml-2 text-xs ${isLightTheme ? 'border-slate-300' : 'border-white/10'}`}>
-            {/* v1.6.0 */}
+            {/* v1.7.0 */}
             <div className="relative space-y-1">
               <div className={`absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full ${isLightTheme ? 'bg-emerald-700' : 'bg-[#00ff88] shadow-[0_0_8px_#00ff88]'}`} />
               <div className="flex items-center space-x-2">
-                <span className={`font-chakra font-bold text-sm ${emeraldText}`}>v1.6.0</span>
-                <span className={`font-mono text-[11px] ${isLightTheme ? 'text-slate-600' : 'text-slate-400'}`}>• Versione Corrente (Novembre 2026)</span>
+                <span className={`font-chakra font-bold text-sm ${emeraldText}`}>v1.7.0</span>
+                <span className={`font-mono text-[11px] ${isLightTheme ? 'text-slate-600' : 'text-slate-400'}`}>
+                  • {t('Versione Corrente — Piena Supporto Bilingue IT/EN', 'Current Release — Full Bilingual IT/EN Support')}
+                </span>
               </div>
               <p className={`leading-relaxed ${bodyText}`}>
-                Nuovo Catalogo Build con ricerca e filtri, selettore Tema Chiaro/Scuro ad alto contrasto ed Esportazione PDF dedicata per ogni singola build (fedele al tema attivo, layout A4 compatto senza spazi vuoti, logo Warframe Arsenal e link diretto alla fonte).
+                {t(
+                  'Supporto bilingue nativo Italiano / Inglese con rilevamento automatico lingua browser, switch istantaneo IT/EN nell\'header, deep-link URL (?lang=en) e caroselli PDF A4 interamente localizzati.',
+                  'Native Italian / English bilingual support with automatic browser language detection, instant IT/EN header toggle, persistent ?lang= deep-links, and fully localized A4 Carousel PDF exports.'
+                )}
+              </p>
+            </div>
+
+            {/* v1.6.0 */}
+            <div className="relative space-y-1">
+              <div className={`absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full ${isLightTheme ? 'bg-sky-700' : 'bg-[#00e5ff]'}`} />
+              <div className="flex items-center space-x-2">
+                <span className={`font-chakra font-bold text-sm ${isLightTheme ? 'text-slate-900' : 'text-white'}`}>v1.6.0</span>
+                <span className={`font-mono text-[11px] ${isLightTheme ? 'text-slate-600' : 'text-slate-400'}`}>
+                  • {t('Carosello PDF A4 & Catalogo Build', 'A4 Carousel PDF & Build Catalog')}
+                </span>
+              </div>
+              <p className={`leading-relaxed ${bodyText}`}>
+                {t(
+                  'Nuovo Catalogo Build con ricerca e filtri, selettore Tema Chiaro/Scuro ad alto contrasto ed Esportazione PDF A4 a carosello informativo (2 pagine per build standard, 4 pagine per Titania Spy, zero pagine spezzate).',
+                  'Searchable Build Catalog, high-contrast Light/Dark theme switch, and compact A4 Carousel PDF export (2 pages for catalog/AI builds, 4 pages for Titania Spy, zero page overflow).'
+                )}
               </p>
             </div>
 
             {/* v1.5.0 */}
             <div className="relative space-y-1">
-              <div className={`absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full ${isLightTheme ? 'bg-sky-700' : 'bg-[#00e5ff]'}`} />
+              <div className={`absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full ${isLightTheme ? 'bg-amber-700' : 'bg-[#ffd54f]'}`} />
               <div className="flex items-center space-x-2">
                 <span className={`font-chakra font-bold text-sm ${isLightTheme ? 'text-slate-900' : 'text-white'}`}>v1.5.0</span>
-                <span className={`font-mono text-[11px] ${isLightTheme ? 'text-slate-600' : 'text-slate-400'}`}>• Architettura Modulare &amp; AI Prototype</span>
+                <span className={`font-mono text-[11px] ${isLightTheme ? 'text-slate-600' : 'text-slate-400'}`}>
+                  • {t('Architettura Modulare & AI Prototype', 'Modular Architecture & AI Prototype')}
+                </span>
               </div>
               <p className={`leading-relaxed ${bodyText}`}>
-                Riorganizzazione architetturale: sezioni e pagine riservate per il Progetto, la Privacy Policy e il nuovo <strong>Prototipo AI Build Importer</strong> con simulazione di parsing da link YouTube e Overframe nel layout Warframe Arsenal 1:1.
-              </p>
-            </div>
-
-            {/* v1.4.2 */}
-            <div className="relative space-y-1">
-              <div className={`absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full ${isLightTheme ? 'bg-amber-700' : 'bg-cyan-400'}`} />
-              <div className="flex items-center space-x-2">
-                <span className={`font-chakra font-bold text-sm ${isLightTheme ? 'text-slate-900' : 'text-white'}`}>v1.4.2</span>
-                <span className={`font-mono text-[11px] ${isLightTheme ? 'text-slate-600' : 'text-slate-400'}`}>• Risoluzione Mobile Corner Bleed</span>
-              </div>
-              <p className={`leading-relaxed ${bodyText}`}>
-                Risolto l&apos;overflow degli angoli delle card su mobile con{' '}
-                <code className={`px-1 py-0.5 rounded font-mono ${isLightTheme ? 'bg-slate-200 text-sky-900' : 'bg-black/60 text-cyan-300'}`}>
-                  clipPath
-                </code>{' '}
-                a 45 gradi. Navigazione a cassetto rapido.
+                {t(
+                  'Riorganizzazione architetturale: sezioni dedicate per il Progetto, la Privacy Policy e il nuovo Prototipo AI Build Importer con simulazione di parsing da link YouTube e Overframe nel layout Warframe Arsenal 1:1.',
+                  'Modular page routing for Project Vision, Privacy Policy, and the AI Build Importer Prototype parsing YouTube and Overframe links into 1:1 Warframe Arsenal layouts.'
+                )}
               </p>
             </div>
           </div>

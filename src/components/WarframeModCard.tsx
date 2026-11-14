@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { ModItem, ModPolarity, ModRarity } from '../data/warframeData';
+import { useLanguage, type AppLang } from '../i18n/LanguageContext';
 
 interface WarframeModCardProps {
   mod: ModItem;
@@ -21,14 +22,14 @@ export const getPolaritySymbol = (pol: ModPolarity): string => {
   }
 };
 
-export const getPolarityName = (pol: ModPolarity): string => {
+export const getPolarityName = (pol: ModPolarity, lang: AppLang = 'it'): string => {
   switch (pol) {
     case 'madurai': return 'Madurai';
     case 'vazarin': return 'Vazarin';
     case 'naramon': return 'Naramon';
     case 'zenurik': return 'Zenurik';
     case 'penjaga': return 'Penjaga';
-    default: return 'Universale';
+    default: return lang === 'en' ? 'Universal' : 'Universale';
   }
 };
 
@@ -222,6 +223,7 @@ export const WarframeModCard: React.FC<WarframeModCardProps> = ({
   className = '',
   onClick,
 }) => {
+  const { lang, t } = useLanguage();
   const [isHovered, setIsHovered] = useState(false);
   const [mousePos, setMousePos] = useState({ x: 50, y: 50 });
   const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0 });
@@ -343,7 +345,7 @@ export const WarframeModCard: React.FC<WarframeModCardProps> = ({
             {mod.isExilus && (
               <div
                 className="w-5 h-5 rounded-full bg-black/80 border border-cyan-400/80 flex items-center justify-center text-cyan-300 text-xs shadow-[0_0_8px_rgba(0,229,255,0.6)]"
-                title="Mod Exilus per Warframe"
+                title={t('Mod Exilus per Warframe', 'Warframe Exilus Mod')}
               >
                 <span>⯎</span>
               </div>
@@ -367,7 +369,10 @@ export const WarframeModCard: React.FC<WarframeModCardProps> = ({
               borderColor: theme.badgeBorder,
               boxShadow: `0 0 8px ${theme.shadowColor}`,
             }}
-            title={`Costo: ${displayDrain} | Polarità: ${getPolarityName(mod.polarity)}`}
+            title={t(
+              `Costo: ${displayDrain} | Polarità: ${getPolarityName(mod.polarity, lang)}`,
+              `Cost: ${displayDrain} | Polarity: ${getPolarityName(mod.polarity, lang)}`
+            )}
           >
             <span
               className="text-xs sm:text-[13px] font-bold leading-none tracking-tight"
@@ -446,7 +451,7 @@ export const WarframeModCard: React.FC<WarframeModCardProps> = ({
                     ? 'w-1.5 h-1.5 rounded-full bg-[#00e5ff] shadow-[0_0_6px_#00e5ff]'
                     : 'w-1.5 h-1.5 rounded-full bg-slate-800 border border-white/10'
                 }`}
-                title={`Rango ${mod.rank}/${mod.maxRank}`}
+                title={t(`Rango ${mod.rank}/${mod.maxRank}`, `Rank ${mod.rank}/${mod.maxRank}`)}
               />
             ))}
           </div>

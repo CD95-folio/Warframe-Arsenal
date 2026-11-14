@@ -1,15 +1,16 @@
 import React from 'react';
 import {
-  MOA_VIDEO_MODS,
-  MOA_OPTIONAL_UPGRADES,
-  MOA_BUILD_PARTS,
   CDN_BASE,
   CDN_ITEM_ICONS,
 } from '../data/warframeData';
+import { useLanguage } from '../i18n/LanguageContext';
+import { getLocalizedCompanionData } from '../i18n/warframeDataEn';
 import { WarframeModCard } from './WarframeModCard';
 import { Bot, Cpu, Radio, ShieldCheck, Wrench, CheckCircle2, WrenchIcon } from 'lucide-react';
 
 export const CompanionModGrid: React.FC = () => {
+  const { lang, t } = useLanguage();
+  const { parts, videoMods, optionalUpgrades } = getLocalizedCompanionData(lang);
   return (
     <div className="bg-[#070b12] border border-[#1e293b] rounded-xl p-4 md:p-6 shadow-2xl relative overflow-visible">
       <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />
@@ -34,7 +35,7 @@ export const CompanionModGrid: React.FC = () => {
               {/* 0 Forma Badge */}
               <div
                 className="flex items-center space-x-1.5 px-2.5 py-0.5 rounded bg-black/80 border border-[#10b981]/60 text-[#34d399] text-xs font-mono font-bold"
-                title="0 Forma (Nessun forma richiesto)"
+                title={t('0 Forma (Nessun forma richiesto)', '0 Forma (No Forma required)')}
               >
                 <img
                   src={CDN_ITEM_ICONS.forma}
@@ -50,14 +51,14 @@ export const CompanionModGrid: React.FC = () => {
             </div>
 
             <p className="text-xs text-slate-400 mt-1 flex flex-wrap items-center gap-2">
-              <span>Venditore: Legs a Fortuna (Solaris United)</span>
+              <span>{t('Venditore: Legs a Fortuna (Solaris United)', 'Vendor: Legs in Fortuna (Solaris United)')}</span>
               <span>•</span>
               <span className="text-[#34d399] font-semibold flex items-center">
-                <CheckCircle2 className="w-3.5 h-3.5 mr-1" /> Precetto Security Override (Testa Oloro)
+                <CheckCircle2 className="w-3.5 h-3.5 mr-1" /> {t('Precetto Security Override (Testa Oloro)', 'Security Override Precept (Oloro Head)')}
               </span>
               <span>•</span>
               <span className="text-[#00e5ff] font-semibold">
-                Solo 4 Mod nel Video (image_ecb5fcc6.png)
+                {t('Solo 4 Mod nel Video', 'Only 4 Mods in Video')}
               </span>
             </p>
           </div>
@@ -66,8 +67,8 @@ export const CompanionModGrid: React.FC = () => {
         {/* Capacity Bar: Exactly 6/30 matching image_ecb5fcc6.png */}
         <div className="flex flex-col justify-end bg-[#0a0f18] border border-emerald-500/20 rounded-lg p-3 min-w-[260px]">
           <div className="flex justify-between items-center text-xs font-bold mb-1">
-            <span className="text-slate-400 uppercase tracking-wider font-mono">CAPACITY</span>
-            <span className="text-[#00ff88] font-mono text-sm">6 / 30 (6 Residua)</span>
+            <span className="text-slate-400 uppercase tracking-wider font-mono">{t('CAPACITÀ', 'CAPACITY')}</span>
+            <span className="text-[#00ff88] font-mono text-sm">6 / 30 ({t('6 Residua', '6 Remaining')})</span>
           </div>
           <div className="w-full bg-slate-900 h-2 rounded-full overflow-hidden border border-white/10">
             <div
@@ -76,15 +77,15 @@ export const CompanionModGrid: React.FC = () => {
             />
           </div>
           <div className="flex justify-between items-center text-[10px] text-slate-400 mt-1 gap-2">
-            <span>0 Forma • 4 Mod Installate</span>
+            <span>{t('0 Forma • 4 Mod Installate', '0 Forma • 4 Mods Equipped')}</span>
             <span className="text-[#34d399] flex items-center gap-1">
               <img
                 src={CDN_ITEM_ICONS.orokinReactor}
-                alt="Reattore Orokin"
+                alt={t('Reattore Orokin', 'Orokin Reactor')}
                 className="w-3.5 h-3.5 object-contain opacity-80 shrink-0"
                 referrerPolicy="no-referrer"
               />
-              Nessun Reattore Obbligatorio
+              {t('Nessun Reattore Obbligatorio', 'No Reactor Required')}
             </span>
           </div>
         </div>
@@ -96,40 +97,43 @@ export const CompanionModGrid: React.FC = () => {
         <div className="xl:col-span-3 bg-[#0a0f18] border border-white/10 rounded-xl p-4 flex flex-col justify-between shadow-inner">
           <div>
             <h4 className="font-chakra text-xs uppercase tracking-widest text-[#34d399] font-bold pb-2 mb-3 border-b border-white/10 flex items-center">
-              <Cpu className="w-4 h-4 mr-1.5 text-[#10b981]" /> Guida Assemblaggio (Legs)
+              <Cpu className="w-4 h-4 mr-1.5 text-[#10b981]" /> {t('Guida Assemblaggio (Legs)', 'Assembly Guide (Legs)')}
             </h4>
 
             {/* Assembly Components from Legs */}
             <div className="space-y-2 text-xs font-mono">
               <div className="p-2 rounded bg-black/60 border border-white/5 space-y-1">
-                <span className="text-[10px] uppercase text-[#34d399] font-bold block">1. Modello Testa (Obbligatorio):</span>
-                <p className="text-white font-bold">{MOA_BUILD_PARTS.modelHead}</p>
-                <p className="text-[11px] text-slate-400 leading-tight">Fornisce Security Override per l'hacking automatico.</p>
+                <span className="text-[10px] uppercase text-[#34d399] font-bold block">{t('1. Modello Testa (Obbligatorio):', '1. Model Head (Required):')}</span>
+                <p className="text-white font-bold">{parts.modelHead}</p>
+                <p className="text-[11px] text-slate-400 leading-tight">{t("Fornisce Security Override per l'hacking automatico.", 'Unlocks Security Override for automatic console hacking.')}</p>
               </div>
 
               <div className="p-2 rounded bg-black/60 border border-white/5 space-y-1">
-                <span className="text-[10px] uppercase text-slate-400 font-bold block">2. Nucleo (Consigliato):</span>
-                <p className="text-white font-bold">{MOA_BUILD_PARTS.core}</p>
-                <p className="text-[11px] text-slate-400 leading-tight">Elevata riserva scudi per resistere a colpi isolati.</p>
+                <span className="text-[10px] uppercase text-slate-400 font-bold block">{t('2. Nucleo (Consigliato):', '2. Core (Recommended):')}</span>
+                <p className="text-white font-bold">{parts.core}</p>
+                <p className="text-[11px] text-slate-400 leading-tight">{t('Elevata riserva scudi per resistere a colpi isolati.', 'High shield pool to tank stray hits.')}</p>
               </div>
 
               <div className="p-2 rounded bg-black/60 border border-white/5 space-y-1">
-                <span className="text-[10px] uppercase text-slate-400 font-bold block">3. Giroscopio & Staffe:</span>
-                <p className="text-white font-bold">{MOA_BUILD_PARTS.gyro} + {MOA_BUILD_PARTS.bracket}</p>
-                <p className="text-[11px] text-slate-400 leading-tight">Forniscono polarità Vazarin (D) e Penjaga (Y).</p>
+                <span className="text-[10px] uppercase text-slate-400 font-bold block">{t('3. Giroscopio & Staffe:', '3. Gyro & Brackets:')}</span>
+                <p className="text-white font-bold">{parts.gyro} + {parts.bracket}</p>
+                <p className="text-[11px] text-slate-400 leading-tight">{t('Forniscono polarità Vazarin (D) e Penjaga (Y).', 'Provides Vazarin (D) and Penjaga (Y) polarities.')}</p>
               </div>
             </div>
           </div>
 
           <div className="mt-4 p-2.5 bg-black/60 border border-[#10b981]/30 rounded-lg text-[11px] leading-relaxed">
             <div className="flex items-center justify-between mb-1.5">
-              <span className="text-[#34d399] font-bold">Come Funziona nel Farm:</span>
+              <span className="text-[#34d399] font-bold">{t('Come Funziona nel Farm:', 'How It Works in Farm:')}</span>
               <span className="px-1.5 py-0.5 rounded bg-fuchsia-950/80 border border-fuchsia-400/60 text-fuchsia-300 font-mono text-[9px] font-bold shadow-[0_0_8px_rgba(217,70,239,0.3)]">
                 HELMINTH SLOT 2
               </span>
             </div>
             <p className="text-slate-300 font-sans">
-              Mentre Titania entra nel caveau in Razorwing, lanci <strong>Master's Summons</strong> (abilità 2 <span className="text-fuchsia-300 font-semibold underline decoration-fuchsia-400">infusa tramite Helminth</span>): il MOA viene teletrasportato istantaneamente sulla console del caveau e la viola in <strong>2.0 secondi</strong> senza bisogno di avvicinarsi o usare ciphers!
+              {t(
+                "Mentre Titania entra nel caveau in Razorwing, lanci Master's Summons (abilità 2 infusa tramite Helminth): il MOA viene teletrasportato istantaneamente sulla console del caveau e la viola in 2.0 secondi senza bisogno di avvicinarsi o usare ciphers!",
+                "As Titania enters the vault in Razorwing, cast Master's Summons (subsumed Ability 2): your MOA instantly warps onto the console and hacks it in 2.0 seconds—no ciphers or manual puzzles needed!"
+              )}
             </p>
           </div>
         </div>
@@ -138,13 +142,13 @@ export const CompanionModGrid: React.FC = () => {
         <div className="xl:col-span-9 flex flex-col justify-between space-y-4 overflow-visible">
           <div className="overflow-visible">
             <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-300 mb-3 px-1">
-              <span>LE 4 MOD ORIGINALI DEL COMPAGNO NEL VIDEO (0 FORMA)</span>
-              <span className="text-[11px] text-emerald-400 font-mono">Tutte le informazioni a schermo intero</span>
+              <span>{t('LE 4 MOD ORIGINALI DEL COMPAGNO NEL VIDEO (0 FORMA)', 'THE 4 CORE VIDEO COMPANION MODS (0 FORMA)')}</span>
+              <span className="text-[11px] text-emerald-400 font-mono">{t('Tutte le informazioni a schermo intero', 'Full card metrics displayed')}</span>
             </div>
 
             {/* 4 Cards in full vertical view matching image_d1296712.png */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 print-grid-4 gap-4 overflow-visible">
-              {MOA_VIDEO_MODS.map((mod) => (
+              {videoMods.map((mod) => (
                 <WarframeModCard
                   key={mod.id}
                   mod={mod}
@@ -166,27 +170,30 @@ export const CompanionModGrid: React.FC = () => {
           <div className="flex items-center space-x-2">
             <Radio className="w-5 h-5 text-emerald-400" />
             <h4 className="font-chakra text-base md:text-lg font-bold text-white uppercase tracking-wider">
-              Potenziamenti Opzionali Compagno (Radar & Utilità)
+              {t('Potenziamenti Opzionali Compagno (Radar & Utilità)', 'Optional Companion Upgrades (Radar & Utility)')}
             </h4>
           </div>
           <span className="text-xs text-slate-300 font-mono bg-black/60 border border-white/10 px-2.5 py-0.5 rounded-full self-start sm:self-auto flex items-center gap-1.5">
             <img
               src={CDN_ITEM_ICONS.orokinReactor}
-              alt="Reattore Orokin"
+              alt={t('Reattore Orokin', 'Orokin Reactor')}
               className="w-3.5 h-3.5 object-contain shrink-0"
               referrerPolicy="no-referrer"
             />
-            Consigliato per chi installa un Reattore Orokin
+            {t('Consigliato per chi installa un Reattore Orokin', 'Recommended if installing an Orokin Reactor')}
           </span>
         </div>
 
         <p className="text-xs text-slate-400 mb-4 max-w-4xl">
-          Nel video originale il compagno usa solo 4 mod di base a 0 forma. Se desideri potenziare il MOA con un Reattore Orokin, la mod più utile in assoluto è <strong>Primed Animal Instinct</strong> (+55m Radar Nemici), che ti mostra immediatamente le sagome rosse dei nemici dietro i vetri per agganciarli con il teletrasporto di Twin Basolk.
+          {t(
+            'Nel video originale il compagno usa solo 4 mod di base a 0 forma. Se desideri potenziare il MOA con un Reattore Orokin, la mod più utile in assoluto è Primed Animal Instinct (+55m Radar Nemici), che ti mostra immediatamente le sagome rosse dei nemici dietro i vetri per agganciarli con il teletrasporto di Twin Basolk.',
+            'The base setup runs just 4 mods with 0 Forma. If you invest an Orokin Reactor, Primed Animal Instinct (+55m Enemy Radar) is your top upgrade—highlighting guards behind glass on your minimap for instant Twin Basolk teleports.'
+          )}
         </p>
 
         {/* Compact Grid of Optional Upgrade Mods */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 print-grid-5 gap-3 overflow-visible">
-          {MOA_OPTIONAL_UPGRADES.map((upgradeMod) => (
+          {optionalUpgrades.map((upgradeMod) => (
             <WarframeModCard key={upgradeMod.id} mod={upgradeMod} size="compact" isPolarityMatched={true} />
           ))}
         </div>

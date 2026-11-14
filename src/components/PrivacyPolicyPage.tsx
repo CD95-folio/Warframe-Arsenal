@@ -1,10 +1,12 @@
 import React from 'react';
+import { useLanguage } from '../i18n/LanguageContext';
 import { Shield, ArrowLeft, Lock, Database, Award } from 'lucide-react';
 
 export const PrivacyPolicyPage: React.FC<{ onNavigateHome: () => void; isLightTheme?: boolean }> = ({
   onNavigateHome,
   isLightTheme = false,
 }) => {
+  const { t } = useLanguage();
   return (
     <div className="space-y-8 animate-fadeIn max-w-5xl mx-auto">
       {/* Top Breadcrumb */}
@@ -23,7 +25,7 @@ export const PrivacyPolicyPage: React.FC<{ onNavigateHome: () => void; isLightTh
             }`}
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Torna al Catalogo Build</span>
+            <span>{t('Torna al Catalogo Build', 'Back to Build Catalog')}</span>
           </button>
           <span className={`hidden sm:inline ${isLightTheme ? 'text-slate-400' : 'text-slate-600'}`}>•</span>
           <div
@@ -32,7 +34,9 @@ export const PrivacyPolicyPage: React.FC<{ onNavigateHome: () => void; isLightTh
             }`}
           >
             <Shield className={`w-4 h-4 ${isLightTheme ? 'text-emerald-700' : 'text-[#00ff88]'}`} />
-            <span className="font-bold uppercase tracking-wider">Informativa sulla Privacy &amp; Note Legali</span>
+            <span className="font-bold uppercase tracking-wider">
+              {t('Informativa sulla Privacy & Note Legali', 'Privacy Policy & Legal Notice')}
+            </span>
           </div>
         </div>
 
@@ -62,10 +66,13 @@ export const PrivacyPolicyPage: React.FC<{ onNavigateHome: () => void; isLightTh
             }`}
           >
             <Lock className={`w-6 h-6 shrink-0 ${isLightTheme ? 'text-emerald-700' : 'text-[#00ff88]'}`} />
-            <span>Informativa sulla Riservatezza &amp; Tracciamento Zero</span>
+            <span>{t('Informativa sulla Riservatezza & Tracciamento Zero', 'Zero-Tracking Privacy Policy')}</span>
           </h2>
           <p className={`text-xs md:text-sm font-sans leading-relaxed ${isLightTheme ? 'text-slate-700' : 'text-slate-400'}`}>
-            La nostra architettura è progettata secondo il principio di privacy by design. Rispettiamo l&apos;anonimato di ogni giocatore e non conserviamo né monetizziamo i tuoi dati.
+            {t(
+              "La nostra architettura è progettata secondo il principio di privacy by design. Rispettiamo l'anonimato di ogni giocatore e non conserviamo né monetizziamo i tuoi dati.",
+              'Our architecture follows strict privacy-by-design principles. We respect every Tenno\'s anonymity and neither collect nor monetize personal data.'
+            )}
           </p>
         </div>
 
@@ -89,12 +96,13 @@ export const PrivacyPolicyPage: React.FC<{ onNavigateHome: () => void; isLightTh
               <Database className="w-4 h-4" />
             </div>
             <strong className={`font-chakra uppercase block text-sm ${isLightTheme ? 'text-slate-900' : 'text-white'}`}>
-              1. Nessun Cookie di Profilazione né Telemetria
+              {t('1. Nessun Cookie di Profilazione né Telemetria', '1. No Profiling Cookies or Telemetry')}
             </strong>
             <p>
-              Questo sito <strong>non installa cookie di tracciamento pubblicitario o profilazione comportamentale</strong>.
-              Non sono presenti script di terze parti come Google Analytics, Facebook Pixel o reti di inserzioni.
-              L&apos;unica memorizzazione utilizzata riguarda le preferenze della sessione (es. scelta tema Chiaro/Scuro o parametri del simulatore) che rimangono unicamente nel browser dell&apos;utente (
+              {t(
+                "Questo sito non installa cookie di tracciamento pubblicitario o profilazione comportamentale. Non sono presenti script di terze parti come Google Analytics, Facebook Pixel o reti di inserzioni. L'unica memorizzazione utilizzata riguarda le preferenze della sessione (es. scelta tema Chiaro/Scuro o lingua) che rimangono unicamente nel browser dell'utente (",
+                'This site never sets advertising cookies or behavioral trackers. Zero third-party analytics scripts are loaded. Local browser storage is strictly limited to session preferences (Light/Dark theme and IT/EN language selection) inside '
+              )}
               <code className={`px-1 py-0.5 rounded font-mono ${isLightTheme ? 'bg-sky-100 text-sky-900' : 'text-cyan-300'}`}>
                 localStorage
               </code>
@@ -117,14 +125,23 @@ export const PrivacyPolicyPage: React.FC<{ onNavigateHome: () => void; isLightTh
               <Award className="w-4 h-4" />
             </div>
             <strong className={`font-chakra uppercase block text-sm ${isLightTheme ? 'text-slate-900' : 'text-white'}`}>
-              2. Proprietà Intellettuale &amp; Fair Use
+              {t('2. Proprietà Intellettuale & Fair Use', '2. Intellectual Property & Fair Use')}
             </strong>
             <p>
-              Warframe, i marchi e gli elementi visivi (inclusi artwork delle mod, simboli di polarità e nomi degli oggetti) sono di proprietà esclusiva di{' '}
-              <strong className={isLightTheme ? 'text-slate-900' : 'text-slate-200'}>Digital Extremes Ltd.</strong>.
-              I dati di mercato sono aggregati a scopo divulgativo tramite le API pubbliche della community di{' '}
-              <strong className={isLightTheme ? 'text-slate-900' : 'text-slate-200'}>Warframe.market</strong>.
-              Questo portale è realizzato come strumento analitico per uso personale, didattico e speedrun farming nel rispetto della dottrina del Fair Use.
+              {t(
+                'Warframe, i marchi e gli elementi visivi (inclusi artwork delle mod, simboli di polarità e nomi degli oggetti) sono di proprietà esclusiva di ',
+                'Warframe, game trademarks, mod artwork, polarity icons, and item names are the exclusive property of '
+              )}
+              <strong className={isLightTheme ? 'text-slate-900' : 'text-slate-200'}>Digital Extremes Ltd.</strong>{' '}
+              {t(
+                'I dati di mercato sono aggregati a scopo divulgativo tramite le API pubbliche della community di ',
+                'Market values reference public community medians from '
+              )}
+              <strong className={isLightTheme ? 'text-slate-900' : 'text-slate-200'}>Warframe.market</strong>.{' '}
+              {t(
+                'Questo portale è realizzato come strumento analitico per uso personale, didattico e speedrun farming nel rispetto della dottrina del Fair Use.',
+                'This portal serves as an educational analytical companion for personal speedrun theorycrafting under Fair Use.'
+              )}
             </p>
           </div>
         </div>
@@ -138,7 +155,8 @@ export const PrivacyPolicyPage: React.FC<{ onNavigateHome: () => void; isLightTh
           }`}
         >
           <span>
-            Ultimo aggiornamento della policy: <strong>Novembre 2026</strong>
+            {t('Ultimo aggiornamento della policy:', 'Policy last updated:')}{' '}
+            <strong>{t('Novembre 2026', 'November 2026')}</strong>
           </span>
           <button
             onClick={onNavigateHome}
@@ -146,7 +164,7 @@ export const PrivacyPolicyPage: React.FC<{ onNavigateHome: () => void; isLightTh
               isLightTheme ? 'text-sky-800' : 'text-[#00e5ff]'
             }`}
           >
-            ← Torna al Catalogo Build
+            {t('← Torna al Catalogo Build', '← Back to Build Catalog')}
           </button>
         </div>
       </div>

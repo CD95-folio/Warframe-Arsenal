@@ -1,18 +1,24 @@
 import React, { useState } from 'react';
 import {
-  TITANIA_CONFIGS,
-  TITANIA_BUDGET_ALTERNATIVES,
   WarframeBuildConfig,
   CDN_BASE,
   CDN_ITEM_ICONS,
 } from '../data/warframeData';
+import { useLanguage } from '../i18n/LanguageContext';
+import {
+  getLocalizedTitaniaConfigs,
+  getLocalizedBudgetMods,
+} from '../i18n/warframeDataEn';
 import { WarframeModCard } from './WarframeModCard';
 import { Sparkles, Info, Shield, Zap, Heart, Gauge, Flame, Coins, Check } from 'lucide-react';
 
 export const WarframeModGrid: React.FC = () => {
+  const { lang, t } = useLanguage();
   const [selectedConfigId, setSelectedConfigId] = useState<string>('meet-the-spy');
+  const configs = getLocalizedTitaniaConfigs(lang);
+  const budgetMods = getLocalizedBudgetMods(lang);
   const activeConfig: WarframeBuildConfig =
-    TITANIA_CONFIGS.find((c) => c.id === selectedConfigId) || TITANIA_CONFIGS[0];
+    configs.find((c) => c.id === selectedConfigId) || configs[0];
 
   return (
     <div className="bg-[#070b12] border border-[#1e293b] rounded-xl p-4 md:p-6 shadow-2xl relative overflow-visible">
@@ -41,7 +47,7 @@ export const WarframeModGrid: React.FC = () => {
               {/* Exactly 1 Forma as proven in video screenshot image_5717c670.png */}
               <div
                 className="flex items-center space-x-1.5 px-2.5 py-0.5 rounded bg-black/80 border border-[#c5a059]/60 text-[#ffd54f] text-xs font-mono font-bold shadow-sm"
-                title="1 Forma applicato (Capacità 2/74)"
+                title={t('1 Forma applicato (Capacità 2/74)', '1 Forma applied (Capacity 2/74)')}
               >
                 <img
                   src={CDN_ITEM_ICONS.forma}
@@ -58,11 +64,11 @@ export const WarframeModGrid: React.FC = () => {
               <span className="text-[#00e5ff] font-semibold flex items-center px-2 py-0.5 rounded bg-[#00e5ff]/10 border border-[#00e5ff]/30">
                 <img
                   src={CDN_ITEM_ICONS.orokinReactor}
-                  alt="Reattore Orokin"
+                  alt={t('Reattore Orokin', 'Orokin Reactor')}
                   className="w-4 h-4 object-contain mr-1.5 shrink-0"
                   referrerPolicy="no-referrer"
                 />
-                Reattore Orokin Installato (Capacità x2: 74)
+                {t('Reattore Orokin Installato (Capacità x2: 74)', 'Orokin Reactor Installed (2x Capacity: 74)')}
               </span>
 
               {/* High-visibility Helminth Infused Skill Highlight */}
@@ -72,7 +78,7 @@ export const WarframeModGrid: React.FC = () => {
                   <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-fuchsia-400 shadow-[0_0_8px_#e879f9]"></span>
                 </span>
                 <span className="font-chakra font-black tracking-widest text-[#f5d0fe] text-xs uppercase drop-shadow-[0_0_10px_rgba(245,208,254,0.9)]">
-                  HELMINTH INFUSA:
+                  {t('HELMINTH INFUSA:', 'HELMINTH SUBSUMED:')}
                 </span>
                 <span className="text-white font-mono font-bold text-xs">
                   Slot 2 (Tribute ➔ Master's Summons)
@@ -84,7 +90,7 @@ export const WarframeModGrid: React.FC = () => {
 
         {/* Config Switcher Tabs ("Meet The SPY", "Amar's Teleport Hybrid") */}
         <div className="flex items-center bg-[#0d131f] border border-white/10 rounded-lg p-1 self-start lg:self-auto no-print">
-          {TITANIA_CONFIGS.map((config) => {
+          {configs.map((config) => {
             const isActive = config.id === activeConfig.id;
             return (
               <button
@@ -116,8 +122,8 @@ export const WarframeModGrid: React.FC = () => {
             {/* Capacity Indicator: Exactly 2/74 as shown in video */}
             <div className="pb-3 mb-3 border-b border-white/10">
               <div className="flex justify-between items-center text-xs font-bold mb-1">
-                <span className="text-slate-400 uppercase tracking-wider font-mono">CAPACITY</span>
-                <span className="font-mono text-sm text-[#00ff88]">2 / 74 (2 Residua)</span>
+                <span className="text-slate-400 uppercase tracking-wider font-mono">{t('CAPACITÀ', 'CAPACITY')}</span>
+                <span className="font-mono text-sm text-[#00ff88]">2 / 74 ({t('2 Residua', '2 Remaining')})</span>
               </div>
               <div className="w-full bg-slate-900 h-2 rounded-full overflow-hidden border border-white/10">
                 <div
@@ -204,10 +210,10 @@ export const WarframeModGrid: React.FC = () => {
             <div className="mt-3 pt-3 border-t border-white/10">
               <div className="flex items-center justify-between text-[11px] font-mono text-slate-300 mb-2">
                 <span className="flex items-center uppercase tracking-wider font-bold text-slate-400">
-                  <span className="mr-1 text-[#ffd54f]">ⓘ</span> RANK BONUSES / ABILITÀ
+                  <span className="mr-1 text-[#ffd54f]">ⓘ</span> {t('RANK BONUSES / ABILITÀ', 'RANK BONUSES / ABILITIES')}
                 </span>
                 <span className="text-[10px] text-fuchsia-300 font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-fuchsia-950/80 border border-fuchsia-500/60 shadow-[0_0_8px_rgba(217,70,239,0.3)]">
-                  ⚡ 1 INFUSA HELMINTH
+                  {t('⚡ 1 INFUSA HELMINTH', '⚡ 1 HELMINTH SUBSUMED')}
                 </span>
               </div>
 
@@ -227,7 +233,7 @@ export const WarframeModGrid: React.FC = () => {
                   </div>
                   <span className="text-[9px] text-fuchsia-200 font-mono font-bold mt-0.5">2</span>
                   <span className="text-[10px] text-white font-bold truncate w-full">M. Summons</span>
-                  <span className="text-[8px] text-fuchsia-300 uppercase font-semibold">Infusa</span>
+                  <span className="text-[8px] text-fuchsia-300 uppercase font-semibold">{t('Infusa', 'Subsumed')}</span>
                 </div>
 
                 {/* Ability 3 */}
@@ -252,11 +258,14 @@ export const WarframeModGrid: React.FC = () => {
                     <span className="text-fuchsia-400 mr-1.5">✦</span> MASTER'S SUMMONS
                   </span>
                   <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-fuchsia-900/80 text-fuchsia-100 font-bold border border-fuchsia-400/50">
-                    INFUSIONE HELMINTH
+                    {t('INFUSIONE HELMINTH', 'HELMINTH INFUSION')}
                   </span>
                 </div>
                 <p className="text-[10.5px] text-purple-200 leading-snug">
-                  Sostituisce l'abilità 2 (Tribute). Teletrasporta istantaneamente il MOA Oloro alla console del caveau e ripristina al 100% la salute del compagno, innescando all'istante l'auto-violazione <strong>Security Override (2.0s)</strong> senza uscire da Razorwing.
+                  {t(
+                    "Sostituisce l'abilità 2 (Tribute). Teletrasporta istantaneamente il MOA Oloro alla console del caveau e ripristina al 100% la salute del compagno, innescando all'istante l'auto-violazione Security Override (2.0s) senza uscire da Razorwing.",
+                    'Replaces Ability 2 (Tribute). Instantly teleports your MOA Oloro onto the vault console and heals it to 100%, triggering automatic Security Override hacking (2.0s) without leaving Razorwing.'
+                  )}
                 </p>
               </div>
             </div>
@@ -265,13 +274,13 @@ export const WarframeModGrid: React.FC = () => {
           {/* Rationale Callout Box */}
           <div className="mt-4 p-2.5 bg-black/60 border border-[#c5a059]/30 rounded-lg text-[11px] leading-relaxed">
             <span className="text-[#ffd54f] font-bold block mb-1 flex items-center">
-              <Info className="w-3 h-3 mr-1" /> Perché 1 Solo Forma è Sufficiente:
+              <Info className="w-3 h-3 mr-1" /> {t('Perché 1 Solo Forma è Sufficiente:', 'Why Only 1 Forma Is Needed:')}
             </span>
             <p className="text-slate-300 font-sans">
-              La configurazione non spreca slot in mod inutilmente costose.
-              <strong> Preparation è alloggiata nello slot EXILUS</strong> garantendo 755 energia piena allo spawn.
-              L'efficienza al 160% e durata al 194% riducono il consumo di volo Razorwing ad appena <strong>1.25 energia/sec</strong>.
-              L'abilità <strong>Master's Summons (infusa tramite Helminth)</strong> completa la sinergia automatizzando i caveau con il MOA.
+              {t(
+                "La configurazione non spreca slot in mod inutilmente costose. Preparation è alloggiata nello slot EXILUS garantendo 755 energia piena allo spawn. L'efficienza al 160% e durata al 194% riducono il consumo di volo Razorwing ad appena 1.25 energia/sec. L'abilità Master's Summons (infusa tramite Helminth) completa la sinergia automatizzando i caveau con il MOA.",
+                "This setup wastes zero slots on inflated endgame mods. Preparation in EXILUS guarantees full 755 Energy on spawn. 160% Efficiency and 194% Duration bring Razorwing drain down to 1.25 Energy/sec, while Helminth Master's Summons automates every vault console via your MOA."
+              )}
             </p>
           </div>
         </div>
@@ -281,8 +290,8 @@ export const WarframeModGrid: React.FC = () => {
           {/* Top Row: Aura Slot + Exilus Slot (Centered in 4-column grid so exact same card dimensions) */}
           <div className="pb-4 border-b border-white/10 overflow-visible">
             <div className="text-xs font-bold uppercase tracking-wider text-slate-300 mb-2 px-1 flex items-center justify-between">
-              <span>ALLOGGIAMENTI SUPERIORI: AURA & EXILUS</span>
-              <span className="text-[11px] text-cyan-400 font-mono">Stesse identiche dimensioni Arsenal Warframe</span>
+              <span>{t('ALLOGGIAMENTI SUPERIORI: AURA & EXILUS', 'TOP UTILITY SLOTS: AURA & EXILUS')}</span>
+              <span className="text-[11px] text-cyan-400 font-mono">{t('Stesse identiche dimensioni Arsenal Warframe', 'Exact Warframe Arsenal card dimensions')}</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 print-grid-4 gap-4 overflow-visible items-end">
               <div className="hidden lg:block print-block pointer-events-none" />
@@ -298,7 +307,7 @@ export const WarframeModGrid: React.FC = () => {
                   <span className="flex items-center gap-1 truncate">
                     <img
                       src={CDN_ITEM_ICONS.exilusWarframe}
-                      alt="Adattatore Exilus Warframe"
+                      alt={t('Adattatore Exilus Warframe', 'Warframe Exilus Adapter')}
                       className="w-3.5 h-3.5 object-contain shrink-0"
                       referrerPolicy="no-referrer"
                     />
@@ -315,8 +324,8 @@ export const WarframeModGrid: React.FC = () => {
           {/* Main 8 Slots Grid (4 per row matching image_d1296712.png) */}
           <div className="overflow-visible">
             <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-300 mb-3 px-1">
-              <span>ALLOGGIAMENTI MOD PRINCIPALI (2 FILE DA 4 CARD COMPLETE)</span>
-              <span className="text-[11px] text-cyan-400 font-mono">Tutte le statistiche visibili a schermo</span>
+              <span>{t('ALLOGGIAMENTI MOD PRINCIPALI (2 FILE DA 4 CARD COMPLETE)', 'MAIN MOD SLOTS (2 ROWS OF 4 FULL CARDS)')}</span>
+              <span className="text-[11px] text-cyan-400 font-mono">{t('Tutte le statistiche visibili a schermo', 'All stats visible on screen')}</span>
             </div>
 
             {/* 4 Cards per Row on Large screens matching user screenshot image_d1296712.png */}
@@ -335,7 +344,7 @@ export const WarframeModGrid: React.FC = () => {
           {/* Arcanes Section (Arcane Energize + Arcane Pistoleer) */}
           <div className="pt-4 border-t border-white/10 break-inside-avoid">
             <div className="text-xs font-bold uppercase tracking-wider text-cyan-300 mb-3 px-1 flex items-center">
-              <span>ARCANE EQUIPAGGIATI (RANGO 5)</span>
+              <span>{t('ARCANE EQUIPAGGIATI (RANGO 5)', 'EQUIPPED ARCANES (RANK 5)')}</span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 print-grid-2 gap-3">
@@ -391,22 +400,24 @@ export const WarframeModGrid: React.FC = () => {
           <div className="flex items-center space-x-2">
             <Coins className="w-5 h-5 text-[#ffd54f]" />
             <h3 className="font-chakra text-base md:text-lg font-bold text-white uppercase tracking-wider">
-              Varianti Economiche & Mod Archon (Kahl) — Zero Farm Assurdo
+              {t('Varianti Economiche & Mod Archon (Kahl) — Zero Farm Assurdo', 'Budget Variants & Archon Mods (Kahl) — Zero Burnout Farming')}
             </h3>
           </div>
           <span className="text-xs text-[#00ff88] font-mono bg-emerald-950/50 border border-emerald-500/40 px-2.5 py-0.5 rounded-full self-start sm:self-auto">
-            Stesse Statistiche, Risparmio di oltre 250 Platini
+            {t('Stesse Statistiche, Risparmio di oltre 250 Platini', 'Identical Stats, Saves 250+ Platinum')}
           </span>
         </div>
 
         <p className="text-xs text-slate-400 mb-4 max-w-4xl">
-          Non è necessario acquistare le costose varianti Primed maxate (che richiedono milioni di crediti e fino a 150 platini ciascuna).
-          Le <strong>Mod Archon</strong> (Archon Flow e Archon Continuity) possono essere riscattate gratis con Stock settimanali di Kahl-175 da Chipper oppure acquistate già a Rango 10 su Warframe.market a soli <strong>~20-25 platini</strong>! Per chi ha appena iniziato, anche le varianti standard a costo 0 platini funzionano egregiamente.
+          {t(
+            'Non è necessario acquistare le costose varianti Primed maxate (che richiedono milioni di crediti e fino a 150 platini ciascuna). Le Mod Archon (Archon Flow e Archon Continuity) possono essere riscattate gratis con Stock settimanali di Kahl-175 da Chipper oppure acquistate già a Rango 10 su Warframe.market a soli ~20-25 platini! Per chi ha appena iniziato, anche le varianti standard a costo 0 platini funzionano egregiamente.',
+            'No need to buy maxed Primed mods costing millions of Credits and up to 150 Platinum each. Archon Flow and Archon Continuity give identical stats, unlock free via weekly Kahl-175 Stock at Chipper, or cost ~20-25p Rank-10 on warframe.market. New players can even run 0p base Flow & Continuity.'
+          )}
         </p>
 
         {/* Compact Grid of Alternative / Budget Mods */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 print-grid-5 gap-3 overflow-visible">
-          {TITANIA_BUDGET_ALTERNATIVES.map((altMod) => (
+          {budgetMods.map((altMod) => (
             <WarframeModCard key={altMod.id} mod={altMod} size="compact" isPolarityMatched={true} />
           ))}
         </div>

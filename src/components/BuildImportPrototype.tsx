@@ -1,32 +1,24 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   Sparkles,
   Link2,
   Cpu,
   CheckCircle2,
-  ArrowRight,
   Database,
-  Layers,
   Zap,
-  Shield,
-  Search,
-  ExternalLink,
   RotateCcw,
-  Sliders,
   Share2,
-  Copy,
   Check,
-  AlertTriangle,
-  PlayCircle,
-  Printer
+  Printer,
 } from 'lucide-react';
 import { WarframeModCard } from './WarframeModCard';
 import { ModItem, CDN_ITEM_ICONS, CDN_BASE } from '../data/warframeData';
 import { resolveModItem } from '../utils/modResolver';
 import { BuildSummary } from '../utils/buildCatalog';
 import { BuildPrintDossier } from './BuildPrintDossier';
+import { useLanguage, type AppLang } from '../i18n/LanguageContext';
+import { appendLangToUrl } from '../i18n/langUtils';
 
-// Mock preset builds to simulate parsing different URLs and formats
 interface MockParsedBuild {
   id: string;
   sourceUrl: string;
@@ -56,19 +48,110 @@ interface MockParsedBuild {
   mainMods: ModItem[];
 }
 
-const PRESET_BUILDS: Record<string, MockParsedBuild> = {
-  khora: {
+type PresetKey = 'khora' | 'saryn' | 'wukong';
+
+function getPresetBuild(key: PresetKey, lang: AppLang): MockParsedBuild {
+  const isEn = lang === 'en';
+  if (key === 'saryn') {
+    return {
+      id: 'saryn-eso-focus',
+      sourceUrl: 'https://overframe.gg/build/example-saryn-eso-1forma',
+      sourceType: 'overframe',
+      warframeName: 'Saryn Prime',
+      subtitle: 'Spore Nuke • Elite Sanctuary Onslaught & Focus Farm (1 Forma)',
+      forma: 1,
+      capacityUsed: 72,
+      capacityMax: 74,
+      reactorInstalled: true,
+      author: 'VoidRunner',
+      date: isEn ? 'November 2026' : 'Novembre 2026',
+      stats: {
+        duration: 100,
+        efficiency: 130,
+        range: 235,
+        strength: 140,
+        health: 375,
+        shield: 300,
+        armor: 300,
+        energy: 450,
+      },
+      synergyNote: isEn
+        ? 'Ultra-high Ability Range loadout engineered to chain Spores across full ESO tiles in seconds. A single Vazarin Forma on the Aura slot fits the entire configuration cleanly.'
+        : "Configurazione ad altissima portata per diffondere le spore attraverso intere mappe di ESO in pochi secondi. 1 solo Forma Vazarin sull'Aura basta per montare l'intero assetto.",
+      marketCostEstimate: isEn ? '~40 Platinum' : '~40 Platini',
+      aura: resolveModItem('Corrosive Projection', { isAura: true, slotIndex: 10, lang }),
+      exilus: resolveModItem('Handspring', { isExilus: true, slotIndex: 11, lang }),
+      mainMods: [
+        resolveModItem('Overextended', { slotIndex: 12, lang }),
+        resolveModItem('Stretch', { slotIndex: 13, lang }),
+        resolveModItem('Intensify', { slotIndex: 14, lang }),
+        resolveModItem('Streamline', { slotIndex: 15, lang }),
+        resolveModItem('Augur Reach', { slotIndex: 16, lang }),
+        resolveModItem('Vitality', { slotIndex: 17, lang }),
+        resolveModItem('Flow', { slotIndex: 18, lang }),
+        resolveModItem('Continuity', { slotIndex: 19, lang }),
+      ],
+    };
+  }
+
+  if (key === 'wukong') {
+    return {
+      id: 'wukong-cloud-spy',
+      sourceUrl: 'https://youtube.com/watch?v=wukong-speedrun-fast-laser-skip',
+      sourceType: 'youtube',
+      warframeName: 'Wukong Prime',
+      subtitle: isEn
+        ? 'Cloud Walker Speedrun • Unbreakable Laser Vault Bypass (Zero Forma)'
+        : 'Cloud Walker Speedrun • Passaggio Inviolabile Laser (Zero Forma)',
+      forma: 0,
+      capacityUsed: 66,
+      capacityMax: 74,
+      reactorInstalled: true,
+      author: 'SwiftCloud',
+      date: isEn ? 'November 2026' : 'Novembre 2026',
+      stats: {
+        duration: 175,
+        efficiency: 160,
+        range: 100,
+        strength: 100,
+        health: 560,
+        shield: 300,
+        armor: 350,
+        energy: 300,
+      },
+      synergyNote: isEn
+        ? 'Cloud Walker phases straight through Spy laser grids without tripping alarms while restoring 100% Health. Zero-Forma setup maximizing Duration and speed for sub-90s Spy clears.'
+        : 'Cloud Walker attraversa le barriere laser di spionaggio senza far scattare allarmi e ricarica tutta la salute. Questa configurazione a 0 Forma massimizza durata e velocità per run sotto i 90 secondi.',
+      marketCostEstimate: isEn ? '~25-30 Platinum' : '~25-30 Platini',
+      aura: resolveModItem('Sprint Boost', { isAura: true, slotIndex: 20, lang }),
+      exilus: resolveModItem('Rush', { isExilus: true, slotIndex: 21, lang }),
+      mainMods: [
+        resolveModItem('Primed Continuity', { slotIndex: 22, lang }),
+        resolveModItem('Fleeting Expertise', { slotIndex: 23, lang }),
+        resolveModItem('Streamline', { slotIndex: 24, lang }),
+        resolveModItem('Narrow Minded', { slotIndex: 25, lang }),
+        resolveModItem('Flow', { slotIndex: 26, lang }),
+        resolveModItem('Vitality', { slotIndex: 27, lang }),
+        resolveModItem('Augur Message', { slotIndex: 28, lang }),
+        resolveModItem('Armored Agility', { slotIndex: 29, lang }),
+      ],
+    };
+  }
+
+  return {
     id: 'khora-sp-loot',
     sourceUrl: 'https://youtube.com/watch?v=example-khora-sp-0forma',
     sourceType: 'youtube',
     warframeName: 'Khora Prime',
-    subtitle: 'Pilfering Strangledome • Farm Risorse Steel Path (Zero Forma)',
+    subtitle: isEn
+      ? 'Pilfering Strangledome • Steel Path Resource Farm (Zero Forma)'
+      : 'Pilfering Strangledome • Farm Risorse Steel Path (Zero Forma)',
     forma: 0,
     capacityUsed: 68,
     capacityMax: 74,
     reactorInstalled: true,
     author: 'TennoCreator_99',
-    date: 'Novembre 2026',
+    date: isEn ? 'November 2026' : 'Novembre 2026',
     stats: {
       duration: 128,
       efficiency: 160,
@@ -77,104 +160,32 @@ const PRESET_BUILDS: Record<string, MockParsedBuild> = {
       health: 450,
       shield: 375,
       armor: 325,
-      energy: 425
+      energy: 425,
     },
-    synergyNote:
-      'Massimizza il raggio della cupola (Strangledome) mantenendo alta l\'efficienza per spam continuo. Il potenziamento Pilfering garantisce +65% di drop risorse aggiuntive dai nemici intrappolati senza richiedere alcun Forma.',
-    marketCostEstimate: '~35-45 Platini totali (tutte mod base scambiabili)',
-    aura: resolveModItem('Brief Respite', { isAura: true, slotIndex: 0 }),
-    exilus: resolveModItem('Cunning Drift', { isExilus: true, slotIndex: 1 }),
+    synergyNote: isEn
+      ? 'Maximizes Strangledome radius with high Ability Efficiency for nonstop crowd control. Pilfering Strangledome guarantees +65% bonus resource drops from captured enemies with zero Forma required.'
+      : "Massimizza il raggio della cupola (Strangledome) mantenendo alta l'efficienza per spam continuo. Il potenziamento Pilfering garantisce +65% di drop risorse aggiuntive dai nemici intrappolati senza richiedere alcun Forma.",
+    marketCostEstimate: isEn
+      ? '~35-45 Platinum total (tradeable core mods)'
+      : '~35-45 Platini totali (tutte mod base scambiabili)',
+    aura: resolveModItem('Brief Respite', { isAura: true, slotIndex: 0, lang }),
+    exilus: resolveModItem('Cunning Drift', { isExilus: true, slotIndex: 1, lang }),
     mainMods: [
-      resolveModItem('Pilfering Strangledome', { slotIndex: 2 }),
-      resolveModItem('Overextended', { slotIndex: 3 }),
-      resolveModItem('Stretch', { slotIndex: 4 }),
-      resolveModItem('Streamline', { slotIndex: 5 }),
-      resolveModItem('Fleeting Expertise', { slotIndex: 6 }),
-      resolveModItem('Continuity', { slotIndex: 7 }),
-      resolveModItem('Flow', { slotIndex: 8 }),
-      resolveModItem('Augur Reach', { slotIndex: 9 }),
-    ]
-  },
-  saryn: {
-    id: 'saryn-eso-focus',
-    sourceUrl: 'https://overframe.gg/build/example-saryn-eso-1forma',
-    sourceType: 'overframe',
-    warframeName: 'Saryn Prime',
-    subtitle: 'Spore Nuke • Elite Sanctuary Onslaught & Focus Farm (1 Forma)',
-    forma: 1,
-    capacityUsed: 72,
-    capacityMax: 74,
-    reactorInstalled: true,
-    author: 'VoidRunner',
-    date: 'Novembre 2026',
-    stats: {
-      duration: 100,
-      efficiency: 130,
-      range: 235,
-      strength: 140,
-      health: 375,
-      shield: 300,
-      armor: 300,
-      energy: 450
-    },
-    synergyNote:
-      'Configurazione ad altissima portata per diffondere le spore attraverso intere mappe di ESO in pochi secondi. 1 solo Forma Vazarin sull\'Aura basta per montare l\'intero assetto.',
-    marketCostEstimate: '~40 Platini',
-    aura: resolveModItem('Corrosive Projection', { isAura: true, slotIndex: 10 }),
-    exilus: resolveModItem('Handspring', { isExilus: true, slotIndex: 11 }),
-    mainMods: [
-      resolveModItem('Overextended', { slotIndex: 12 }),
-      resolveModItem('Stretch', { slotIndex: 13 }),
-      resolveModItem('Intensify', { slotIndex: 14 }),
-      resolveModItem('Streamline', { slotIndex: 15 }),
-      resolveModItem('Augur Reach', { slotIndex: 16 }),
-      resolveModItem('Vitality', { slotIndex: 17 }),
-      resolveModItem('Flow', { slotIndex: 18 }),
-      resolveModItem('Continuity', { slotIndex: 19 }),
-    ]
-  },
-  wukong: {
-    id: 'wukong-cloud-spy',
-    sourceUrl: 'https://youtube.com/watch?v=wukong-speedrun-fast-laser-skip',
-    sourceType: 'youtube',
-    warframeName: 'Wukong Prime',
-    subtitle: 'Cloud Walker Speedrun • Passaggio Inviolabile Laser (Zero Forma)',
-    forma: 0,
-    capacityUsed: 66,
-    capacityMax: 74,
-    reactorInstalled: true,
-    author: 'SwiftCloud',
-    date: 'Novembre 2026',
-    stats: {
-      duration: 175,
-      efficiency: 160,
-      range: 100,
-      strength: 100,
-      health: 560,
-      shield: 300,
-      armor: 350,
-      energy: 300
-    },
-    synergyNote:
-      'Cloud Walker attraversa le barriere laser di spionaggio senza far scattare allarmi e ricarica tutta la salute. Questa configurazione a 0 Forma massimizza durata e velocità per run sotto i 90 secondi.',
-    marketCostEstimate: '~25-30 Platini',
-    aura: resolveModItem('Sprint Boost', { isAura: true, slotIndex: 20 }),
-    exilus: resolveModItem('Rush', { isExilus: true, slotIndex: 21 }),
-    mainMods: [
-      resolveModItem('Primed Continuity', { slotIndex: 22 }),
-      resolveModItem('Fleeting Expertise', { slotIndex: 23 }),
-      resolveModItem('Streamline', { slotIndex: 24 }),
-      resolveModItem('Narrow Minded', { slotIndex: 25 }),
-      resolveModItem('Flow', { slotIndex: 26 }),
-      resolveModItem('Vitality', { slotIndex: 27 }),
-      resolveModItem('Augur Message', { slotIndex: 28 }),
-      resolveModItem('Armored Agility', { slotIndex: 29 }),
-    ]
-  }
-};
+      resolveModItem('Pilfering Strangledome', { slotIndex: 2, lang }),
+      resolveModItem('Overextended', { slotIndex: 3, lang }),
+      resolveModItem('Stretch', { slotIndex: 4, lang }),
+      resolveModItem('Streamline', { slotIndex: 5, lang }),
+      resolveModItem('Fleeting Expertise', { slotIndex: 6, lang }),
+      resolveModItem('Continuity', { slotIndex: 7, lang }),
+      resolveModItem('Flow', { slotIndex: 8, lang }),
+      resolveModItem('Augur Reach', { slotIndex: 9, lang }),
+    ],
+  };
+}
 
-function mockParsedToBuildSummary(parsed: MockParsedBuild): BuildSummary {
+function mockParsedToBuildSummary(parsed: MockParsedBuild, lang: AppLang): BuildSummary {
   const wfFile = parsed.warframeName.replace(/\s+/g, '') + '.png';
+  const isEn = lang === 'en';
   return {
     id: parsed.id,
     name: parsed.warframeName.toUpperCase(),
@@ -184,7 +195,9 @@ function mockParsedToBuildSummary(parsed: MockParsedBuild): BuildSummary {
     capacityUsed: parsed.capacityUsed,
     capacityMax: parsed.capacityMax,
     imageUrl: `${CDN_BASE}/${wfFile}`,
-    helminthSkill: 'Configurazione Parsata Automaticamente',
+    helminthSkill: isEn
+      ? 'Auto-Parsed Configuration'
+      : 'Configurazione Parsata Automaticamente',
     exilusMod: parsed.exilus.name,
     auraMod: parsed.aura.name,
     platYieldPerHour: parsed.marketCostEstimate,
@@ -202,12 +215,20 @@ function mockParsedToBuildSummary(parsed: MockParsedBuild): BuildSummary {
       strength: parsed.stats.strength,
     },
     whyItWorks: parsed.synergyNote,
-    howItWorks: [
-      `Attiva la configurazione ${parsed.warframeName} con Aura ${parsed.aura.name} e Exilus ${parsed.exilus.name}.`,
-      'Sfrutta l’equilibrio di Durata/Efficienza per mantenere le abilità core sempre attive.',
-      'Mantieni le sinergie principali e verifica i costi stimati su Warframe.market.',
-    ],
-    extraNotes: `Fonte importata (${parsed.sourceType.toUpperCase()}): ${parsed.sourceUrl} • Costo stimato: ${parsed.marketCostEstimate}.`,
+    howItWorks: isEn
+      ? [
+          `Equip the ${parsed.warframeName} setup with Aura ${parsed.aura.name} and Exilus ${parsed.exilus.name}.`,
+          'Leverage the Duration/Efficiency balance to keep core abilities running uninterrupted.',
+          'Maintain primary synergies and check live mod prices on Warframe.market.',
+        ]
+      : [
+          `Attiva la configurazione ${parsed.warframeName} con Aura ${parsed.aura.name} e Exilus ${parsed.exilus.name}.`,
+          'Sfrutta l’equilibrio di Durata/Efficienza per mantenere le abilità core sempre attive.',
+          'Mantieni le sinergie principali e verifica i costi stimati su Warframe.market.',
+        ],
+    extraNotes: isEn
+      ? `Imported Source (${parsed.sourceType.toUpperCase()}): ${parsed.sourceUrl} • Estimated Cost: ${parsed.marketCostEstimate}.`
+      : `Fonte importata (${parsed.sourceType.toUpperCase()}): ${parsed.sourceUrl} • Costo stimato: ${parsed.marketCostEstimate}.`,
   };
 }
 
@@ -215,17 +236,25 @@ export const BuildImportPrototype: React.FC<{ onNavigateHome: () => void; isLigh
   onNavigateHome,
   isLightTheme = false,
 }) => {
+  const { lang, t } = useLanguage();
   const [inputUrl, setInputUrl] = useState('');
   const [isParsing, setIsParsing] = useState(false);
   const [parsingStep, setParsingStep] = useState(0);
-  const [parsedBuild, setParsedBuild] = useState<MockParsedBuild | null>(PRESET_BUILDS.khora);
+  const [activePresetKey, setActivePresetKey] = useState<PresetKey>('khora');
+  const [customSourceUrl, setCustomSourceUrl] = useState<string | null>(null);
   const [copiedLink, setCopiedLink] = useState(false);
   const [savedSuccess, setSavedSuccess] = useState(false);
 
-  const exactUrl =
+  const parsedBuild = useMemo(() => {
+    const base = getPresetBuild(activePresetKey, lang);
+    return customSourceUrl ? { ...base, sourceUrl: customSourceUrl } : base;
+  }, [activePresetKey, lang, customSourceUrl]);
+
+  const rawExactUrl =
     typeof window !== 'undefined'
       ? `${window.location.origin}${window.location.pathname}#/import-prototype`
       : 'https://warframe-arsenal.app/#/import-prototype';
+  const exactUrl = appendLangToUrl(rawExactUrl, lang);
 
   const cyanText = isLightTheme ? 'text-sky-800' : 'text-[#00e5ff]';
   const cyanSubText = isLightTheme ? 'text-sky-900' : 'text-cyan-300';
@@ -233,12 +262,23 @@ export const BuildImportPrototype: React.FC<{ onNavigateHome: () => void; isLigh
   const goldSubText = isLightTheme ? 'text-amber-800' : 'text-[#e6c175]';
   const emeraldText = isLightTheme ? 'text-emerald-800' : 'text-[#00ff88]';
 
-  const simulationSteps = [
-    'Scansione del link esterno & identificazione sorgente video / build...',
-    'Riconoscimento automatico delle mod e polarità con motore AI Gemini...',
-    'Validazione capacità Orokin, drenaggio slot e calcolo statistiche Warframe...',
-    'Rendering grafico 1:1 Arsenal Tenno e sincronizzazione prezzi Warframe.market...'
-  ];
+  const simulationSteps = useMemo(
+    () =>
+      lang === 'en'
+        ? [
+            'Scanning external URL & identifying video / build guide source...',
+            'Auto-extracting Mod names and Polarities via Gemini AI engine...',
+            'Validating Orokin Reactor capacity, slot drains, and Warframe stats...',
+            'Rendering 1:1 Tenno Arsenal cards & syncing Warframe.market prices...',
+          ]
+        : [
+            'Scansione del link esterno & identificazione sorgente video / build...',
+            'Riconoscimento automatico delle mod e polarità con motore AI Gemini...',
+            'Validazione capacità Orokin, drenaggio slot e calcolo statistiche Warframe...',
+            'Rendering grafico 1:1 Arsenal Tenno e sincronizzazione prezzi Warframe.market...',
+          ],
+    [lang]
+  );
 
   const handleStartParsing = (urlToParse?: string) => {
     const target = urlToParse || inputUrl;
@@ -247,24 +287,21 @@ export const BuildImportPrototype: React.FC<{ onNavigateHome: () => void; isLigh
     setIsParsing(true);
     setParsingStep(0);
 
-    // Determine preset based on keyword or fallback
-    let match: MockParsedBuild = PRESET_BUILDS.khora;
+    let nextKey: PresetKey = 'khora';
     const lower = target.toLowerCase();
     if (lower.includes('saryn') || lower.includes('eso') || lower.includes('spore')) {
-      match = PRESET_BUILDS.saryn;
+      nextKey = 'saryn';
     } else if (lower.includes('wukong') || lower.includes('cloud') || lower.includes('speedrun')) {
-      match = PRESET_BUILDS.wukong;
-    } else {
-      match = PRESET_BUILDS.khora;
+      nextKey = 'wukong';
     }
 
-    // Step-by-step telemetry simulation
     const interval = setInterval(() => {
       setParsingStep((prev) => {
         if (prev >= simulationSteps.length - 1) {
           clearInterval(interval);
           setIsParsing(false);
-          setParsedBuild({ ...match, sourceUrl: target });
+          setActivePresetKey(nextKey);
+          setCustomSourceUrl(target);
           return prev;
         }
         return prev + 1;
@@ -272,8 +309,8 @@ export const BuildImportPrototype: React.FC<{ onNavigateHome: () => void; isLigh
     }, 700);
   };
 
-  const handleSelectPreset = (key: 'khora' | 'saryn' | 'wukong') => {
-    const selected = PRESET_BUILDS[key];
+  const handleSelectPreset = (key: PresetKey) => {
+    const selected = getPresetBuild(key, lang);
     setInputUrl(selected.sourceUrl);
     handleStartParsing(selected.sourceUrl);
   };
@@ -306,12 +343,14 @@ export const BuildImportPrototype: React.FC<{ onNavigateHome: () => void; isLigh
                 : 'bg-black/60 border-white/15 text-slate-300 hover:text-white hover:border-[#00e5ff]'
             }`}
           >
-            <span>← Torna al Catalogo Build</span>
+            <span>{t('← Torna al Catalogo Build', '← Back to Build Catalog')}</span>
           </button>
           <span className={`hidden sm:inline ${isLightTheme ? 'text-slate-400' : 'text-slate-600'}`}>•</span>
           <div className={`flex items-center space-x-2 text-xs font-chakra ${goldText}`}>
             <Database className={`w-4 h-4 ${cyanText}`} />
-            <span className="font-bold uppercase tracking-wider">Piattaforma 2.0 • Prototipo Build Importer</span>
+            <span className="font-bold uppercase tracking-wider">
+              {t('Piattaforma 2.0 • Prototipo Build Importer', 'Platform 2.0 • Build Importer Prototype')}
+            </span>
           </div>
         </div>
 
@@ -322,7 +361,7 @@ export const BuildImportPrototype: React.FC<{ onNavigateHome: () => void; isLigh
               : 'text-cyan-400 bg-cyan-950/40 border-cyan-500/30'
           }`}
         >
-          MOCKUP SIMULATORE AI &amp; DB READY
+          {t('MOCKUP SIMULATORE AI & DB READY', 'AI SIMULATOR MOCKUP & DB READY')}
         </span>
       </div>
 
@@ -341,12 +380,22 @@ export const BuildImportPrototype: React.FC<{ onNavigateHome: () => void; isLigh
               <span>AI Build Importer &amp; Link Parser Prototype</span>
             </div>
             <h2 className={`font-chakra text-2xl md:text-3xl font-bold uppercase tracking-wider ${isLightTheme ? 'text-slate-900' : 'text-white'}`}>
-              Importa e Trasforma Qualsiasi Build
+              {t('Importa e Trasforma Qualsiasi Build', 'Import & Transform Any Build')}
             </h2>
             <p className={`text-xs md:text-sm max-w-2xl leading-relaxed font-sans ${isLightTheme ? 'text-slate-700' : 'text-slate-300'}`}>
-              Inserisci l&apos;URL di un video YouTube, un link di Overframe o descrivi la build in linguaggio naturale.
-              Questo prototipo dimostra come il backend AI elabora l&apos;input, estrae i dati di gioco e li renderizza
-              <strong> direttamente nel nostro design system ufficiale Warframe Arsenal</strong>.
+              {lang === 'en' ? (
+                <>
+                  Paste any YouTube video URL, Overframe link, or natural-language build description.
+                  This prototype shows how the AI backend parses game data and renders it{' '}
+                  <strong>straight into our official Warframe Arsenal design system</strong>.
+                </>
+              ) : (
+                <>
+                  Inserisci l&apos;URL di un video YouTube, un link di Overframe o descrivi la build in linguaggio naturale.
+                  Questo prototipo dimostra come il backend AI elabora l&apos;input, estrae i dati di gioco e li renderizza{' '}
+                  <strong>direttamente nel nostro design system ufficiale Warframe Arsenal</strong>.
+                </>
+              )}
             </p>
           </div>
 
@@ -357,7 +406,7 @@ export const BuildImportPrototype: React.FC<{ onNavigateHome: () => void; isLigh
           >
             <Cpu className={`w-4 h-4 ${emeraldText}`} />
             <span className={isLightTheme ? 'text-slate-700' : 'text-slate-300'}>Parser Status:</span>
-            <span className={`font-bold ${emeraldText}`}>ATTIVO (SIMULATO)</span>
+            <span className={`font-bold ${emeraldText}`}>{t('ATTIVO (SIMULATO)', 'ACTIVE (SIMULATED)')}</span>
           </div>
         </div>
 
@@ -373,7 +422,10 @@ export const BuildImportPrototype: React.FC<{ onNavigateHome: () => void; isLigh
                 value={inputUrl}
                 onChange={(e) => setInputUrl(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleStartParsing()}
-                placeholder="Incolla link YouTube, Overframe o digita es. 'Khora Steel Path 0 Forma'..."
+                placeholder={t(
+                  "Incolla link YouTube, Overframe o digita es. 'Khora Steel Path 0 Forma'...",
+                  "Paste YouTube or Overframe URL, or type e.g. 'Khora Steel Path 0 Forma'..."
+                )}
                 className={`w-full pl-10 pr-4 py-3 rounded-xl border text-xs md:text-sm focus:outline-none transition-all font-mono ${
                   isLightTheme
                     ? 'bg-slate-50 border-slate-300 text-slate-900 placeholder-slate-500 focus:border-sky-700'
@@ -398,12 +450,12 @@ export const BuildImportPrototype: React.FC<{ onNavigateHome: () => void; isLigh
               {isParsing ? (
                 <>
                   <RotateCcw className="w-4 h-4 animate-spin" />
-                  <span>Elaborazione AI...</span>
+                  <span>{t('Elaborazione AI...', 'AI Parsing...')}</span>
                 </>
               ) : (
                 <>
                   <Cpu className="w-4 h-4" />
-                  <span>Elabora Link con AI</span>
+                  <span>{t('Elabora Link con AI', 'Parse Link with AI')}</span>
                 </>
               )}
             </button>
@@ -412,7 +464,7 @@ export const BuildImportPrototype: React.FC<{ onNavigateHome: () => void; isLigh
           {/* Quick Preset Buttons for Instant Testing */}
           <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
             <span className={`font-chakra text-[11px] uppercase mr-1 font-semibold ${isLightTheme ? 'text-slate-700' : 'text-slate-400'}`}>
-              Oppure prova un Preset Rapido:
+              {t('Oppure prova un Preset Rapido:', 'Or test a Quick Preset:')}
             </span>
             <button
               onClick={() => handleSelectPreset('khora')}
@@ -457,10 +509,10 @@ export const BuildImportPrototype: React.FC<{ onNavigateHome: () => void; isLigh
             <div className="flex items-center justify-between text-xs font-mono">
               <span className={`font-bold flex items-center space-x-2 ${cyanText}`}>
                 <span className={`w-2 h-2 rounded-full animate-ping ${isLightTheme ? 'bg-sky-700' : 'bg-[#00e5ff]'}`} />
-                <span>Simulazione Pipeline di Parsing AI in Corso...</span>
+                <span>{t('Simulazione Pipeline di Parsing AI in Corso...', 'Running AI Parsing Pipeline Simulation...')}</span>
               </span>
               <span className={isLightTheme ? 'text-slate-600' : 'text-slate-400'}>
-                Step {parsingStep + 1} di {simulationSteps.length}
+                {t(`Step ${parsingStep + 1} di ${simulationSteps.length}`, `Step ${parsingStep + 1} of ${simulationSteps.length}`)}
               </span>
             </div>
 
@@ -482,207 +534,237 @@ export const BuildImportPrototype: React.FC<{ onNavigateHome: () => void; isLigh
       {parsedBuild && !isParsing && (
         <>
           <BuildPrintDossier
-            build={mockParsedToBuildSummary(parsedBuild)}
+            build={mockParsedToBuildSummary(parsedBuild, lang)}
             isLightTheme={isLightTheme}
             overrideExactUrl={exactUrl}
           />
           <div className="space-y-6 no-print">
-
-          {/* Output Header Card */}
-          <div
-            className={`p-5 rounded-2xl border shadow-xl space-y-4 break-inside-avoid ${
-              isLightTheme
-                ? 'bg-white border-slate-300 text-slate-900'
-                : 'bg-gradient-to-r from-[#0e1624] via-[#090e17] to-[#121c2c] border-cyan-500/40'
-            }`}
-          >
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-              <div>
-                <div className={`flex flex-wrap items-center gap-2 text-xs font-chakra font-bold uppercase tracking-wider mb-1 ${emeraldText}`}>
-                  <CheckCircle2 className={`w-4 h-4 ${emeraldText}`} />
-                  <span>Build Parsata con Successo nel Design System Ufficiale</span>
-                  <span>•</span>
-                  <span className={`font-mono ${isLightTheme ? 'text-slate-600' : 'text-slate-400'}`}>
-                    Sorgente: {parsedBuild.sourceType.toUpperCase()}
-                  </span>
-                </div>
-                <h3 className={`font-chakra text-2xl md:text-3xl font-extrabold uppercase tracking-wider ${isLightTheme ? 'text-slate-900' : 'text-white'}`}>
-                  {parsedBuild.warframeName}
-                </h3>
-                <p className={`text-xs md:text-sm font-chakra font-semibold mt-0.5 ${goldSubText}`}>
-                  {parsedBuild.subtitle}
-                </p>
-              </div>
-
-              {/* Action Buttons (including per-build PDF export) */}
-              <div className="flex flex-wrap items-center gap-2 no-print">
-                <button
-                  onClick={() => window.print()}
-                  className={`flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg font-chakra font-bold text-xs uppercase tracking-wider transition-all cursor-pointer shadow-md ${
-                    isLightTheme
-                      ? 'bg-gradient-to-r from-[#b48324] to-[#8d6928] text-white'
-                      : 'bg-gradient-to-r from-[#c5a059] to-[#99732e] text-black'
-                  }`}
-                  title="Esporta questa build in PDF mantenendo il tema attivo"
-                >
-                  <Printer className="w-3.5 h-3.5" />
-                  <span>Esporta Build in PDF</span>
-                </button>
-
-                <button
-                  onClick={handleCopyShareLink}
-                  className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border text-xs font-chakra font-bold transition-all cursor-pointer ${
-                    isLightTheme
-                      ? 'bg-slate-100 border-slate-300 text-slate-800 hover:bg-slate-200'
-                      : 'bg-black/60 border-white/20 hover:border-white/40 text-slate-200 hover:text-white'
-                  }`}
-                >
-                  {copiedLink ? <Check className={`w-3.5 h-3.5 ${emeraldText}`} /> : <Share2 className={`w-3.5 h-3.5 ${cyanText}`} />}
-                  <span>{copiedLink ? 'Link Copiato!' : 'Condividi Link'}</span>
-                </button>
-
-                <button
-                  onClick={handleMockSave}
-                  className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg font-chakra font-bold text-xs uppercase tracking-wider hover:opacity-90 transition-all cursor-pointer shadow-md ${
-                    isLightTheme
-                      ? 'bg-sky-800 hover:bg-sky-900 text-white'
-                      : 'bg-[#00e5ff]/20 border border-[#00e5ff]/50 text-[#00e5ff]'
-                  }`}
-                >
-                  <Database className="w-3.5 h-3.5" />
-                  <span>{savedSuccess ? 'Salvato su DB!' : 'Salva nel Database'}</span>
-                </button>
-              </div>
-            </div>
-
-            {/* Quick Metrics Bar */}
+            {/* Output Header Card */}
             <div
-              className={`grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 pt-3 border-t text-xs ${
-                isLightTheme ? 'border-slate-200' : 'border-white/10'
-              }`}
-            >
-              <div className={`p-2.5 rounded-lg border ${isLightTheme ? 'bg-slate-50 border-slate-200' : 'bg-black/50 border-white/10'}`}>
-                <span className={`text-[10px] uppercase font-chakra block ${isLightTheme ? 'text-slate-600' : 'text-slate-400'}`}>Forma Necessari</span>
-                <span className={`font-mono font-bold text-sm flex items-center gap-1.5 mt-0.5 ${isLightTheme ? 'text-slate-900' : 'text-white'}`}>
-                  <img
-                    src={CDN_ITEM_ICONS.forma}
-                    alt="Forma"
-                    className="w-4 h-4 object-contain shrink-0"
-                    referrerPolicy="no-referrer"
-                  />
-                  {parsedBuild.forma} Forma
-                </span>
-              </div>
-              <div className={`p-2.5 rounded-lg border ${isLightTheme ? 'bg-slate-50 border-slate-200' : 'bg-black/50 border-white/10'}`}>
-                <span className={`text-[10px] uppercase font-chakra block ${isLightTheme ? 'text-slate-600' : 'text-slate-400'}`}>Capacità Reattore</span>
-                <span className={`font-mono font-bold text-sm flex items-center gap-1.5 mt-0.5 ${emeraldText}`}>
-                  <img
-                    src={CDN_ITEM_ICONS.orokinReactor}
-                    alt="Reattore Orokin"
-                    className="w-4 h-4 object-contain shrink-0"
-                    referrerPolicy="no-referrer"
-                  />
-                  {parsedBuild.capacityUsed} / {parsedBuild.capacityMax}
-                </span>
-              </div>
-              <div className={`p-2.5 rounded-lg border ${isLightTheme ? 'bg-slate-50 border-slate-200' : 'bg-black/50 border-white/10'}`}>
-                <span className={`text-[10px] uppercase font-chakra block ${isLightTheme ? 'text-slate-600' : 'text-slate-400'}`}>Durata Abilità</span>
-                <span className={`font-mono font-bold text-sm ${cyanSubText}`}>{parsedBuild.stats.duration}%</span>
-              </div>
-              <div className={`p-2.5 rounded-lg border ${isLightTheme ? 'bg-slate-50 border-slate-200' : 'bg-black/50 border-white/10'}`}>
-                <span className={`text-[10px] uppercase font-chakra block ${isLightTheme ? 'text-slate-600' : 'text-slate-400'}`}>Efficienza</span>
-                <span className={`font-mono font-bold text-sm ${cyanSubText}`}>{parsedBuild.stats.efficiency}%</span>
-              </div>
-              <div className={`p-2.5 rounded-lg border ${isLightTheme ? 'bg-slate-50 border-slate-200' : 'bg-black/50 border-white/10'}`}>
-                <span className={`text-[10px] uppercase font-chakra block ${isLightTheme ? 'text-slate-600' : 'text-slate-400'}`}>Portata</span>
-                <span className={`font-mono font-bold text-sm ${cyanSubText}`}>{parsedBuild.stats.range}%</span>
-              </div>
-              <div className={`p-2.5 rounded-lg border ${isLightTheme ? 'bg-slate-50 border-slate-200' : 'bg-black/50 border-white/10'}`}>
-                <span className={`text-[10px] uppercase font-chakra block ${isLightTheme ? 'text-slate-600' : 'text-slate-400'}`}>Costo Platini Stimato</span>
-                <span className={`font-mono font-bold text-xs ${goldText}`}>{parsedBuild.marketCostEstimate}</span>
-              </div>
-            </div>
-
-            {/* Tactical Synergy Box */}
-            <div
-              className={`p-3.5 rounded-xl border text-xs font-sans flex items-start space-x-2.5 ${
+              className={`p-5 rounded-2xl border shadow-xl space-y-4 break-inside-avoid ${
                 isLightTheme
-                  ? 'bg-sky-50 border-sky-300 text-slate-800'
-                  : 'bg-cyan-950/30 border-cyan-500/30 text-cyan-100'
+                  ? 'bg-white border-slate-300 text-slate-900'
+                  : 'bg-gradient-to-r from-[#0e1624] via-[#090e17] to-[#121c2c] border-cyan-500/40'
               }`}
             >
-              <Zap className={`w-4 h-4 shrink-0 mt-0.5 ${cyanText}`} />
-              <div>
-                <strong className={`font-chakra uppercase tracking-wider block mb-0.5 ${cyanSubText}`}>
-                  Perché &amp; Come Funziona (Sinergia Estratta):
-                </strong>
-                <span>{parsedBuild.synergyNote}</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Slots 1: Aura & Exilus */}
-          <div className="space-y-3 break-inside-avoid">
-            <div className={`flex items-center justify-between text-xs font-chakra font-bold uppercase tracking-wider ${isLightTheme ? 'text-slate-800' : 'text-slate-300'}`}>
-              <span>Alloggiamenti Speciali (Aura &amp; Exilus)</span>
-              <span className={`text-[11px] ${goldSubText}`}>Visualizzazione 1:1 Warframe UI</span>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 print-grid-2 gap-4 max-w-xl">
-              <div>
-                <span className={`text-[10px] font-chakra font-bold uppercase block mb-1 ${goldText}`}>
-                  Aura ({parsedBuild.aura.drain} Capacità)
-                </span>
-                <WarframeModCard mod={parsedBuild.aura} isPolarityMatched={true} />
-              </div>
-              <div>
-                <span className={`text-[10px] font-chakra font-bold uppercase block mb-1 ${cyanText}`}>
-                  Exilus ({parsedBuild.exilus.drain} Drenaggio)
-                </span>
-                <WarframeModCard mod={parsedBuild.exilus} isPolarityMatched={false} />
-              </div>
-            </div>
-          </div>
-
-          {/* Slots 2: The 8 Main Mods */}
-          <div className="space-y-3 break-inside-avoid">
-            <div className={`flex items-center justify-between text-xs font-chakra font-bold uppercase tracking-wider ${isLightTheme ? 'text-slate-800' : 'text-slate-300'}`}>
-              <span>8 Alloggiamenti Principali Parsati</span>
-              <span className={`text-[11px] font-mono ${emeraldText}`}>8 / 8 Slot Validi</span>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 print-grid-4 gap-4">
-              {parsedBuild.mainMods.map((mod, idx) => (
-                <div key={mod.id || idx} className="space-y-1">
-                  <span className={`text-[10px] font-chakra font-bold uppercase block pl-1 ${isLightTheme ? 'text-slate-700' : 'text-slate-400'}`}>
-                    Slot {idx + 1}
-                  </span>
-                  <WarframeModCard mod={mod} isPolarityMatched={idx % 2 === 0} />
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div>
+                  <div className={`flex flex-wrap items-center gap-2 text-xs font-chakra font-bold uppercase tracking-wider mb-1 ${emeraldText}`}>
+                    <CheckCircle2 className={`w-4 h-4 ${emeraldText}`} />
+                    <span>
+                      {t(
+                        'Build Parsata con Successo nel Design System Ufficiale',
+                        'Build Parsed Successfully into Official Arsenal UI'
+                      )}
+                    </span>
+                    <span>•</span>
+                    <span className={`font-mono ${isLightTheme ? 'text-slate-600' : 'text-slate-400'}`}>
+                      {t('Sorgente:', 'Source:')} {parsedBuild.sourceType.toUpperCase()}
+                    </span>
+                  </div>
+                  <h3 className={`font-chakra text-2xl md:text-3xl font-extrabold uppercase tracking-wider ${isLightTheme ? 'text-slate-900' : 'text-white'}`}>
+                    {parsedBuild.warframeName}
+                  </h3>
+                  <p className={`text-xs md:text-sm font-chakra font-semibold mt-0.5 ${goldSubText}`}>
+                    {parsedBuild.subtitle}
+                  </p>
                 </div>
-              ))}
-            </div>
-          </div>
 
-          {/* Educational Prototype Footer Banner (hidden in PDF) */}
-          <div
-            className={`p-4 rounded-xl border text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print ${
-              isLightTheme
-                ? 'bg-slate-100 border-slate-300 text-slate-700'
-                : 'bg-gradient-to-r from-black/80 via-[#101926] to-black/80 border-white/10 text-slate-400'
-            }`}
-          >
-            <div className="flex items-center space-x-2">
-              <Database className={`w-4 h-4 shrink-0 ${goldText}`} />
-              <span>
-                <strong>Funzionamento Tecnico del Prototipo:</strong> Il parser traduce in tempo reale link YouTube o URL community in un oggetto strutturato conforme allo standard Warframe Arsenal, predisposto per essere memorizzato in PostgreSQL / Firebase.
-              </span>
+                {/* Action Buttons (including per-build PDF export) */}
+                <div className="flex flex-wrap items-center gap-2 no-print">
+                  <button
+                    onClick={() => window.print()}
+                    className={`flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg font-chakra font-bold text-xs uppercase tracking-wider transition-all cursor-pointer shadow-md ${
+                      isLightTheme
+                        ? 'bg-gradient-to-r from-[#b48324] to-[#8d6928] text-white'
+                        : 'bg-gradient-to-r from-[#c5a059] to-[#99732e] text-black'
+                    }`}
+                    title={t(
+                      'Esporta questa build in PDF mantenendo il tema attivo',
+                      'Export this build as PDF keeping active theme'
+                    )}
+                  >
+                    <Printer className="w-3.5 h-3.5" />
+                    <span>{t('Esporta Build in PDF', 'Export Build PDF')}</span>
+                  </button>
+
+                  <button
+                    onClick={handleCopyShareLink}
+                    className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border text-xs font-chakra font-bold transition-all cursor-pointer ${
+                      isLightTheme
+                        ? 'bg-slate-100 border-slate-300 text-slate-800 hover:bg-slate-200'
+                        : 'bg-black/60 border-white/20 hover:border-white/40 text-slate-200 hover:text-white'
+                    }`}
+                  >
+                    {copiedLink ? <Check className={`w-3.5 h-3.5 ${emeraldText}`} /> : <Share2 className={`w-3.5 h-3.5 ${cyanText}`} />}
+                    <span>{copiedLink ? t('Link Copiato!', 'Link Copied!') : t('Condividi Link', 'Share Link')}</span>
+                  </button>
+
+                  <button
+                    onClick={handleMockSave}
+                    className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg font-chakra font-bold text-xs uppercase tracking-wider hover:opacity-90 transition-all cursor-pointer shadow-md ${
+                      isLightTheme
+                        ? 'bg-sky-800 hover:bg-sky-900 text-white'
+                        : 'bg-[#00e5ff]/20 border border-[#00e5ff]/50 text-[#00e5ff]'
+                    }`}
+                  >
+                    <Database className="w-3.5 h-3.5" />
+                    <span>{savedSuccess ? t('Salvato su DB!', 'Saved to DB!') : t('Salva nel Database', 'Save to Database')}</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Quick Metrics Bar */}
+              <div
+                className={`grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 pt-3 border-t text-xs ${
+                  isLightTheme ? 'border-slate-200' : 'border-white/10'
+                }`}
+              >
+                <div className={`p-2.5 rounded-lg border ${isLightTheme ? 'bg-slate-50 border-slate-200' : 'bg-black/50 border-white/10'}`}>
+                  <span className={`text-[10px] uppercase font-chakra block ${isLightTheme ? 'text-slate-600' : 'text-slate-400'}`}>
+                    {t('Forma Necessari', 'Forma Needed')}
+                  </span>
+                  <span className={`font-mono font-bold text-sm flex items-center gap-1.5 mt-0.5 ${isLightTheme ? 'text-slate-900' : 'text-white'}`}>
+                    <img
+                      src={CDN_ITEM_ICONS.forma}
+                      alt="Forma"
+                      className="w-4 h-4 object-contain shrink-0"
+                      referrerPolicy="no-referrer"
+                    />
+                    {parsedBuild.forma} Forma
+                  </span>
+                </div>
+                <div className={`p-2.5 rounded-lg border ${isLightTheme ? 'bg-slate-50 border-slate-200' : 'bg-black/50 border-white/10'}`}>
+                  <span className={`text-[10px] uppercase font-chakra block ${isLightTheme ? 'text-slate-600' : 'text-slate-400'}`}>
+                    {t('Capacità Reattore', 'Reactor Capacity')}
+                  </span>
+                  <span className={`font-mono font-bold text-sm flex items-center gap-1.5 mt-0.5 ${emeraldText}`}>
+                    <img
+                      src={CDN_ITEM_ICONS.orokinReactor}
+                      alt="Orokin Reactor"
+                      className="w-4 h-4 object-contain shrink-0"
+                      referrerPolicy="no-referrer"
+                    />
+                    {parsedBuild.capacityUsed} / {parsedBuild.capacityMax}
+                  </span>
+                </div>
+                <div className={`p-2.5 rounded-lg border ${isLightTheme ? 'bg-slate-50 border-slate-200' : 'bg-black/50 border-white/10'}`}>
+                  <span className={`text-[10px] uppercase font-chakra block ${isLightTheme ? 'text-slate-600' : 'text-slate-400'}`}>
+                    {t('Durata Abilità', 'Duration')}
+                  </span>
+                  <span className={`font-mono font-bold text-sm ${cyanSubText}`}>{parsedBuild.stats.duration}%</span>
+                </div>
+                <div className={`p-2.5 rounded-lg border ${isLightTheme ? 'bg-slate-50 border-slate-200' : 'bg-black/50 border-white/10'}`}>
+                  <span className={`text-[10px] uppercase font-chakra block ${isLightTheme ? 'text-slate-600' : 'text-slate-400'}`}>
+                    {t('Efficienza', 'Efficiency')}
+                  </span>
+                  <span className={`font-mono font-bold text-sm ${cyanSubText}`}>{parsedBuild.stats.efficiency}%</span>
+                </div>
+                <div className={`p-2.5 rounded-lg border ${isLightTheme ? 'bg-slate-50 border-slate-200' : 'bg-black/50 border-white/10'}`}>
+                  <span className={`text-[10px] uppercase font-chakra block ${isLightTheme ? 'text-slate-600' : 'text-slate-400'}`}>
+                    {t('Portata', 'Range')}
+                  </span>
+                  <span className={`font-mono font-bold text-sm ${cyanSubText}`}>{parsedBuild.stats.range}%</span>
+                </div>
+                <div className={`p-2.5 rounded-lg border ${isLightTheme ? 'bg-slate-50 border-slate-200' : 'bg-black/50 border-white/10'}`}>
+                  <span className={`text-[10px] uppercase font-chakra block ${isLightTheme ? 'text-slate-600' : 'text-slate-400'}`}>
+                    {t('Costo Platini Stimato', 'Estimated Plat Cost')}
+                  </span>
+                  <span className={`font-mono font-bold text-xs ${goldText}`}>{parsedBuild.marketCostEstimate}</span>
+                </div>
+              </div>
+
+              {/* Tactical Synergy Box */}
+              <div
+                className={`p-3.5 rounded-xl border text-xs font-sans flex items-start space-x-2.5 ${
+                  isLightTheme
+                    ? 'bg-sky-50 border-sky-300 text-slate-800'
+                    : 'bg-cyan-950/30 border-cyan-500/30 text-cyan-100'
+                }`}
+              >
+                <Zap className={`w-4 h-4 shrink-0 mt-0.5 ${cyanText}`} />
+                <div>
+                  <strong className={`font-chakra uppercase tracking-wider block mb-0.5 ${cyanSubText}`}>
+                    {t('Perché & Come Funziona (Sinergia Estratta):', 'Why & How It Works (Extracted Synergy):')}
+                  </strong>
+                  <span>{parsedBuild.synergyNote}</span>
+                </div>
+              </div>
             </div>
-            <button
-              onClick={onNavigateHome}
-              className={`hover:underline font-chakra font-bold uppercase whitespace-nowrap cursor-pointer text-right ${cyanText}`}
+
+            {/* Slots 1: Aura & Exilus */}
+            <div className="space-y-3 break-inside-avoid">
+              <div className={`flex items-center justify-between text-xs font-chakra font-bold uppercase tracking-wider ${isLightTheme ? 'text-slate-800' : 'text-slate-300'}`}>
+                <span>{t('Alloggiamenti Speciali (Aura & Exilus)', 'Special Slots (Aura & Exilus)')}</span>
+                <span className={`text-[11px] ${goldSubText}`}>
+                  {t('Visualizzazione 1:1 Warframe UI', '1:1 Warframe UI Render')}
+                </span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 print-grid-2 gap-4 max-w-xl">
+                <div>
+                  <span className={`text-[10px] font-chakra font-bold uppercase block mb-1 ${goldText}`}>
+                    Aura ({parsedBuild.aura.drain} {t('Capacità', 'Capacity')})
+                  </span>
+                  <WarframeModCard mod={parsedBuild.aura} isPolarityMatched={true} />
+                </div>
+                <div>
+                  <span className={`text-[10px] font-chakra font-bold uppercase block mb-1 ${cyanText}`}>
+                    Exilus ({parsedBuild.exilus.drain} {t('Drenaggio', 'Drain')})
+                  </span>
+                  <WarframeModCard mod={parsedBuild.exilus} isPolarityMatched={false} />
+                </div>
+              </div>
+            </div>
+
+            {/* Slots 2: The 8 Main Mods */}
+            <div className="space-y-3 break-inside-avoid">
+              <div className={`flex items-center justify-between text-xs font-chakra font-bold uppercase tracking-wider ${isLightTheme ? 'text-slate-800' : 'text-slate-300'}`}>
+                <span>{t('8 Alloggiamenti Principali Parsati', '8 Parsed Core Slots')}</span>
+                <span className={`text-[11px] font-mono ${emeraldText}`}>
+                  {t('8 / 8 Slot Validi', '8 / 8 Valid Slots')}
+                </span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 print-grid-4 gap-4">
+                {parsedBuild.mainMods.map((mod, idx) => (
+                  <div key={mod.id || idx} className="space-y-1">
+                    <span className={`text-[10px] font-chakra font-bold uppercase block pl-1 ${isLightTheme ? 'text-slate-700' : 'text-slate-400'}`}>
+                      Slot {idx + 1}
+                    </span>
+                    <WarframeModCard mod={mod} isPolarityMatched={idx % 2 === 0} />
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Educational Prototype Footer Banner (hidden in PDF) */}
+            <div
+              className={`p-4 rounded-xl border text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print ${
+                isLightTheme
+                  ? 'bg-slate-100 border-slate-300 text-slate-700'
+                  : 'bg-gradient-to-r from-black/80 via-[#101926] to-black/80 border-white/10 text-slate-400'
+              }`}
             >
-              Ritorna al Catalogo Build →
-            </button>
-          </div>
-
+              <div className="flex items-center space-x-2">
+                <Database className={`w-4 h-4 shrink-0 ${goldText}`} />
+                <span>
+                  {lang === 'en' ? (
+                    <>
+                      <strong>How This Prototype Works:</strong> The parser converts YouTube videos or community URLs into structured data following the Warframe Arsenal schema, ready for PostgreSQL or Firebase storage.
+                    </>
+                  ) : (
+                    <>
+                      <strong>Funzionamento Tecnico del Prototipo:</strong> Il parser traduce in tempo reale link YouTube o URL community in un oggetto strutturato conforme allo standard Warframe Arsenal, predisposto per essere memorizzato in PostgreSQL / Firebase.
+                    </>
+                  )}
+                </span>
+              </div>
+              <button
+                onClick={onNavigateHome}
+                className={`hover:underline font-chakra font-bold uppercase whitespace-nowrap cursor-pointer text-right ${cyanText}`}
+              >
+                {t('Ritorna al Catalogo Build →', 'Back to Build Catalog →')}
+              </button>
+            </div>
           </div>
         </>
       )}

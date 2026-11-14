@@ -1,5 +1,7 @@
 import React from 'react';
-import { TECHNICAL_EXPLANATIONS } from '../data/warframeData';
+import { useLanguage } from '../i18n/LanguageContext';
+import { getLocalizedTechnicalExplanations } from '../i18n/warframeDataEn';
+import { appendLangToUrl } from '../i18n/langUtils';
 import { FileText, Wrench, ShieldCheck, CheckCircle2, AlertOctagon, Terminal } from 'lucide-react';
 
 interface TechnicalNotesProps {
@@ -8,6 +10,8 @@ interface TechnicalNotesProps {
 }
 
 export const TechnicalNotes: React.FC<TechnicalNotesProps> = ({ onNavigate, isLightTheme }) => {
+  const { lang, t } = useLanguage();
+  const explanations = getLocalizedTechnicalExplanations(lang);
   return (
     <footer id="note-tecniche" className="space-y-6 pt-6 border-t-2 border-[#c5a059]/40">
       {/* Header */}
@@ -21,21 +25,21 @@ export const TechnicalNotes: React.FC<TechnicalNotesProps> = ({ onNavigate, isLi
               isLightTheme ? 'text-cyan-900 font-extrabold' : 'text-[#00e5ff]'
             }`}
           >
-            Sintesi Esecutiva Finale
+            {t('Sintesi Esecutiva Finale', 'Final Executive Summary')}
           </span>
           <h2
             className={`font-chakra text-2xl font-bold uppercase tracking-wider ${
               isLightTheme ? 'text-slate-900' : 'text-white'
             }`}
           >
-            Note Tecniche &amp; Spiegazioni Operative
+            {t('Note Tecniche & Spiegazioni Operative', 'Technical Notes & Operational Briefs')}
           </h2>
         </div>
       </div>
 
       {/* 2-Line Explanations for the 4 Core Prompts */}
       <div className="grid grid-cols-1 md:grid-cols-2 print-grid-2 gap-4">
-        {TECHNICAL_EXPLANATIONS.map((concept) => (
+        {explanations.map((concept) => (
           <div
             key={concept.id}
             className={`p-4 rounded-xl border transition-all flex flex-col justify-between ${
@@ -78,7 +82,7 @@ export const TechnicalNotes: React.FC<TechnicalNotesProps> = ({ onNavigate, isLi
           }`}
         >
           <Wrench className={`w-4 h-4 ${isLightTheme ? 'text-cyan-800' : 'text-[#00e5ff]'}`} />
-          <span>Guida Reperimento &amp; Assemblaggio Rapido (Novembre 2026)</span>
+          <span>{t('Guida Reperimento & Assemblaggio Rapido (Novembre 2026)', 'Quick Acquisition & Assembly Guide (November 2026)')}</span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 print-grid-4 gap-3 text-xs break-inside-avoid">
@@ -87,16 +91,22 @@ export const TechnicalNotes: React.FC<TechnicalNotesProps> = ({ onNavigate, isLi
               1. Twin Basolk
             </strong>
             <p className={`leading-relaxed ${isLightTheme ? 'text-slate-700' : 'text-[#94a3b8]'}`}>
-              Ricerca nel Laboratorio Chimico Grineer del Dojo di Clan. Richiede Dual Zoren e Dual Cleavers come materiali di fabbricazione.
+              {t(
+                'Ricerca nel Laboratorio Chimico Grineer del Dojo di Clan. Richiede Dual Zoren e Dual Cleavers come materiali di fabbricazione.',
+                'Research blueprint in the Clan Dojo Grineer Chem Lab. Requires Dual Zoren and Dual Cleavers as crafting components.'
+              )}
             </p>
           </div>
 
           <div className={`p-3 rounded-lg border ${isLightTheme ? 'bg-slate-50 border-slate-200' : 'bg-black/40 border-white/5'}`}>
             <strong className={`block mb-1 font-chakra uppercase ${isLightTheme ? 'text-cyan-900 font-bold' : 'text-[#00e5ff]'}`}>
-              2. Mod Set Amar &amp; Rift Strike
+              {t('2. Mod Set Amar & Rift Strike', '2. Amar Set Mods & Rift Strike')}
             </strong>
             <p className={`leading-relaxed ${isLightTheme ? 'text-slate-700' : 'text-[#94a3b8]'}`}>
-              Il Set Amar (Hatred, Anguish, Contempt) si ottiene dalle Taglie Narmer (Terra/Orb Vallis). Rift Strike si ottiene da Kahl-175 o mercato (10-15 Plat).
+              {t(
+                'Il Set Amar (Hatred, Anguish, Contempt) si ottiene dalle Taglie Narmer (Terra/Orb Vallis). Rift Strike si ottiene da Kahl-175 o mercato (10-15 Plat).',
+                'Amar Set mods (Hatred, Anguish, Contempt) drop from Narmer Bounties (Plains / Vallis). Rift Strike comes from Kahl-175 or trading (10-15p).'
+              )}
             </p>
           </div>
 
@@ -105,7 +115,10 @@ export const TechnicalNotes: React.FC<TechnicalNotesProps> = ({ onNavigate, isLi
               3. MOA Oloro (Legs Fortuna)
             </strong>
             <p className={`leading-relaxed ${isLightTheme ? 'text-slate-700' : 'text-[#94a3b8]'}`}>
-              Parlare con Legs a Fortuna (Venere). Scegliere la Testa Oloro (che sblocca Security Override). Gildare al rango 30 per inserire le polarità.
+              {t(
+                'Parlare con Legs a Fortuna (Venere). Scegliere la Testa Oloro (che sblocca Security Override). Gildare al rango 30 per inserire le polarità.',
+                'Speak with Legs in Fortuna (Venus). Select the Oloro Head (unlocks Security Override). Gild at Rank 30 to add polarities.'
+              )}
             </p>
           </div>
 
@@ -114,7 +127,10 @@ export const TechnicalNotes: React.FC<TechnicalNotesProps> = ({ onNavigate, isLi
               4. Liset Override
             </strong>
             <p className={`leading-relaxed ${isLightTheme ? 'text-slate-700' : 'text-[#94a3b8]'}`}>
-              Nel menu Navetta, impostare la nave predefinita su Liset. Fabbricare Cariche di Supporto Aereo in Fonderia per congelare i timer d&apos;allarme.
+              {t(
+                "Nel menu Navetta, impostare la nave predefinita su Liset. Fabbricare Cariche di Supporto Aereo in Fonderia per congelare i timer d'allarme.",
+                'Equip Liset as your active Landing Craft. Craft Air Support Charges in the Foundry to pause and freeze vault alarm timers.'
+              )}
             </p>
           </div>
         </div>
@@ -131,7 +147,11 @@ export const TechnicalNotes: React.FC<TechnicalNotesProps> = ({ onNavigate, isLi
         <div className="flex items-center space-x-2">
           <AlertOctagon className={`w-4 h-4 flex-shrink-0 ${isLightTheme ? 'text-rose-700' : 'text-red-400'}`} />
           <span>
-            <strong>Protocollo Anti-Fallimento:</strong> Se durante la missione scatta un allarme in sala dati, usare IMMEDIATAMENTE il tasto rapido del Supporto Aereo Liset per congelare il timer prima di teletrasportarsi.
+            <strong>{t('Protocollo Anti-Fallimento:', 'Anti-Fail Protocol:')}</strong>{' '}
+            {t(
+              "Se durante la missione scatta un allarme in sala dati, usare IMMEDIATAMENTE il tasto rapido del Supporto Aereo Liset per congelare il timer prima di teletrasportarsi.",
+              'If a vault alarm triggers mid-run, fire your Liset Air Support hotkey IMMEDIATELY to freeze the data purge countdown while teleporting in.'
+            )}
           </span>
         </div>
         <span
@@ -160,7 +180,7 @@ export const TechnicalNotes: React.FC<TechnicalNotesProps> = ({ onNavigate, isLi
                   isLightTheme ? 'hover:text-sky-800' : 'hover:text-[#00e5ff]'
                 }`}
               >
-                Il Progetto &amp; L&apos;Idea
+                {t("Il Progetto & L'Idea", 'Project & Vision')}
               </button>
               <span>•</span>
               <button
@@ -169,7 +189,7 @@ export const TechnicalNotes: React.FC<TechnicalNotesProps> = ({ onNavigate, isLi
                   isLightTheme ? 'text-sky-800 hover:text-sky-950' : 'hover:text-cyan-400 text-[#00e5ff]'
                 }`}
               >
-                <span>Prototipo Importa Build (AI)</span>
+                <span>{t('Prototipo Importa Build (AI)', 'AI Build Importer')}</span>
               </button>
               <span>•</span>
               <button
@@ -178,7 +198,7 @@ export const TechnicalNotes: React.FC<TechnicalNotesProps> = ({ onNavigate, isLi
                   isLightTheme ? 'hover:text-purple-800' : 'hover:text-purple-400'
                 }`}
               >
-                Scalabilità &amp; Piattaforma 2.0
+                {t('Scalabilità & Piattaforma 2.0', 'Scalability & Platform 2.0')}
               </button>
               <span>•</span>
               <button
@@ -192,15 +212,15 @@ export const TechnicalNotes: React.FC<TechnicalNotesProps> = ({ onNavigate, isLi
             </>
           ) : (
             <>
-              <a href="#/progetto" className={`transition-colors ${isLightTheme ? 'hover:text-sky-800' : 'hover:text-[#00e5ff]'}`}>
-                Il Progetto &amp; L&apos;Idea
+              <a href={appendLangToUrl('#/progetto', lang)} className={`transition-colors ${isLightTheme ? 'hover:text-sky-800' : 'hover:text-[#00e5ff]'}`}>
+                {t("Il Progetto & L'Idea", 'Project & Vision')}
               </a>
               <span>•</span>
-              <a href="#/import-prototype" className={`transition-colors ${isLightTheme ? 'hover:text-sky-800' : 'hover:text-cyan-400'}`}>
-                Prototipo Importa Build
+              <a href={appendLangToUrl('#/import-prototype', lang)} className={`transition-colors ${isLightTheme ? 'hover:text-sky-800' : 'hover:text-cyan-400'}`}>
+                {t('Prototipo Importa Build', 'AI Build Importer')}
               </a>
               <span>•</span>
-              <a href="#/privacy" className={`transition-colors ${isLightTheme ? 'hover:text-emerald-800' : 'hover:text-[#00ff88]'}`}>
+              <a href={appendLangToUrl('#/privacy', lang)} className={`transition-colors ${isLightTheme ? 'hover:text-emerald-800' : 'hover:text-[#00ff88]'}`}>
                 Privacy Policy
               </a>
             </>

@@ -35,6 +35,37 @@ test('all ARCHIVE_BUILDS resolve cleanly with valid WFCD CDN mod images and 8 ma
   }
 });
 
+test('all MOD_CATALOG_DB entries have bilingual English descriptions and resolve in EN', () => {
+  for (const [key, entry] of Object.entries(MOD_CATALOG_DB)) {
+    assert.ok(
+      entry.descriptionEn && entry.descriptionEn.trim().length > 10,
+      `${key} missing descriptionEn`
+    );
+    assert.notEqual(
+      entry.descriptionEn.trim(),
+      entry.description.trim(),
+      `${key} EN description should differ from IT description`
+    );
+  }
+
+  for (const build of ARCHIVE_BUILDS) {
+    const enData = buildSummaryToPrintData(build, 'en');
+    const itData = buildSummaryToPrintData(build, 'it');
+    assert.notEqual(enData.auraMod.description, itData.auraMod.description);
+    assert.notEqual(enData.exilusMod.description, itData.exilusMod.description);
+    for (let i = 0; i < enData.mainMods.length; i++) {
+      assert.notEqual(
+        enData.mainMods[i].description,
+        itData.mainMods[i].description,
+        `${build.id} mod ${enData.mainMods[i].name} did not switch to EN`
+      );
+    }
+  }
+
+  const customEn = resolveModItem('Future Primed Mod', { slotIndex: 4, lang: 'en' });
+  assert.ok(customEn.description.includes('Arsenal configuration'));
+});
+
 test('resolveModItem enforces Aura/Exilus mutual exclusivity and falls back safely', () => {
   const overriddenExilus = resolveModItem('Enemy Radar', { isExilus: true, slotIndex: 1 });
   assert.equal(overriddenExilus.isExilus, true);

@@ -15,12 +15,16 @@ import {
 import { AppView } from './Navbar';
 import {
   ARCHIVE_BUILDS,
+  BuildCategory,
   BuildSummary,
   filterBuilds,
+  getCategoryLabel,
+  getLocalizedBuild,
   parseBuildIdFromHash,
 } from '../utils/buildCatalog';
 import { BuildPrintDossier } from './BuildPrintDossier';
 import { CDN_ITEM_ICONS } from '../data/warframeData';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export type { BuildSummary };
 export { ARCHIVE_BUILDS };
@@ -36,13 +40,14 @@ export const BuildCatalogHome: React.FC<BuildCatalogHomeProps> = ({
   onNavigate,
   isLightTheme = false,
 }) => {
+  const { lang, t } = useLanguage();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('Tutte');
   const [selectedForma, setSelectedForma] = useState<string>('Tutti');
-  const [previewBuild, setPreviewBuild] = useState<BuildSummary | null>(null);
-  const [printingBuild, setPrintingBuild] = useState<BuildSummary | null>(null);
+  const [previewBuildId, setPreviewBuildId] = useState<string | null>(null);
+  const [printingBuildId, setPrintingBuildId] = useState<string | null>(null);
 
-  const categories = [
+  const categories: (BuildCategory | 'Tutte')[] = [
     'Tutte',
     'Spionaggi Speedrun',
     'Farm Platini & Risorse',
@@ -53,10 +58,10 @@ export const BuildCatalogHome: React.FC<BuildCatalogHomeProps> = ({
   ];
 
   const formaFilters = [
-    { label: 'Tutti i Budget', value: 'Tutti' },
-    { label: '0 Forma (Zero Re-level)', value: '0' },
-    { label: '1 Forma (Consigliato)', value: '1' },
-    { label: '2+ Forma (Avanzato)', value: '2+' },
+    { label: t('Tutti i Budget', 'All Budgets'), value: 'Tutti' },
+    { label: t('0 Forma (Zero Re-level)', '0 Forma (Zero Re-level)'), value: '0' },
+    { label: t('1 Forma (Consigliato)', '1 Forma (Recommended)'), value: '1' },
+    { label: t('2+ Forma (Avanzato)', '2+ Forma (Advanced)'), value: '2+' },
   ];
 
   // Deep-link support for PDF back-links (e.g. #/home?build=khora-loot)
@@ -70,7 +75,7 @@ export const BuildCatalogHome: React.FC<BuildCatalogHomeProps> = ({
             onSelectBuild('titania-spy');
             onNavigate('build');
           } else {
-            setPreviewBuild(matched);
+            setPreviewBuildId(matched.id);
           }
         }
       }
@@ -80,20 +85,38 @@ export const BuildCatalogHome: React.FC<BuildCatalogHomeProps> = ({
     return () => window.removeEventListener('hashchange', syncFromHash);
   }, [onNavigate, onSelectBuild]);
 
+  const localizedBuilds = useMemo(
+    () => ARCHIVE_BUILDS.map((b) => getLocalizedBuild(b, lang)),
+    [lang]
+  );
+
   const filteredBuilds = useMemo(() => {
-    return filterBuilds(ARCHIVE_BUILDS, {
+    return filterBuilds(localizedBuilds, {
       searchQuery,
       category: selectedCategory,
       forma: selectedForma,
     });
-  }, [searchQuery, selectedCategory, selectedForma]);
+  }, [localizedBuilds, searchQuery, selectedCategory, selectedForma]);
+
+  const previewBuild = useMemo(
+    () => (previewBuildId ? localizedBuilds.find((b) => b.id === previewBuildId) ?? null : null),
+    [localizedBuilds, previewBuildId]
+  );
+
+  const activePrintTarget = useMemo(() => {
+    if (printingBuildId) {
+      const found = localizedBuilds.find((b) => b.id === printingBuildId);
+      if (found) return found;
+    }
+    return previewBuild || filteredBuilds[0] || localizedBuilds[0];
+  }, [printingBuildId, localizedBuilds, previewBuild, filteredBuilds]);
 
   const handleOpenBuild = (build: BuildSummary) => {
     if (build.id === 'titania-spy') {
       onSelectBuild('titania-spy');
       onNavigate('build');
     } else {
-      setPreviewBuild(build);
+      setPreviewBuildId(build.id);
     }
   };
 
@@ -106,14 +129,11 @@ export const BuildCatalogHome: React.FC<BuildCatalogHomeProps> = ({
       }, 300);
       return;
     }
-    setPrintingBuild(build);
+    setPrintingBuildId(build.id);
     setTimeout(() => {
       window.print();
     }, 100);
   };
-
-  const activePrintTarget =
-    printingBuild || previewBuild || filteredBuilds[0] || ARCHIVE_BUILDS[0];
 
   // High-contrast color tokens for Light (Orokin) vs Dark (Void) themes
   const cyanAccent = isLightTheme ? 'text-sky-800' : 'text-[#00e5ff]';
@@ -142,7 +162,8 @@ export const BuildCatalogHome: React.FC<BuildCatalogHomeProps> = ({
             <div className="max-w-3xl space-y-2">
               <div className={`flex flex-wrap items-center gap-2 text-xs font-chakra font-bold uppercase tracking-widest ${goldAccent}`}>
                 <span className="flex items-center">
-                  <Sparkles className={`w-3.5 h-3.5 mr-1 ${goldBright}`} /> ARCHIVIO UFFICIALE PROTOCOLLI ARSENAL
+                  <Sparkles className={`w-3.5 h-3.5 mr-1 ${goldBright}`} />{' '}
+                  {t('ARCHIVIO UFFICIALE PROTOCOLLI ARSENAL', 'OFFICIAL ARSENAL PROTOCOLS ARCHIVE')}
                 </span>
                 <span>•</span>
                 <span className={cyanAccent}>WARFRAME SPEEDRUN &amp; PLATINUM FARM</span>
@@ -152,15 +173,17 @@ export const BuildCatalogHome: React.FC<BuildCatalogHomeProps> = ({
                   isLightTheme ? 'text-slate-900' : 'text-white'
                 }`}
               >
-                Catalogo Build Verificate
+                {t('Catalogo Build Verificate', 'Verified Builds Catalog')}
               </h1>
               <p
                 className={`text-sm sm:text-base leading-relaxed ${
                   isLightTheme ? 'text-slate-700' : 'text-[#94a3b8]'
                 }`}
               >
-                Seleziona una configurazione testata per visualizzare la scheda tecnica dettagliata,
-                le mod alloggiate con polarità reali, le abilità infuse tramite Helminth e le stime di rendimento platini/ora aggiornate a Novembre 2026.
+                {t(
+                  'Seleziona una configurazione testata per visualizzare la scheda tecnica dettagliata, le mod alloggiate con polarità reali, le abilità infuse tramite Helminth e le stime di rendimento platini/ora aggiornate a Novembre 2026.',
+                  'Pick a field-tested Warframe setup to inspect its full technical sheet, slotted mods with authentic polarities, Helminth infusions, and November 2026 Platinum/hour yield estimates.'
+                )}
               </p>
             </div>
 
@@ -174,7 +197,7 @@ export const BuildCatalogHome: React.FC<BuildCatalogHomeProps> = ({
                 }`}
               >
                 <Sparkles className="w-4 h-4" />
-                <span>Importa Tua Build (AI)</span>
+                <span>{t('Importa Tua Build (AI)', 'Import Your Build (AI)')}</span>
               </button>
               <button
                 onClick={() => {
@@ -184,7 +207,7 @@ export const BuildCatalogHome: React.FC<BuildCatalogHomeProps> = ({
                 className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#c5a059] to-[#99732e] hover:from-[#d8b066] hover:to-[#aa8033] text-black font-chakra font-extrabold text-xs uppercase tracking-wider transition-all flex items-center justify-center space-x-2 shadow-[0_0_15px_rgba(197,160,89,0.4)] cursor-pointer"
               >
                 <Award className="w-4 h-4" />
-                <span>Apri Guida Titania Spy (Featured)</span>
+                <span>{t('Apri Guida Titania Spy (Featured)', 'Open Titania Spy Guide (Featured)')}</span>
               </button>
             </div>
           </div>
@@ -209,10 +232,13 @@ export const BuildCatalogHome: React.FC<BuildCatalogHomeProps> = ({
               />
               <input
                 type="text"
-                aria-label="Cerca build Warframe"
+                aria-label={t('Cerca build Warframe', 'Search Warframe builds')}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Cerca per nome Warframe (Titania, Saryn, Khora...), abilità Helminth, mod, ruolo..."
+                placeholder={t(
+                  'Cerca per nome Warframe (Titania, Saryn, Khora...), abilità Helminth, mod, ruolo...',
+                  'Search by Warframe (Titania, Saryn, Khora...), Helminth skill, mod, or role...'
+                )}
                 className={`w-full pl-10 pr-10 py-2.5 rounded-lg text-sm font-sans border transition-all outline-none ${
                   isLightTheme
                     ? 'bg-slate-50 border-slate-300 text-slate-900 placeholder:text-slate-500 focus:border-[#b48324] focus:ring-2 focus:ring-[#b48324]/20'
@@ -222,7 +248,7 @@ export const BuildCatalogHome: React.FC<BuildCatalogHomeProps> = ({
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery('')}
-                  aria-label="Cancella ricerca"
+                  aria-label={t('Cancella ricerca', 'Clear search')}
                   className={`absolute right-3.5 top-1/2 -translate-y-1/2 cursor-pointer ${
                     isLightTheme ? 'text-slate-600 hover:text-slate-900' : 'text-slate-400 hover:text-white'
                   }`}
@@ -236,7 +262,7 @@ export const BuildCatalogHome: React.FC<BuildCatalogHomeProps> = ({
             <div>
               <div className={`flex items-center space-x-2 mb-2 text-xs font-chakra font-bold uppercase tracking-wider ${goldAccent}`}>
                 <Filter className="w-3.5 h-3.5" />
-                <span>Filtra per Categoria / Obiettivo di Gioco:</span>
+                <span>{t('Filtra per Categoria / Obiettivo di Gioco:', 'Filter by Category / Mission Role:')}</span>
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {categories.map((cat) => {
@@ -253,7 +279,7 @@ export const BuildCatalogHome: React.FC<BuildCatalogHomeProps> = ({
                           : 'bg-[#070b12] hover:bg-white/5 text-slate-300 border border-white/5'
                       }`}
                     >
-                      {cat}
+                      {getCategoryLabel(cat, lang)}
                     </button>
                   );
                 })}
@@ -264,7 +290,7 @@ export const BuildCatalogHome: React.FC<BuildCatalogHomeProps> = ({
             <div className={`flex flex-wrap items-center justify-between gap-3 pt-3 border-t ${isLightTheme ? 'border-slate-200' : 'border-white/10'}`}>
               <div className="flex flex-wrap items-center gap-2">
                 <span className={`text-xs font-chakra font-bold uppercase tracking-wider flex items-center mr-1 ${isLightTheme ? 'text-slate-700' : 'text-slate-400'}`}>
-                  <Zap className={`w-3.5 h-3.5 mr-1 ${goldBright}`} /> Budget Forma:
+                  <Zap className={`w-3.5 h-3.5 mr-1 ${goldBright}`} /> {t('Budget Forma:', 'Forma Budget:')}
                 </span>
                 {formaFilters.map((f) => {
                   const isActive = selectedForma === f.value;
@@ -289,8 +315,17 @@ export const BuildCatalogHome: React.FC<BuildCatalogHomeProps> = ({
               </div>
 
               <div className={`text-xs font-mono ${isLightTheme ? 'text-slate-700' : 'text-slate-400'}`}>
-                Visualizzando <span className={`font-bold ${goldBright}`}>{filteredBuilds.length}</span> di{' '}
-                {ARCHIVE_BUILDS.length} build registrate
+                {lang === 'en' ? (
+                  <>
+                    Showing <span className={`font-bold ${goldBright}`}>{filteredBuilds.length}</span> of{' '}
+                    {ARCHIVE_BUILDS.length} registered builds
+                  </>
+                ) : (
+                  <>
+                    Visualizzando <span className={`font-bold ${goldBright}`}>{filteredBuilds.length}</span> di{' '}
+                    {ARCHIVE_BUILDS.length} build registrate
+                  </>
+                )}
               </div>
             </div>
           </div>
@@ -305,9 +340,14 @@ export const BuildCatalogHome: React.FC<BuildCatalogHomeProps> = ({
               }`}
             >
               <Layers className={`w-12 h-12 mx-auto mb-3 opacity-60 ${goldAccent}`} />
-              <p className="font-chakra text-lg font-bold">Nessuna build corrisponde ai filtri selezionati</p>
+              <p className="font-chakra text-lg font-bold">
+                {t('Nessuna build corrisponde ai filtri selezionati', 'No builds match your current filters')}
+              </p>
               <p className={`text-xs mt-1 ${mutedText}`}>
-                Prova a reimpostare i filtri o inserire un termine di ricerca differente.
+                {t(
+                  'Prova a reimpostare i filtri o inserire un termine di ricerca differente.',
+                  'Try resetting your filters or searching a different keyword.'
+                )}
               </p>
               <button
                 onClick={() => {
@@ -317,7 +357,7 @@ export const BuildCatalogHome: React.FC<BuildCatalogHomeProps> = ({
                 }}
                 className="mt-4 px-4 py-2 rounded-lg bg-[#c5a059] text-black font-chakra font-bold text-xs uppercase cursor-pointer"
               >
-                Reimposta Filtri
+                {t('Reimposta Filtri', 'Reset Filters')}
               </button>
             </div>
           ) : (
@@ -360,11 +400,11 @@ export const BuildCatalogHome: React.FC<BuildCatalogHomeProps> = ({
                         </div>
                         <span
                           className={`text-[10px] font-mono font-semibold flex items-center gap-1 ${mutedText}`}
-                          title="Capacità con Reattore Orokin installato"
+                          title={t('Capacità con Reattore Orokin installato', 'Mod capacity with Orokin Reactor installed')}
                         >
                           <img
                             src={CDN_ITEM_ICONS.orokinReactor}
-                            alt="Reattore Orokin"
+                            alt="Orokin Reactor"
                             className="w-3.5 h-3.5 object-contain shrink-0"
                             referrerPolicy="no-referrer"
                           />
@@ -380,11 +420,11 @@ export const BuildCatalogHome: React.FC<BuildCatalogHomeProps> = ({
                               : 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30'
                           }`}
                         >
-                          ★ GUIDA COMPLETA
+                          ★ {t('GUIDA COMPLETA', 'FULL GUIDE')}
                         </span>
                       ) : (
                         <span className={`text-[10px] font-chakra font-bold uppercase tracking-wider ${goldAccent}`}>
-                          {build.category}
+                          {getCategoryLabel(build.category, lang)}
                         </span>
                       )}
                     </div>
@@ -423,10 +463,10 @@ export const BuildCatalogHome: React.FC<BuildCatalogHomeProps> = ({
                       <div className="p-2 rounded-lg bg-gradient-to-r from-purple-950 via-fuchsia-950/95 to-purple-900 border border-fuchsia-400 text-fuchsia-100 shadow-[0_0_12px_rgba(217,70,239,0.3)]">
                         <div className="flex items-center justify-between mb-0.5">
                           <span className="text-[9px] font-chakra font-black tracking-widest text-[#f5d0fe] uppercase">
-                            ⚡ HELMINTH INFUSA:
+                            ⚡ {t('HELMINTH INFUSA:', 'HELMINTH INFUSED:')}
                           </span>
                           <span className="text-[8px] px-1 rounded bg-fuchsia-900 text-fuchsia-100 border border-fuchsia-400/50 font-mono font-bold uppercase">
-                            INFUSIONE
+                            {t('INFUSIONE', 'SUBSUMED')}
                           </span>
                         </div>
                         <p className="text-xs font-mono font-bold text-white truncate">
@@ -473,7 +513,7 @@ export const BuildCatalogHome: React.FC<BuildCatalogHomeProps> = ({
                       {/* Key Mods Tag Cloud */}
                       <div>
                         <span className={`text-[10px] uppercase font-bold tracking-wider block mb-1 ${mutedText}`}>
-                          Mod Chiave:
+                          {t('Mod Chiave:', 'Key Mods:')}
                         </span>
                         <div className="flex flex-wrap gap-1">
                           {build.keyMods.slice(0, 5).map((mod, i) => (
@@ -501,7 +541,7 @@ export const BuildCatalogHome: React.FC<BuildCatalogHomeProps> = ({
                       </p>
                     </div>
 
-                    {/* Card Action Footer: Esporta PDF per ogni singola build + Apri Scheda */}
+                    {/* Card Action Footer: Export PDF per build + Open Sheet */}
                     <div
                       className={`p-3.5 border-t transition-colors flex flex-wrap items-center justify-between gap-2 ${
                         isLightTheme ? 'bg-slate-50 border-slate-200' : 'bg-[#04070d] border-white/10'
@@ -511,10 +551,10 @@ export const BuildCatalogHome: React.FC<BuildCatalogHomeProps> = ({
                         {build.isOfficialVideoBuild ? (
                           <span className={`font-semibold flex items-center ${goldBright}`}>
                             <Play className="w-2.5 h-2.5 mr-1 shrink-0" />{' '}
-                            <span className="truncate">{build.videoAuthor || 'Verificata'}</span>
+                            <span className="truncate">{build.videoAuthor || t('Verificata', 'Verified')}</span>
                           </span>
                         ) : (
-                          'Build Comunità'
+                          t('Build Comunità', 'Community Build')
                         )}
                       </div>
 
@@ -527,8 +567,11 @@ export const BuildCatalogHome: React.FC<BuildCatalogHomeProps> = ({
                               ? 'bg-white hover:bg-amber-50 text-slate-800 border-slate-300 hover:border-[#b48324]'
                               : 'bg-white/5 hover:bg-white/15 text-slate-200 border-white/15'
                           }`}
-                          title={`Esporta ${build.name} in PDF (mantiene tema corrente)`}
-                          aria-label={`Esporta ${build.name} in PDF`}
+                          title={t(
+                            `Esporta ${build.name} in PDF (mantiene tema corrente)`,
+                            `Export ${build.name} as PDF (keeps active theme)`
+                          )}
+                          aria-label={t(`Esporta ${build.name} in PDF`, `Export ${build.name} to PDF`)}
                         >
                           <Printer className="w-3.5 h-3.5" />
                           <span>PDF</span>
@@ -544,7 +587,7 @@ export const BuildCatalogHome: React.FC<BuildCatalogHomeProps> = ({
                               : 'bg-white/10 hover:bg-[#00e5ff]/20 text-[#00e5ff] border border-[#00e5ff]/40'
                           }`}
                         >
-                          <span>{isTitania ? 'Apri Guida' : 'Scheda'}</span>
+                          <span>{isTitania ? t('Apri Guida', 'Open Guide') : t('Scheda', 'Sheet')}</span>
                           <ArrowRight className="w-3.5 h-3.5" />
                         </button>
                       </div>
@@ -560,7 +603,7 @@ export const BuildCatalogHome: React.FC<BuildCatalogHomeProps> = ({
         {previewBuild && (
           <div
             className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 animate-fadeIn"
-            onClick={() => setPreviewBuild(null)}
+            onClick={() => setPreviewBuildId(null)}
           >
             <div
               className={`w-full max-w-xl rounded-2xl border-2 border-[#c5a059] p-6 shadow-2xl relative space-y-5 max-h-[90vh] overflow-y-auto ${
@@ -587,8 +630,8 @@ export const BuildCatalogHome: React.FC<BuildCatalogHomeProps> = ({
                   </div>
                 </div>
                 <button
-                  onClick={() => setPreviewBuild(null)}
-                  aria-label="Chiudi anteprima build"
+                  onClick={() => setPreviewBuildId(null)}
+                  aria-label={t('Chiudi anteprima build', 'Close build preview')}
                   className={`p-1 rounded cursor-pointer ${
                     isLightTheme ? 'text-slate-600 hover:text-slate-900' : 'text-slate-400 hover:text-white'
                   }`}
@@ -601,7 +644,7 @@ export const BuildCatalogHome: React.FC<BuildCatalogHomeProps> = ({
               <div className="space-y-3 text-xs">
                 <div className="p-2.5 rounded-lg bg-gradient-to-r from-purple-950 via-fuchsia-950/90 to-purple-900 border border-fuchsia-400 text-fuchsia-100">
                   <span className="text-[10px] font-chakra font-black uppercase text-[#f5d0fe] block">
-                    ABILITÀ INFUSA HELMINTH:
+                    {t('ABILITÀ INFUSA HELMINTH:', 'HELMINTH INFUSED ABILITY:')}
                   </span>
                   <span className="text-sm font-mono font-bold text-white">{previewBuild.helminthSkill}</span>
                 </div>
@@ -612,7 +655,7 @@ export const BuildCatalogHome: React.FC<BuildCatalogHomeProps> = ({
                       isLightTheme ? 'bg-slate-100 border-slate-300' : 'bg-black/40 border-white/10'
                     }`}
                   >
-                    <span className={`text-[10px] block ${mutedText}`}>Rendimento Farm:</span>
+                    <span className={`text-[10px] block ${mutedText}`}>{t('Rendimento Farm:', 'Farm Yield:')}</span>
                     <span className={`font-mono font-bold ${emeraldStrong}`}>{previewBuild.platYieldPerHour}</span>
                   </div>
                   <div
@@ -620,7 +663,9 @@ export const BuildCatalogHome: React.FC<BuildCatalogHomeProps> = ({
                       isLightTheme ? 'bg-slate-100 border-slate-300' : 'bg-black/40 border-white/10'
                     }`}
                   >
-                    <span className={`text-[10px] block ${mutedText}`}>Budget Forma &amp; Reattore:</span>
+                    <span className={`text-[10px] block ${mutedText}`}>
+                      {t('Budget Forma & Reattore:', 'Forma & Reactor Budget:')}
+                    </span>
                     <span className={`font-mono font-bold flex items-center gap-1.5 mt-0.5 ${goldBright}`}>
                       <img
                         src={CDN_ITEM_ICONS.forma}
@@ -632,7 +677,7 @@ export const BuildCatalogHome: React.FC<BuildCatalogHomeProps> = ({
                       <span className="opacity-50">•</span>
                       <img
                         src={CDN_ITEM_ICONS.orokinReactor}
-                        alt="Reattore Orokin"
+                        alt="Orokin Reactor"
                         className="w-4 h-4 object-contain shrink-0"
                         referrerPolicy="no-referrer"
                       />
@@ -647,11 +692,11 @@ export const BuildCatalogHome: React.FC<BuildCatalogHomeProps> = ({
                   }`}
                 >
                   <div>
-                    <span className={`font-bold block mb-0.5 ${goldAccent}`}>Perché Funziona:</span>
+                    <span className={`font-bold block mb-0.5 ${goldAccent}`}>{t('Perché Funziona:', 'Why It Works:')}</span>
                     <p className="leading-relaxed font-sans">{previewBuild.whyItWorks}</p>
                   </div>
                   <div>
-                    <span className={`font-bold block mb-0.5 ${cyanAccent}`}>Come Funziona:</span>
+                    <span className={`font-bold block mb-0.5 ${cyanAccent}`}>{t('Come Funziona:', 'How It Works:')}</span>
                     <ul className="list-disc pl-4 space-y-0.5">
                       {previewBuild.howItWorks.map((step, i) => (
                         <li key={i}>{step}</li>
@@ -659,12 +704,12 @@ export const BuildCatalogHome: React.FC<BuildCatalogHomeProps> = ({
                     </ul>
                   </div>
                   <p className={`pt-1 font-mono text-[11px] ${mutedText}`}>
-                    <strong>Note Aggiuntive:</strong> {previewBuild.extraNotes}
+                    <strong>{t('Note Aggiuntive:', 'Additional Notes:')}</strong> {previewBuild.extraNotes}
                   </p>
                 </div>
 
                 <div>
-                  <span className={`block mb-1 font-bold ${mutedText}`}>Mod Essenziali:</span>
+                  <span className={`block mb-1 font-bold ${mutedText}`}>{t('Mod Essenziali:', 'Essential Mods:')}</span>
                   <div className="flex flex-wrap gap-1">
                     {previewBuild.keyMods.map((m, i) => (
                       <span
@@ -696,12 +741,12 @@ export const BuildCatalogHome: React.FC<BuildCatalogHomeProps> = ({
                   }`}
                 >
                   <Printer className="w-3.5 h-3.5" />
-                  <span>Esporta Build in PDF</span>
+                  <span>{t('Esporta Build in PDF', 'Export Build PDF')}</span>
                 </button>
 
                 <button
                   onClick={() => {
-                    setPreviewBuild(null);
+                    setPreviewBuildId(null);
                     onNavigate('import-prototype');
                   }}
                   className={`px-3.5 py-1.5 rounded-lg font-chakra font-bold text-xs uppercase cursor-pointer border ${
@@ -710,7 +755,7 @@ export const BuildCatalogHome: React.FC<BuildCatalogHomeProps> = ({
                       : 'bg-[#00e5ff]/20 hover:bg-[#00e5ff]/30 border-[#00e5ff]/60 text-[#00e5ff]'
                   }`}
                 >
-                  Apri nel Simulatore AI →
+                  {t('Apri nel Simulatore AI →', 'Open in AI Simulator →')}
                 </button>
               </div>
             </div>

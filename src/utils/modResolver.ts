@@ -1,15 +1,20 @@
 import { CDN_BASE, ModItem, ModPolarity, ModRarity } from '../data/warframeData';
+import type { AppLang } from '../i18n/langUtils';
 import type { BuildSummary } from './buildCatalog';
 
 const WFCD_FALLBACK_IMG = `${CDN_BASE}/AbilityStrengthMod.jpg`;
 
+export type ModCatalogEntry = Omit<ModItem, 'id'> & {
+  descriptionEn: string;
+};
+
 /**
  * Dizionario centralizzato dei Mod con asset verificati su WFCD CDN,
- * polarità, rarità, drain e descrizioni tecniche concise in italiano.
+ * polarità, rarità, drain e descrizioni tecniche bilingue (IT/EN).
  * Qualsiasi nuova build (da catalogo, file dati o importatore AI) attinge
  * automaticamente a questo catalogo per generare card grafiche + PDF Carosello A4.
  */
-export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
+export const MOD_CATALOG_DB: Record<string, ModCatalogEntry> = {
   // === AURA MODS ===
   'brief respite': {
     name: 'Brief Respite',
@@ -22,6 +27,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     isAura: true,
     compatibility: 'AURA',
     description: 'Converte il 150% dell’energia spesa per le abilità in Scudi per shield-gating attivo (+14 Capacità).',
+    descriptionEn: 'Converts 150% of Energy spent on abilities into Shields for active shield-gating (+14 Capacity).',
   },
   'steel charge': {
     name: 'Steel Charge',
@@ -34,6 +40,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     isAura: true,
     compatibility: 'AURA',
     description: '+60% Danno Mischia per la squadra. Conferisce +18 capacità extra (+4 rispetto alle altre Aura).',
+    descriptionEn: '+60% Squad Melee Damage. Grants +18 extra Mod Capacity (+4 over standard Auras).',
   },
   'enemy radar': {
     name: 'Enemy Radar',
@@ -46,6 +53,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     isAura: true,
     compatibility: 'AURA',
     description: '+30m Radar Nemici sulla minimappa per localizzare subito gruppi e target.',
+    descriptionEn: '+30m Enemy Radar on minimap to spot packs and priority targets instantly.',
   },
   'corrosive projection': {
     name: 'Corrosive Projection',
@@ -57,7 +65,8 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     maxRank: 5,
     isAura: true,
     compatibility: 'AURA',
-    description: '-18% Armatura ai nemici nemici attivi sulla mappa, moltiplicando i danni ad area.',
+    description: '-18% Armatura ai nemici attivi sulla mappa, moltiplicando i danni ad area.',
+    descriptionEn: '-18% Armor on active enemies across the map, multiplying AoE ability damage.',
   },
   'sprint boost': {
     name: 'Sprint Boost',
@@ -70,6 +79,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     isAura: true,
     compatibility: 'AURA',
     description: '+15% Velocità di Scatto per la squadra durante run rapide e Fessure Void.',
+    descriptionEn: '+15% Squad Sprint Speed for fast Void Fissure captures and extraction runs.',
   },
   'dead eye': {
     name: 'Dead Eye',
@@ -82,6 +92,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     isAura: true,
     compatibility: 'AURA',
     description: '+52.5% Danno Fucile di Precisione per distruggere le sinovie Eidolon.',
+    descriptionEn: '+52.5% Sniper Rifle Damage for one-shotting Eidolon synovia limbs.',
   },
   'pistol amp': {
     name: 'Pistol Amp',
@@ -94,6 +105,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     isAura: true,
     compatibility: 'AURA',
     description: '+27% Danno Pistola per la squadra. Potenzia Regulators e Dex Pixia.',
+    descriptionEn: '+27% Squad Pistol Damage. Scales Exalted Regulators and Dex Pixia output.',
   },
   'aerodynamic': {
     name: 'Aerodynamic',
@@ -106,6 +118,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     isAura: true,
     compatibility: 'AURA',
     description: '+24% Riduzione Danni in Aria e +6s Durata Planata Mirata.',
+    descriptionEn: '+24% Airborne Damage Reduction and +6s Aim Glide/Wall Latch Duration.',
   },
   'growing power': {
     name: 'Growing Power',
@@ -118,6 +131,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     isAura: true,
     compatibility: 'AURA',
     description: '+25% Potenza Abilità per 6s applicando effetti di stato con le armi.',
+    descriptionEn: '+25% Ability Strength for 6s whenever Weapon Status Effects are applied.',
   },
 
   // === EXILUS & UTILITY ===
@@ -132,6 +146,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     isExilus: true,
     compatibility: 'WARFRAME',
     description: '+100% Energia Massima riempita istantaneamente allo spawn della missione.',
+    descriptionEn: '+100% Maximum Energy filled immediately on mission spawn.',
   },
   'cunning drift': {
     name: 'Cunning Drift',
@@ -144,6 +159,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     isExilus: true,
     compatibility: 'WARFRAME',
     description: '+15% Portata Abilità, +12% Scivolata, -30% Attrito.',
+    descriptionEn: '+15% Ability Range, +12% Slide, -30% Friction.',
   },
   'power drift': {
     name: 'Power Drift',
@@ -156,6 +172,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     isExilus: true,
     compatibility: 'WARFRAME',
     description: '+15% Potenza Abilità, +30% Resistenza all’Atterramento.',
+    descriptionEn: '+15% Ability Strength, +30% Chance to Resist Knockdown.',
   },
   'speed drift': {
     name: 'Speed Drift',
@@ -168,6 +185,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     isExilus: true,
     compatibility: 'WARFRAME',
     description: '+12% Velocità di Scatto e +15% Velocità di Lancio Abilità.',
+    descriptionEn: '+12% Sprint Speed and +15% Casting Speed.',
   },
   'rush': {
     name: 'Rush',
@@ -180,6 +198,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     isExilus: true,
     compatibility: 'WARFRAME',
     description: '+30% Velocità di Scatto per accelerare spostamenti e estrazione.',
+    descriptionEn: '+30% Sprint Speed to accelerate traversal and extraction sprints.',
   },
   "mesa's waltz": {
     name: "Mesa's Waltz",
@@ -193,6 +212,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     maxRank: 3,
     compatibility: 'WARFRAME',
     description: 'Augment Exilus: permette di camminare e schivare al 50% velocità durante Peacemaker.',
+    descriptionEn: 'Exilus Augment: walk and roll at 50% speed while channeling Peacemaker.',
   },
   'handspring': {
     name: 'Handspring',
@@ -205,6 +225,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     maxRank: 3,
     compatibility: 'WARFRAME',
     description: '+160% Velocità di Recupero dopo atterramento.',
+    descriptionEn: '+160% Faster Knockdown Recovery speed.',
   },
   "amar's anguish": {
     name: "Amar's Anguish",
@@ -217,6 +238,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     maxRank: 5,
     compatibility: 'WARFRAME',
     description: '+15% Velocità Parkour e Sprint. Sinergia Set Amar (+teletrasporto Attacco Pesante).',
+    descriptionEn: '+15% Parkour Velocity & Sprint Speed. Amar Set Synergy (extends Heavy Attack teleport).',
   },
 
   // === CORE / AUGMENT / CORRUPTED / PRIMED MODS ===
@@ -231,6 +253,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     maxRank: 3,
     compatibility: 'WARFRAME',
     description: 'Augment Khora: i nemici catturati dalla cupola hanno +65% probabilità di drop extra.',
+    descriptionEn: 'Khora Augment: enemies held in Strangledome have a +65% chance to drop additional loot.',
   },
   'accumulating whipclaw': {
     name: 'Accumulating Whipclaw',
@@ -243,6 +266,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     maxRank: 3,
     compatibility: 'WARFRAME',
     description: 'Augment Whipclaw: colpire 3 nemici aumenta il danno di +35% cumulabile fino al +350%.',
+    descriptionEn: 'Whipclaw Augment: hitting 3 enemies grants +35% stacking Damage Bonus up to +350%.',
   },
   'overextended': {
     name: 'Overextended',
@@ -254,6 +278,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     maxRank: 5,
     compatibility: 'WARFRAME',
     description: '+90% Portata Abilità, -60% Potenza Abilità. Estende al massimo coperture ad area.',
+    descriptionEn: '+90% Ability Range, -60% Ability Strength. Maximizes AoE coverage across entire rooms.',
   },
   'streamline': {
     name: 'Streamline',
@@ -265,6 +290,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     maxRank: 5,
     compatibility: 'WARFRAME',
     description: '+30% Efficienza Abilità per ridurre drasticamente il consumo di energia.',
+    descriptionEn: '+30% Ability Efficiency to drastically lower energy casting and drain costs.',
   },
   'stretch': {
     name: 'Stretch',
@@ -276,6 +302,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     maxRank: 5,
     compatibility: 'WARFRAME',
     description: '+45% Portata Abilità per ampliare aure, spore o cupole.',
+    descriptionEn: '+45% Ability Range to expand domes, spores, and area-of-effect abilities.',
   },
   'primed continuity': {
     name: 'Primed Continuity',
@@ -287,6 +314,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     maxRank: 10,
     compatibility: 'WARFRAME',
     description: '+55% Durata Abilità. Estende buff e abilità canalizzate bilanciando Fleeting.',
+    descriptionEn: '+55% Ability Duration. Extends buffs and channeled abilities while balancing Fleeting Expertise.',
   },
   'continuity': {
     name: 'Continuity',
@@ -298,6 +326,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     maxRank: 5,
     compatibility: 'WARFRAME',
     description: '+30% Durata Abilità senza costi elevati in Crediti o Capacità.',
+    descriptionEn: '+30% Ability Duration with low Endo, Credit, and Mod Capacity investment.',
   },
   'equilibrium': {
     name: 'Equilibrium',
@@ -309,6 +338,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     maxRank: 10,
     compatibility: 'WARFRAME',
     description: 'Le sfere Salute danno +110% Energia e viceversa. Motore di sustain infinito.',
+    descriptionEn: 'Health Orbs convert to +110% Energy and vice versa. Infinite ability energy engine.',
   },
   'venom dose': {
     name: 'Venom Dose',
@@ -321,6 +351,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     maxRank: 3,
     compatibility: 'WARFRAME',
     description: 'Augment Spore: tenendo premuto 1 aggiunge +100% Danno Corrosivo (scala con Potenza).',
+    descriptionEn: 'Spores Augment: holding [1] grants allies +100% Corrosive Weapon Damage (scales with Strength).',
   },
   'revealing spores': {
     name: 'Revealing Spores',
@@ -333,6 +364,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     maxRank: 3,
     compatibility: 'WARFRAME',
     description: 'Augment Spore: mostra sulla minimappa tutti i nemici infetti entro 40m per mantenere la catena.',
+    descriptionEn: 'Spores Augment: reveals all spore-infected enemies within 40m on the minimap.',
   },
   'regenerative molt': {
     name: 'Regenerative Molt',
@@ -345,6 +377,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     maxRank: 3,
     compatibility: 'WARFRAME',
     description: 'Augment Molt: rigenera 50 Salute/sec per 10s all’attivazione di Muta e rimuove status.',
+    descriptionEn: 'Molt Augment: regenerates 50 Health/sec for 10s on cast while cleansing status effects.',
   },
   'augur reach': {
     name: 'Augur Reach',
@@ -356,6 +389,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     maxRank: 5,
     compatibility: 'WARFRAME',
     description: '+30% Portata Abilità. Converte il 40% dell’energia spesa in Scudi (Set Augur).',
+    descriptionEn: '+30% Ability Range. Converts 40% of Energy spent on abilities into Shields (Augur Set).',
   },
   'augur message': {
     name: 'Augur Message',
@@ -367,6 +401,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     maxRank: 5,
     compatibility: 'WARFRAME',
     description: '+24% Durata Abilità e conversione energia in Sovrasscudi (Set Augur).',
+    descriptionEn: '+24% Ability Duration and Energy-to-Shield conversion (Augur Set).',
   },
   'adaptation': {
     name: 'Adaptation',
@@ -378,6 +413,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     maxRank: 10,
     compatibility: 'WARFRAME',
     description: 'Conferisce fino al 90% di Resistenza progressiva al tipo di danno subito per 20s.',
+    descriptionEn: 'Builds up to 90% Damage Resistance to the incoming damage type for 20s.',
   },
   'primal rage': {
     name: 'Primal Rage',
@@ -390,6 +426,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     maxRank: 3,
     compatibility: 'WARFRAME',
     description: 'Augment Primal Fury: ogni uccisione aumenta +15% Probabilità Critica fino a +150%.',
+    descriptionEn: 'Primal Fury Augment: kills grant +15% Critical Chance stacking up to +150%.',
   },
   'narrow minded': {
     name: 'Narrow Minded',
@@ -401,6 +438,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     maxRank: 10,
     compatibility: 'WARFRAME',
     description: '+99% Durata Abilità, -66% Portata Abilità. Ideale per Cloud Walker, Razorwing o Peacemaker.',
+    descriptionEn: '+99% Ability Duration, -66% Ability Range. Ideal for Cloud Walker, Razorwing, or Peacemaker.',
   },
   'constitution': {
     name: 'Constitution',
@@ -412,6 +450,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     maxRank: 3,
     compatibility: 'WARFRAME',
     description: '+28% Durata Abilità e +40% Recupero Atterramento.',
+    descriptionEn: '+28% Ability Duration and +40% Knockdown Recovery.',
   },
   'flow': {
     name: 'Flow',
@@ -423,6 +462,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     maxRank: 5,
     compatibility: 'WARFRAME',
     description: '+100% Energia Massima per sostenere sequenze di lancio ravvicinate.',
+    descriptionEn: '+100% Maximum Energy to sustain rapid ability rotations.',
   },
   'primed flow': {
     name: 'Primed Flow',
@@ -434,6 +474,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     maxRank: 10,
     compatibility: 'WARFRAME',
     description: '+185% Energia Massima. Massimizza la riserva energetica disponibile.',
+    descriptionEn: '+185% Maximum Energy. Maximizes your total energy pool.',
   },
   'shock trooper': {
     name: 'Shock Trooper',
@@ -446,6 +487,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     maxRank: 3,
     compatibility: 'WARFRAME',
     description: 'Augment Shock: tenendo premuto 1 conferisce +100% Danno Elettrico alle armi (scala con Forza).',
+    descriptionEn: 'Shock Augment: holding [1] adds +100% Electricity Damage to weapons (scales with Strength).',
   },
   'capacitance': {
     name: 'Capacitance',
@@ -458,6 +500,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     maxRank: 3,
     compatibility: 'WARFRAME',
     description: 'Augment Discharge: converte il 3% del danno inflitto da Scarica in Sovrasscudi per la squadra.',
+    descriptionEn: 'Discharge Augment: converts 3% of Discharge damage dealt into Overshields for allies.',
   },
   'transient fortitude': {
     name: 'Transient Fortitude',
@@ -469,6 +512,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     maxRank: 10,
     compatibility: 'WARFRAME',
     description: '+55% Potenza Abilità, -27.5% Durata Abilità. Spinge al massimo i moltiplicatori Eidolon.',
+    descriptionEn: '+55% Ability Strength, -27.5% Ability Duration. Pushes Eidolon damage multipliers to cap.',
   },
   'blind rage': {
     name: 'Blind Rage',
@@ -480,6 +524,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     maxRank: 10,
     compatibility: 'WARFRAME',
     description: '+99% Potenza Abilità, -55% Efficienza Abilità. Massimizza buff abilità e danno puro.',
+    descriptionEn: '+99% Ability Strength, -55% Ability Efficiency. Maximizes weapon buffs and raw ability damage.',
   },
   'fleeting expertise': {
     name: 'Fleeting Expertise',
@@ -491,6 +536,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     maxRank: 5,
     compatibility: 'WARFRAME',
     description: '+60% Efficienza Abilità, -60% Durata Abilità. Raggiunge il cap di consumo minimo.',
+    descriptionEn: '+60% Ability Efficiency, -60% Ability Duration. Reaches minimum channeled drain cap.',
   },
   'precision intensify': {
     name: 'Precision Intensify',
@@ -502,6 +548,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     maxRank: 5,
     compatibility: 'WARFRAME',
     description: '+90% Potenza Abilità applicata alla 4ª Abilità (Peacemaker / Razorwing).',
+    descriptionEn: '+90% Ability Strength exclusively for your 4th Ability (Peacemaker / Razorwing).',
   },
   'intensify': {
     name: 'Intensify',
@@ -513,6 +560,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     maxRank: 5,
     compatibility: 'WARFRAME',
     description: '+30% Potenza Abilità.',
+    descriptionEn: '+30% Ability Strength.',
   },
   'razorwing blitz': {
     name: 'Razorwing Blitz',
@@ -525,6 +573,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     maxRank: 3,
     compatibility: 'WARFRAME',
     description: 'Augment Titania: ogni abilità usata in volo dona +25% Velocità di Volo e Cadenza (x4 stack).',
+    descriptionEn: 'Titania Augment: abilities cast in flight grant +25% Flight Speed and Fire Rate (stacks 4x).',
   },
   'natural talent': {
     name: 'Natural Talent',
@@ -536,6 +585,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     maxRank: 3,
     compatibility: 'WARFRAME',
     description: '+50% Velocità di Lancio Abilità.',
+    descriptionEn: '+50% Casting Speed.',
   },
   'staggering shield': {
     name: 'Staggering Shield',
@@ -548,6 +598,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     maxRank: 3,
     compatibility: 'WARFRAME',
     description: 'Augment Shatter Shield: i proiettili deflessi hanno il 50% di probabilità di barcollare i nemici.',
+    descriptionEn: 'Shatter Shield Augment: reflected bullets have a 50% chance to stagger attackers.',
   },
   'shatter shield': {
     name: 'Staggering Shield',
@@ -560,6 +611,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     maxRank: 3,
     compatibility: 'WARFRAME',
     description: 'Potenziamento Shatter Shield (95% riduzione danni proiettili + riflessione barcollante).',
+    descriptionEn: 'Shatter Shield Augment (95% projectile damage reduction + staggering bullet reflection).',
   },
   'vitality': {
     name: 'Vitality',
@@ -571,6 +623,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     maxRank: 10,
     compatibility: 'WARFRAME',
     description: '+100% Salute Massima.',
+    descriptionEn: '+100% Maximum Health.',
   },
   'armored agility': {
     name: 'Armored Agility',
@@ -582,6 +635,7 @@ export const MOD_CATALOG_DB: Record<string, Omit<ModItem, 'id'>> = {
     maxRank: 5,
     compatibility: 'WARFRAME',
     description: '+15% Velocità di Scatto e +45% Armatura.',
+    descriptionEn: '+15% Sprint Speed and +45% Armor.',
   },
 };
 
@@ -601,13 +655,15 @@ export function normalizeModLookupKey(rawName: string): string {
  */
 export function resolveModItem(
   rawName: string,
-  options?: { isAura?: boolean; isExilus?: boolean; slotIndex?: number }
+  options?: { isAura?: boolean; isExilus?: boolean; slotIndex?: number; lang?: AppLang }
 ): ModItem {
   const key = normalizeModLookupKey(rawName);
   const found = MOD_CATALOG_DB[key];
   const suffix = options?.slotIndex !== undefined ? `-${options.slotIndex}` : '';
+  const lang: AppLang = options?.lang ?? 'it';
 
   if (found) {
+    const { descriptionEn, ...rest } = found;
     const isAura = options?.isExilus ? false : options?.isAura ?? Boolean(found.isAura);
     const isExilus = options?.isAura ? false : options?.isExilus ?? Boolean(found.isExilus);
     const drain = isAura
@@ -619,12 +675,13 @@ export function resolveModItem(
       : found.drain;
 
     return {
-      ...found,
+      ...rest,
       id: `resolved-${key.replace(/[^a-z0-9]+/g, '-')}${suffix}`,
       isAura,
       isExilus,
       drain,
       compatibility: isAura ? 'AURA' : 'WARFRAME',
+      description: lang === 'en' ? descriptionEn : found.description,
     };
   }
 
@@ -650,7 +707,10 @@ export function resolveModItem(
     isAura,
     isExilus,
     compatibility: isAura ? 'AURA' : 'WARFRAME',
-    description: `Mod equipaggiata nella configurazione Arsenal (${rawName}).`,
+    description:
+      lang === 'en'
+        ? `Mod equipped in Arsenal configuration (${rawName}).`
+        : `Mod equipaggiata nella configurazione Arsenal (${rawName}).`,
   };
 }
 
@@ -665,12 +725,15 @@ export interface ResolvedBuildPrintData {
  * Trasforma qualsiasi BuildSummary (presente o futura in ARCHIVE_BUILDS / Importer)
  * nei dati completi pronti per il Carosello PDF A4 a 2 pagine.
  */
-export function buildSummaryToPrintData(build: BuildSummary): ResolvedBuildPrintData {
-  const auraMod = resolveModItem(build.auraMod, { isAura: true, slotIndex: 0 });
-  const exilusMod = resolveModItem(build.exilusMod, { isExilus: true, slotIndex: 1 });
+export function buildSummaryToPrintData(
+  build: BuildSummary,
+  lang: AppLang = 'it'
+): ResolvedBuildPrintData {
+  const auraMod = resolveModItem(build.auraMod, { isAura: true, slotIndex: 0, lang });
+  const exilusMod = resolveModItem(build.exilusMod, { isExilus: true, slotIndex: 1, lang });
   const mainMods = build.keyMods
     .slice(0, 8)
-    .map((name, idx) => resolveModItem(name, { slotIndex: idx + 2 }));
+    .map((name, idx) => resolveModItem(name, { slotIndex: idx + 2, lang }));
 
   return {
     build,

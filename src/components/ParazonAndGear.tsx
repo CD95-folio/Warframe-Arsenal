@@ -1,13 +1,16 @@
 import React from 'react';
+import { useLanguage } from '../i18n/LanguageContext';
 import {
-  PARAZON_VIDEO_MODS,
-  PARAZON_OPTIONAL_UPGRADES,
-  USEFUL_GEAR,
-} from '../data/warframeData';
+  getLocalizedParazonMods,
+  getLocalizedGear,
+} from '../i18n/warframeDataEn';
 import { WarframeModCard } from './WarframeModCard';
 import { KeyRound, Radio, CheckCircle, ShieldAlert, Sparkles, Zap } from 'lucide-react';
 
 export const ParazonAndGear: React.FC = () => {
+  const { lang, t } = useLanguage();
+  const { videoMods, optionalUpgrades } = getLocalizedParazonMods(lang);
+  const gearList = getLocalizedGear(lang);
   return (
     <div className="space-y-6 overflow-visible">
       {/* ------------------------------------------------------------- */}
@@ -25,11 +28,14 @@ export const ParazonAndGear: React.FC = () => {
                   UPGRADES / PARAZON (CONFIG B)
                 </h3>
                 <span className="text-xs font-semibold px-2 py-0.5 rounded bg-[#6366f1]/20 text-[#a5b4fc] border border-[#6366f1]/40">
-                  3 MOD ORIGINALI DEL VIDEO
+                  {t('3 MOD ORIGINALI DEL VIDEO', '3 CORE VIDEO MODS')}
                 </span>
               </div>
               <p className="text-xs text-slate-400 mt-0.5">
-                Configurazione mostrata nel video (screenshot image_99f4a551.png): Auto Breach + Untraceable + Intruder
+                {t(
+                  'Configurazione mostrata nel video: Auto Breach + Untraceable + Intruder',
+                  'Exact video loadout: Auto Breach + Untraceable + Intruder'
+                )}
               </p>
             </div>
           </div>
@@ -38,18 +44,18 @@ export const ParazonAndGear: React.FC = () => {
         {/* The Parazon Mods in 4-Column Full Vertical Card View matching exact card dimensions */}
         <div className="overflow-visible">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 print-grid-4 gap-4 overflow-visible items-end">
-            {PARAZON_VIDEO_MODS.map((mod) => (
+            {videoMods.map((mod) => (
               <div key={mod.id} className="overflow-visible flex flex-col">
                 <div className="min-h-[20px] flex items-center text-[10px] font-bold uppercase tracking-wider text-indigo-300 mb-1.5 px-0.5 font-chakra whitespace-nowrap">
-                  SLOT HACKING
+                  {t('SLOT HACKING', 'HACKING SLOT')}
                 </div>
                 <WarframeModCard mod={mod} size="full" isPolarityMatched={true} />
               </div>
             ))}
-            {PARAZON_OPTIONAL_UPGRADES.map((mod) => (
+            {optionalUpgrades.map((mod) => (
               <div key={mod.id} className="overflow-visible flex flex-col">
                 <div className="min-h-[20px] flex items-center justify-between gap-1 text-[10px] font-bold uppercase tracking-wider text-[#ffd54f] mb-1.5 px-0.5 font-chakra whitespace-nowrap">
-                  <span className="truncate">OPZIONALE (SPRINT)</span>
+                  <span className="truncate">{t('OPZIONALE (SPRINT)', 'OPTIONAL (SPRINT)')}</span>
                   <span className="text-slate-400 font-mono shrink-0">UTILITY</span>
                 </div>
                 <WarframeModCard mod={mod} size="full" isPolarityMatched={true} />
@@ -62,10 +68,13 @@ export const ParazonAndGear: React.FC = () => {
         <div className="mt-5 pt-4 border-t border-white/10 overflow-visible">
           <div className="p-3 bg-black/60 border border-[#6366f1]/30 rounded-lg text-xs text-slate-300">
             <div className="flex items-center text-[#818cf8] font-bold mb-1">
-              <CheckCircle className="w-4 h-4 mr-1.5" /> Perché Funziona Questa Sequenza Parazon:
+              <CheckCircle className="w-4 h-4 mr-1.5" /> {t('Perché Funziona Questa Sequenza Parazon:', 'Why This Parazon Sequence Works:')}
             </div>
             <p className="text-[11px] leading-relaxed">
-              <strong>Auto Breach</strong> offre il 30% di violazione istantanea senza consumare cipher. Subito dopo l'hack, <strong>Untraceable</strong> rende Titania invisibile per <strong>15 secondi</strong>: questo permette di attraversare porte con laser e telecamere all'uscita dal caveau senza far scattare allarmi. <strong>Runtime</strong> (opzionale nello slot 4) concede +75% di sprint immediato per sfrecciare verso il caveau successivo.
+              {t(
+                "Auto Breach offre il 30% di violazione istantanea senza consumare cipher. Subito dopo l'hack, Untraceable rende Titania invisibile per 15 secondi: questo permette di attraversare porte con laser e telecamere all'uscita dal caveau senza far scattare allarmi. Runtime (opzionale nello slot 4) concede +75% di sprint immediato per sfrecciare verso il caveau successivo.",
+                'Auto Breach grants a 30% instant hack without spending a cipher. Right after hacking, Untraceable grants 15 seconds of full invisibility—letting Titania slip cleanly past exit lasers and cameras. Optional Runtime in slot 4 adds +75% sprint boost to rush to the next vault.'
+              )}
             </p>
           </div>
         </div>
@@ -82,15 +91,17 @@ export const ParazonAndGear: React.FC = () => {
             </div>
             <div>
               <h3 className="font-chakra text-lg md:text-xl font-bold text-white uppercase tracking-wider">
-                STRUMENTI UTILI & GEAR WHEEL
+                {t('STRUMENTI UTILI & GEAR WHEEL', 'USEFUL GEAR & GEAR WHEEL')}
               </h3>
-              <p className="text-xs text-slate-400">Kit di sicurezza e consumabili raccomandati dal video</p>
+              <p className="text-xs text-slate-400">
+                {t('Kit di sicurezza e consumabili raccomandati dal video', 'Safety tools & consumables recommended for speedruns')}
+              </p>
             </div>
           </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 print-grid-4 gap-3.5">
-          {USEFUL_GEAR.map((gear) => (
+          {gearList.map((gear) => (
             <div
               key={gear.id}
               className="p-3.5 rounded-lg bg-[#0a0f18] border border-white/10 hover:border-[#f59e0b]/50 transition-all flex flex-col justify-between shadow-md break-inside-avoid"
@@ -121,14 +132,14 @@ export const ParazonAndGear: React.FC = () => {
 
                 <div className="text-[11px] text-slate-300 leading-relaxed font-sans space-y-1">
                   <p className="text-slate-400">
-                    <strong className="text-slate-200">Come ottenerlo:</strong> {gear.howToGet}
+                    <strong className="text-slate-200">{t('Come ottenerlo:', 'How to Obtain:')}</strong> {gear.howToGet}
                   </p>
                 </div>
               </div>
 
               <div className="mt-3 pt-2 border-t border-white/10">
                 <p className="text-[11px] text-[#38bdf8] bg-black/50 p-2 rounded border border-cyan-500/20 leading-snug">
-                  <strong className="text-[#00e5ff] block mb-0.5">Effetto Chiave:</strong> {gear.utilityEffect}
+                  <strong className="text-[#00e5ff] block mb-0.5">{t('Effetto Chiave:', 'Key Effect:')}</strong> {gear.utilityEffect}
                 </p>
               </div>
             </div>
