@@ -4,12 +4,14 @@ import {
   CDN_ITEM_ICONS,
 } from '../data/warframeData';
 import { useLanguage } from '../i18n/LanguageContext';
+import { useItemInspector } from '../i18n/ItemInspectorContext';
 import { getLocalizedCompanionData } from '../i18n/warframeDataEn';
 import { WarframeModCard } from './WarframeModCard';
-import { Bot, Cpu, Radio, ShieldCheck, Wrench, CheckCircle2, WrenchIcon } from 'lucide-react';
+import { Bot, Cpu, Radio, ShieldCheck, Wrench, CheckCircle2, Info } from 'lucide-react';
 
 export const CompanionModGrid: React.FC = () => {
-  const { lang, t } = useLanguage();
+  const { lang, t, tr } = useLanguage();
+  const { openItemInspector } = useItemInspector();
   const { parts, videoMods, optionalUpgrades } = getLocalizedCompanionData(lang);
   return (
     <div className="bg-[#070b12] border border-[#1e293b] rounded-xl p-4 md:p-6 shadow-2xl relative overflow-visible">
@@ -17,20 +19,29 @@ export const CompanionModGrid: React.FC = () => {
 
       {/* Top Header: Companion Identity & Assembly Specs (Matches image_ecb5fcc6.png: A.O.M. [30], 6/30 Capacity, 0 Forma) */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between pb-4 mb-5 border-b border-white/10 gap-4">
-        <div className="flex items-center space-x-3.5">
-          <div className="w-12 h-12 md:w-14 md:h-14 rounded-lg bg-gradient-to-br from-[#12211c] to-[#08120d] border-2 border-[#10b981] flex items-center justify-center overflow-hidden p-1 shadow-lg shrink-0">
+        <button
+          type="button"
+          onClick={() => openItemInspector({ kind: 'equipment', id: 'moa-oloro' })}
+          className="flex items-center space-x-3.5 text-left group cursor-pointer focus:outline-none"
+          title={tr('grid.clickForDetails')}
+        >
+          <div className="w-12 h-12 md:w-14 md:h-14 rounded-lg bg-gradient-to-br from-[#12211c] to-[#08120d] border-2 border-[#10b981] group-hover:border-[#34d399] flex items-center justify-center overflow-hidden p-1 shadow-lg shrink-0 transition-colors">
             <img
               src={`${CDN_BASE}/HackerPrecept.jpg`}
               alt="MOA Oloro"
-              className="w-full h-full object-contain filter drop-shadow-[0_2px_8px_rgba(16,185,129,0.6)]"
+              className="w-full h-full object-contain filter drop-shadow-[0_2px_8px_rgba(16,185,129,0.6)] group-hover:scale-105 transition-transform"
               referrerPolicy="no-referrer"
             />
           </div>
 
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h3 className="font-chakra text-xl md:text-2xl font-bold tracking-wider text-white uppercase flex items-center">
-                UPGRADES / A.O.M. [30] (MOA OLORO)
+              <h3 className="font-chakra text-xl md:text-2xl font-bold tracking-wider text-white group-hover:text-[#34d399] uppercase flex items-center gap-2 transition-colors">
+                <span>UPGRADES / A.O.M. [30] (MOA OLORO)</span>
+                <span className="no-print inline-flex items-center gap-1 text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-[#34d399] border border-emerald-400/40 group-hover:bg-emerald-400/25">
+                  <Info className="w-3 h-3" />
+                  <span>{tr('mod.clickHint')}</span>
+                </span>
               </h3>
               {/* 0 Forma Badge */}
               <div
@@ -51,24 +62,24 @@ export const CompanionModGrid: React.FC = () => {
             </div>
 
             <p className="text-xs text-slate-400 mt-1 flex flex-wrap items-center gap-2">
-              <span>{t('Venditore: Legs a Fortuna (Solaris United)', 'Vendor: Legs in Fortuna (Solaris United)')}</span>
+              <span>{tr('companion.vendorLegs')}</span>
               <span>•</span>
               <span className="text-[#34d399] font-semibold flex items-center">
-                <CheckCircle2 className="w-3.5 h-3.5 mr-1" /> {t('Precetto Security Override (Testa Oloro)', 'Security Override Precept (Oloro Head)')}
+                <CheckCircle2 className="w-3.5 h-3.5 mr-1" /> {tr('companion.preceptHead')}
               </span>
               <span>•</span>
               <span className="text-[#00e5ff] font-semibold">
-                {t('Solo 4 Mod nel Video', 'Only 4 Mods in Video')}
+                {tr('companion.only4Mods')}
               </span>
             </p>
           </div>
-        </div>
+        </button>
 
         {/* Capacity Bar: Exactly 6/30 matching image_ecb5fcc6.png */}
         <div className="flex flex-col justify-end bg-[#0a0f18] border border-emerald-500/20 rounded-lg p-3 min-w-[260px]">
           <div className="flex justify-between items-center text-xs font-bold mb-1">
-            <span className="text-slate-400 uppercase tracking-wider font-mono">{t('CAPACITÀ', 'CAPACITY')}</span>
-            <span className="text-[#00ff88] font-mono text-sm">6 / 30 ({t('6 Residua', '6 Remaining')})</span>
+            <span className="text-slate-400 uppercase tracking-wider font-mono">{tr('grid.capacity')}</span>
+            <span className="text-[#00ff88] font-mono text-sm">6 / 30 (6 {tr('grid.remaining')})</span>
           </div>
           <div className="w-full bg-slate-900 h-2 rounded-full overflow-hidden border border-white/10">
             <div
@@ -81,11 +92,11 @@ export const CompanionModGrid: React.FC = () => {
             <span className="text-[#34d399] flex items-center gap-1">
               <img
                 src={CDN_ITEM_ICONS.orokinReactor}
-                alt={t('Reattore Orokin', 'Orokin Reactor')}
+                alt={tr('grid.orokinReactor')}
                 className="w-3.5 h-3.5 object-contain opacity-80 shrink-0"
                 referrerPolicy="no-referrer"
               />
-              {t('Nessun Reattore Obbligatorio', 'No Reactor Required')}
+              {tr('companion.noReactorReq')}
             </span>
           </div>
         </div>
@@ -97,25 +108,25 @@ export const CompanionModGrid: React.FC = () => {
         <div className="xl:col-span-3 bg-[#0a0f18] border border-white/10 rounded-xl p-4 flex flex-col justify-between shadow-inner">
           <div>
             <h4 className="font-chakra text-xs uppercase tracking-widest text-[#34d399] font-bold pb-2 mb-3 border-b border-white/10 flex items-center">
-              <Cpu className="w-4 h-4 mr-1.5 text-[#10b981]" /> {t('Guida Assemblaggio (Legs)', 'Assembly Guide (Legs)')}
+              <Cpu className="w-4 h-4 mr-1.5 text-[#10b981]" /> {tr('companion.assemblyGuide')}
             </h4>
 
             {/* Assembly Components from Legs */}
             <div className="space-y-2 text-xs font-mono">
               <div className="p-2 rounded bg-black/60 border border-white/5 space-y-1">
-                <span className="text-[10px] uppercase text-[#34d399] font-bold block">{t('1. Modello Testa (Obbligatorio):', '1. Model Head (Required):')}</span>
+                <span className="text-[10px] uppercase text-[#34d399] font-bold block">{tr('companion.modelHeadLabel')}</span>
                 <p className="text-white font-bold">{parts.modelHead}</p>
                 <p className="text-[11px] text-slate-400 leading-tight">{t("Fornisce Security Override per l'hacking automatico.", 'Unlocks Security Override for automatic console hacking.')}</p>
               </div>
 
               <div className="p-2 rounded bg-black/60 border border-white/5 space-y-1">
-                <span className="text-[10px] uppercase text-slate-400 font-bold block">{t('2. Nucleo (Consigliato):', '2. Core (Recommended):')}</span>
+                <span className="text-[10px] uppercase text-slate-400 font-bold block">{tr('companion.coreLabel')}</span>
                 <p className="text-white font-bold">{parts.core}</p>
                 <p className="text-[11px] text-slate-400 leading-tight">{t('Elevata riserva scudi per resistere a colpi isolati.', 'High shield pool to tank stray hits.')}</p>
               </div>
 
               <div className="p-2 rounded bg-black/60 border border-white/5 space-y-1">
-                <span className="text-[10px] uppercase text-slate-400 font-bold block">{t('3. Giroscopio & Staffe:', '3. Gyro & Brackets:')}</span>
+                <span className="text-[10px] uppercase text-slate-400 font-bold block">{tr('companion.gyroLabel')}</span>
                 <p className="text-white font-bold">{parts.gyro} + {parts.bracket}</p>
                 <p className="text-[11px] text-slate-400 leading-tight">{t('Forniscono polarità Vazarin (D) e Penjaga (Y).', 'Provides Vazarin (D) and Penjaga (Y) polarities.')}</p>
               </div>
@@ -124,7 +135,7 @@ export const CompanionModGrid: React.FC = () => {
 
           <div className="mt-4 p-2.5 bg-black/60 border border-[#10b981]/30 rounded-lg text-[11px] leading-relaxed">
             <div className="flex items-center justify-between mb-1.5">
-              <span className="text-[#34d399] font-bold">{t('Come Funziona nel Farm:', 'How It Works in Farm:')}</span>
+              <span className="text-[#34d399] font-bold">{tr('companion.howItWorksFarm')}</span>
               <span className="px-1.5 py-0.5 rounded bg-fuchsia-950/80 border border-fuchsia-400/60 text-fuchsia-300 font-mono text-[9px] font-bold shadow-[0_0_8px_rgba(217,70,239,0.3)]">
                 HELMINTH SLOT 2
               </span>
@@ -142,8 +153,8 @@ export const CompanionModGrid: React.FC = () => {
         <div className="xl:col-span-9 flex flex-col justify-between space-y-4 overflow-visible">
           <div className="overflow-visible">
             <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-300 mb-3 px-1">
-              <span>{t('LE 4 MOD ORIGINALI DEL COMPAGNO NEL VIDEO (0 FORMA)', 'THE 4 CORE VIDEO COMPANION MODS (0 FORMA)')}</span>
-              <span className="text-[11px] text-emerald-400 font-mono">{t('Tutte le informazioni a schermo intero', 'Full card metrics displayed')}</span>
+              <span>{tr('companion.core4Mods')}</span>
+              <span className="text-[11px] text-emerald-400 font-mono">{tr('companion.fullMetrics')}</span>
             </div>
 
             {/* 4 Cards in full vertical view matching image_d1296712.png */}
@@ -170,17 +181,17 @@ export const CompanionModGrid: React.FC = () => {
           <div className="flex items-center space-x-2">
             <Radio className="w-5 h-5 text-emerald-400" />
             <h4 className="font-chakra text-base md:text-lg font-bold text-white uppercase tracking-wider">
-              {t('Potenziamenti Opzionali Compagno (Radar & Utilità)', 'Optional Companion Upgrades (Radar & Utility)')}
+              {tr('companion.optionalUpgrades')}
             </h4>
           </div>
           <span className="text-xs text-slate-300 font-mono bg-black/60 border border-white/10 px-2.5 py-0.5 rounded-full self-start sm:self-auto flex items-center gap-1.5">
             <img
               src={CDN_ITEM_ICONS.orokinReactor}
-              alt={t('Reattore Orokin', 'Orokin Reactor')}
+              alt={tr('grid.orokinReactor')}
               className="w-3.5 h-3.5 object-contain shrink-0"
               referrerPolicy="no-referrer"
             />
-            {t('Consigliato per chi installa un Reattore Orokin', 'Recommended if installing an Orokin Reactor')}
+            {tr('companion.recommendedReactor')}
           </span>
         </div>
 

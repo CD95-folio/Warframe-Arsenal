@@ -5,14 +5,22 @@ import {
   detectInitialLanguage,
   parseLangFromHash,
 } from './langUtils';
+import {
+  TRANSLATIONS,
+  TRANSLATIONS_IT,
+  TranslationKey,
+  translate,
+} from './translations';
 
-export type { AppLang };
+export type { AppLang, TranslationKey };
 
 interface LanguageContextValue {
   lang: AppLang;
   setLang: (lang: AppLang) => void;
   toggleLang: () => void;
   t: (it: string, en: string) => string;
+  tr: (key: TranslationKey) => string;
+  dict: Record<TranslationKey, string>;
 }
 
 const LanguageContext = createContext<LanguageContextValue>({
@@ -20,6 +28,8 @@ const LanguageContext = createContext<LanguageContextValue>({
   setLang: () => {},
   toggleLang: () => {},
   t: (it) => it,
+  tr: (key) => TRANSLATIONS_IT[key],
+  dict: TRANSLATIONS_IT,
 });
 
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({
@@ -70,9 +80,11 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({
   }, [lang]);
 
   const t = (it: string, en: string) => (lang === 'en' ? en : it);
+  const dict = TRANSLATIONS[lang];
+  const tr = (key: TranslationKey) => translate(key, lang);
 
   return (
-    <LanguageContext.Provider value={{ lang, setLang, toggleLang, t }}>
+    <LanguageContext.Provider value={{ lang, setLang, toggleLang, t, tr, dict }}>
       {children}
     </LanguageContext.Provider>
   );

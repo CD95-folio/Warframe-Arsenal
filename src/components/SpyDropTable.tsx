@@ -1,19 +1,17 @@
 import React, { useState } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
+import { useItemInspector } from '../i18n/ItemInspectorContext';
 import { getLocalizedSpyNodes } from '../i18n/warframeDataEn';
 import { calculateRunsForDropConfidence, comparePavlovStrategies } from '../utils/calculator';
 import {
   Coins,
   TrendingUp,
   Calculator,
-  ShieldCheck,
   AlertTriangle,
   RotateCcw,
-  CheckCircle2,
   Flame,
   Clock,
-  Layers,
-  ArrowRight,
+  Info,
 } from 'lucide-react';
 
 interface SpyDropTableProps {
@@ -21,7 +19,8 @@ interface SpyDropTableProps {
 }
 
 export const SpyDropTable: React.FC<SpyDropTableProps> = ({ isLightTheme }) => {
-  const { lang, t } = useLanguage();
+  const { lang, t, tr } = useLanguage();
+  const { openItemInspector } = useItemInspector();
   const [selectedNodeId, setSelectedNodeId] = useState<string>('lua-pavlov');
   const [calcConfidence, setCalcConfidence] = useState<number>(0.9);
 
@@ -41,14 +40,14 @@ export const SpyDropTable: React.FC<SpyDropTableProps> = ({ isLightTheme }) => {
             }`}
           >
             <Coins className={`w-3.5 h-3.5 ${isLightTheme ? 'text-emerald-800' : 'text-[#00ff88]'}`} />{' '}
-            {t('Warframe.market Mediani 30 Giorni (Novembre 2026)', 'Warframe.market 30-Day Medians (November 2026)')}
+            {tr('spy.kicker')}
           </span>
           <h2
             className={`font-chakra text-2xl md:text-3xl font-bold uppercase tracking-wider ${
               isLightTheme ? 'text-slate-900' : 'text-white'
             }`}
           >
-            {t('MIGLIORI SPY QUEST PER VALORE DROP & ROTAZIONE', 'BEST SPY NODES BY DROP VALUE & ROTATION')}
+            {tr('spy.title')}
           </h2>
         </div>
         <div
@@ -59,7 +58,7 @@ export const SpyDropTable: React.FC<SpyDropTableProps> = ({ isLightTheme }) => {
           }`}
         >
           <Clock className="w-3.5 h-3.5" />
-          <span>{t('Fino a 220+ Platino / Ora Reali Verificati', 'Up to 220+ Verified Platinum / Hour')}</span>
+          <span>{tr('spy.verifiedPlatHr')}</span>
         </div>
       </div>
 
@@ -90,7 +89,7 @@ export const SpyDropTable: React.FC<SpyDropTableProps> = ({ isLightTheme }) => {
                   isLightTheme ? 'bg-sky-800 text-white' : 'bg-[#00e5ff] text-black'
                 }`}
               >
-                {t('GUIDA OPERATIVA FONDAMENTALE', 'FUNDAMENTAL OPERATIONAL GUIDE')}
+                {tr('spy.opGuideBadge')}
               </span>
               <span className={`text-xs font-mono font-bold ${isLightTheme ? 'text-emerald-800' : 'text-[#00ff88]'}`}>
                 SPEEDRUN RESET METRIC
@@ -101,7 +100,7 @@ export const SpyDropTable: React.FC<SpyDropTableProps> = ({ isLightTheme }) => {
                 isLightTheme ? 'text-slate-900' : 'text-white'
               }`}
             >
-              {t('Che Cosa Significa "Resettare" e Come si Esegue (Senza Perdere Drop)', 'What "Resetting" Means & How to Run It (Zero Lost Drops)')}
+              {tr('spy.resetTitle')}
             </h3>
           </div>
         </div>
@@ -117,7 +116,7 @@ export const SpyDropTable: React.FC<SpyDropTableProps> = ({ isLightTheme }) => {
           <AlertTriangle className={`w-4 h-4 shrink-0 mt-0.5 ${isLightTheme ? 'text-rose-700' : 'text-rose-400'}`} />
           <div>
             <strong className={`uppercase font-chakra tracking-wide ${isLightTheme ? 'text-rose-900' : 'text-white'}`}>
-              {t('ATTENZIONE - ERRORE DA NON FARE:', 'WARNING - DO NOT MAKE THIS MISTAKE:')}
+              {tr('spy.warningLabel')}
             </strong>{' '}
             {t(
               '"Resettare" NON SIGNIFICA ASSOLUTAMENTE aprire il menu di pausa con ESC e cliccare "Abbandona Missione" (Abort Mission)! Se abbandoni manualmente la missione, il gioco ',
@@ -261,7 +260,7 @@ export const SpyDropTable: React.FC<SpyDropTableProps> = ({ isLightTheme }) => {
                 isLightTheme ? 'text-slate-900' : 'text-white'
               }`}
             >
-              {t('Certificazione Valori di Mercato: Mediani Reali vs Prezzi Fittizi', 'Market Value Certification: Real 30d Medians vs Fake Listings')}
+              {tr('spy.marketCertTitle')}
             </h3>
             <p className={`text-xs mt-0.5 font-sans ${isLightTheme ? 'text-slate-700' : 'text-slate-400'}`}>
               {t(
@@ -387,7 +386,7 @@ export const SpyDropTable: React.FC<SpyDropTableProps> = ({ isLightTheme }) => {
                     : 'bg-[#00e5ff]/20 text-[#00e5ff] border-[#00e5ff]/30'
                 }`}
               >
-                {t('Fazione:', 'Faction:')} {selectedNode.faction}
+                {tr('spy.factionLabel')} {selectedNode.faction}
               </span>
               <span
                 className={`px-2 py-0.5 rounded text-xs font-bold border ${
@@ -396,15 +395,15 @@ export const SpyDropTable: React.FC<SpyDropTableProps> = ({ isLightTheme }) => {
                     : 'bg-amber-500/20 text-amber-300 border-amber-500/30'
                 }`}
               >
-                {t('Livello:', 'Level:')} {selectedNode.levelRange}
+                {tr('spy.levelLabel')} {selectedNode.levelRange}
               </span>
             </div>
             <p className={`text-xs mt-1 font-mono ${isLightTheme ? 'text-slate-700' : 'text-slate-400'}`}>
-              {t('Tempo medio di run:', 'Avg clear time:')}{' '}
+              {tr('spy.avgTime')}{' '}
               <strong className={isLightTheme ? 'text-slate-900' : 'text-white'}>{selectedNode.avgClearTimeSec} sec</strong> •{' '}
-              {t('Resa oraria stimata:', 'Est. hourly yield:')}{' '}
+              {tr('spy.estYield')}{' '}
               <strong className={isLightTheme ? 'text-emerald-800' : 'text-[#00ff88]'}>
-                ~{selectedNode.platPerHour} {t('Platino / Ora', 'Platinum / Hour')}
+                ~{selectedNode.platPerHour} {tr('spy.platPerHour')}
               </strong>
             </p>
           </div>
@@ -421,7 +420,7 @@ export const SpyDropTable: React.FC<SpyDropTableProps> = ({ isLightTheme }) => {
                 isLightTheme ? 'text-amber-900' : 'text-[#c5a059]'
               }`}
             >
-              <Flame className={`w-3.5 h-3.5 mr-1 ${isLightTheme ? 'text-amber-700' : 'text-amber-400'}`} /> {t('Analisi Specifica del Nodo:', 'Node Strategy Analysis:')}
+              <Flame className={`w-3.5 h-3.5 mr-1 ${isLightTheme ? 'text-amber-700' : 'text-amber-400'}`} /> {tr('spy.nodeAnalysis')}
             </span>
             <p className={`text-xs leading-relaxed font-sans ${isLightTheme ? 'text-slate-800' : 'text-slate-300'}`}>
               {selectedNode.whyThisRotation}
@@ -458,10 +457,10 @@ export const SpyDropTable: React.FC<SpyDropTableProps> = ({ isLightTheme }) => {
                 >
                   <div className="flex items-center space-x-2">
                     <span className={`text-xs font-chakra font-bold px-2 py-0.5 rounded border ${rotColor}`}>
-                      {t('ROTAZIONE', 'ROTATION')} {pool.rotation}
+                      {tr('spy.rotation')} {pool.rotation}
                     </span>
                     <span className={`text-xs ${isLightTheme ? 'text-slate-700' : 'text-slate-300'}`}>
-                      {t('Condizione di Sblocco:', 'Unlock Condition:')}{' '}
+                      {tr('spy.unlockCond')}{' '}
                       <strong className={isLightTheme ? 'text-slate-900' : 'text-white'}>
                         {pool.triggerCondition}
                       </strong>
@@ -481,12 +480,12 @@ export const SpyDropTable: React.FC<SpyDropTableProps> = ({ isLightTheme }) => {
                           isLightTheme ? 'border-slate-300 text-slate-700' : 'border-white/10 text-slate-400'
                         }`}
                       >
-                        <th className="pb-2">{t('Drop / Oggetto Ricercato', 'Reward / Target Drop')}</th>
-                        <th className="pb-2">{t('Rarità DE', 'DE Rarity')}</th>
-                        <th className="pb-2">{t('Probabilità Drop (%)', 'Drop Chance (%)')}</th>
-                        <th className="pb-2">{t('Mediana 30gg (PL)', '30d Median (PL)')}</th>
-                        <th className="pb-2">{t('Range Vendita Rapida', 'Quick Sell Range')}</th>
-                        <th className="pb-2">{t('Liquidità / Volume', 'Liquidity / Volume')}</th>
+                        <th className="pb-2">{tr('spy.colReward')}</th>
+                        <th className="pb-2">{tr('spy.colRarity')}</th>
+                        <th className="pb-2">{tr('spy.colChance')}</th>
+                        <th className="pb-2">{tr('spy.colMedian')}</th>
+                        <th className="pb-2">{tr('spy.colRange')}</th>
+                        <th className="pb-2">{tr('spy.colLiquidity')}</th>
                         <th className="pb-2">{t(`Run al ${Math.round(calcConfidence * 100)}% Confidenza`, `Runs @ ${Math.round(calcConfidence * 100)}% Confidence`)}</th>
                       </tr>
                     </thead>
@@ -502,20 +501,53 @@ export const SpyDropTable: React.FC<SpyDropTableProps> = ({ isLightTheme }) => {
                               isLightTheme ? 'hover:bg-slate-100/80' : 'hover:bg-white/[0.03]'
                             }`}
                           >
-                            <td className={`py-2.5 font-bold flex items-center ${isLightTheme ? 'text-slate-900' : 'text-white'}`}>
-                              <span className={`w-1.5 h-1.5 rounded-full mr-2 ${isLightTheme ? 'bg-sky-700' : 'bg-cyan-400'}`} />
-                              <span>{reward.item}</span>
-                              {isHigh && (
+                            <td className="py-2.5 font-bold">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  openItemInspector({
+                                    kind: 'drop',
+                                    itemName: reward.item,
+                                    rarity: reward.rarity,
+                                    chance: reward.chance,
+                                    medianPlat: reward.medianPlat,
+                                    platRange: reward.platRange,
+                                    nodeContext: `${selectedNode.nodeName} (${selectedNode.planet}) - Rot. ${pool.rotation}`,
+                                    notes: pool.strategyNote,
+                                  })
+                                }
+                                title={tr('grid.clickForDetails')}
+                                className={`group inline-flex items-center text-left cursor-pointer transition-colors ${
+                                  isLightTheme
+                                    ? 'text-slate-900 hover:text-sky-800'
+                                    : 'text-white hover:text-[#00e5ff]'
+                                }`}
+                              >
                                 <span
-                                  className={`ml-2 text-[9px] px-1 py-0.2 rounded border font-mono ${
-                                    isLightTheme
-                                      ? 'bg-amber-100 text-amber-900 border-amber-400 font-bold'
-                                      : 'bg-amber-400/20 text-amber-300 border-amber-400/40'
+                                  className={`w-1.5 h-1.5 rounded-full mr-2 shrink-0 ${
+                                    isLightTheme ? 'bg-sky-700' : 'bg-cyan-400'
                                   }`}
-                                >
-                                  HOT
+                                />
+                                <span className="underline decoration-dotted underline-offset-4 decoration-current/40 group-hover:decoration-current">
+                                  {reward.item}
                                 </span>
-                              )}
+                                <Info
+                                  className={`no-print w-3.5 h-3.5 ml-1.5 opacity-60 group-hover:opacity-100 shrink-0 ${
+                                    isLightTheme ? 'text-sky-700' : 'text-[#00e5ff]'
+                                  }`}
+                                />
+                                {isHigh && (
+                                  <span
+                                    className={`ml-2 text-[9px] px-1 py-0.2 rounded border font-mono ${
+                                      isLightTheme
+                                        ? 'bg-amber-100 text-amber-900 border-amber-400 font-bold'
+                                        : 'bg-amber-400/20 text-amber-300 border-amber-400/40'
+                                    }`}
+                                  >
+                                    HOT
+                                  </span>
+                                )}
+                              </button>
                             </td>
                             <td className="py-2.5">
                               <span
@@ -542,7 +574,7 @@ export const SpyDropTable: React.FC<SpyDropTableProps> = ({ isLightTheme }) => {
                             <td className="py-2.5 font-mono">
                               {reward.medianPlat > 0 ? (
                                 <span className={`font-bold ${isLightTheme ? 'text-emerald-800' : 'text-[#00ff88]'}`}>
-                                  {reward.medianPlat} {t('Platino', 'Platinum')}
+                                  {reward.medianPlat} {tr('spy.platinumWord')}
                                 </span>
                               ) : (
                                 <span className={isLightTheme ? 'text-slate-600' : 'text-slate-500'}>{t('N/D (Endo)', 'N/A (Endo)')}</span>
@@ -555,7 +587,7 @@ export const SpyDropTable: React.FC<SpyDropTableProps> = ({ isLightTheme }) => {
                               {reward.dailyVolume}
                             </td>
                             <td className={`py-2.5 font-mono font-bold ${isLightTheme ? 'text-sky-800' : 'text-cyan-300'}`}>
-                              {reward.chance > 0 ? `~${runsNeeded} ${t('run', 'runs')}` : '-'}
+                              {reward.chance > 0 ? `~${runsNeeded} ${tr('spy.runsWord')}` : '-'}
                             </td>
                           </tr>
                         );
@@ -577,10 +609,10 @@ export const SpyDropTable: React.FC<SpyDropTableProps> = ({ isLightTheme }) => {
           <div className="flex items-center space-x-2">
             <Calculator className={`w-4 h-4 ${isLightTheme ? 'text-sky-800' : 'text-cyan-400'}`} />
             <span className={`font-bold font-chakra uppercase ${isLightTheme ? 'text-slate-900' : 'text-white'}`}>
-              {t('Simulatore Probabilistico Run per Drop Garantito:', 'Drop Confidence Run Calculator:')}
+              {tr('spy.confidenceCalc')}
             </span>
             <span className={isLightTheme ? 'text-slate-700' : 'text-slate-400'}>
-              {t('Seleziona la soglia statistica', 'Select statistical confidence')}
+              {tr('spy.confidencePrompt')}
             </span>
           </div>
 

@@ -6,6 +6,7 @@ import { PrintModCard } from './PrintModCard';
 import { getPolarityName, getPolaritySymbol } from './WarframeModCard';
 import { useLanguage } from '../i18n/LanguageContext';
 import { appendLangToUrl } from '../i18n/langUtils';
+import { formatVideoDisplayUrl } from '../utils/videoUtils';
 
 interface BuildPrintDossierProps {
   build: BuildSummary;
@@ -70,8 +71,18 @@ export const BuildPrintDossier: React.FC<BuildPrintDossierProps> = ({
           >
             WARFRAME ARSENAL • {build.name} — {build.subTitle}
           </div>
-          <div className={`text-[8.5px] font-mono mt-0.5 ${mutedText}`}>
-            {sectionLabel} • {t('Categoria:', 'Category:')} {categoryLabel} ({build.videoAuthor || t('Comunità', 'Community')})
+          <div className={`text-[8.5px] font-mono mt-0.5 flex items-center gap-1.5 flex-wrap ${mutedText}`}>
+            <span>
+              {sectionLabel} • {t('Categoria:', 'Category:')} {categoryLabel} ({build.videoAuthor || t('Comunità', 'Community')})
+            </span>
+            {build.videoUrl && (
+              <>
+                <span>•</span>
+                <a href={build.videoUrl} className="font-bold text-red-500 no-underline">
+                  ▶ {formatVideoDisplayUrl(build.videoUrl)}
+                </a>
+              </>
+            )}
           </div>
         </div>
       </div>

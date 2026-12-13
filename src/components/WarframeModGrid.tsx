@@ -5,6 +5,7 @@ import {
   CDN_ITEM_ICONS,
 } from '../data/warframeData';
 import { useLanguage } from '../i18n/LanguageContext';
+import { useItemInspector } from '../i18n/ItemInspectorContext';
 import {
   getLocalizedTitaniaConfigs,
   getLocalizedBudgetMods,
@@ -13,7 +14,8 @@ import { WarframeModCard } from './WarframeModCard';
 import { Sparkles, Info, Shield, Zap, Heart, Gauge, Flame, Coins, Check } from 'lucide-react';
 
 export const WarframeModGrid: React.FC = () => {
-  const { lang, t } = useLanguage();
+  const { lang, t, tr } = useLanguage();
+  const { openItemInspector } = useItemInspector();
   const [selectedConfigId, setSelectedConfigId] = useState<string>('meet-the-spy');
   const configs = getLocalizedTitaniaConfigs(lang);
   const budgetMods = getLocalizedBudgetMods(lang);
@@ -30,62 +32,73 @@ export const WarframeModGrid: React.FC = () => {
       <div className="flex flex-col lg:flex-row lg:items-center justify-between pb-4 mb-5 border-b border-white/10 gap-4">
         {/* Title & Forma Badge (Matches image_5717c670.png: 1 FORMA ONLY!) */}
         <div className="flex items-center space-x-3.5">
-          <div className="w-12 h-12 md:w-14 md:h-14 rounded-lg bg-gradient-to-br from-[#1a2333] to-[#090d16] border-2 border-[#c5a059] flex items-center justify-center overflow-hidden p-1 shadow-lg shrink-0">
-            <img
-              src={`${CDN_BASE}/TitaniaPrime.png`}
-              alt="Titania Prime"
-              className="w-full h-full object-contain filter drop-shadow-[0_2px_8px_rgba(0,229,255,0.5)]"
-              referrerPolicy="no-referrer"
-            />
-          </div>
-
-          <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <h2 className="font-chakra text-xl md:text-2xl font-bold tracking-wider text-white uppercase flex items-center">
-                UPGRADES / TITANIA PRIME [30]
-              </h2>
-              {/* Exactly 1 Forma as proven in video screenshot image_5717c670.png */}
-              <div
-                className="flex items-center space-x-1.5 px-2.5 py-0.5 rounded bg-black/80 border border-[#c5a059]/60 text-[#ffd54f] text-xs font-mono font-bold shadow-sm"
-                title={t('1 Forma applicato (Capacità 2/74)', '1 Forma applied (Capacity 2/74)')}
-              >
-                <img
-                  src={CDN_ITEM_ICONS.forma}
-                  alt="Forma"
-                  className="w-4 h-4 object-contain shrink-0"
-                  referrerPolicy="no-referrer"
-                />
-                <span>1</span>
-                <span className="text-[10px] text-slate-300 ml-0.5 uppercase">1 FORMA</span>
-              </div>
+          <button
+            type="button"
+            onClick={() => openItemInspector({ kind: 'equipment', id: 'titania-prime' })}
+            className="flex items-center space-x-3.5 text-left group cursor-pointer focus:outline-none"
+            title={tr('grid.clickForDetails')}
+          >
+            <div className="w-12 h-12 md:w-14 md:h-14 rounded-lg bg-gradient-to-br from-[#1a2333] to-[#090d16] border-2 border-[#c5a059] group-hover:border-[#ffd54f] flex items-center justify-center overflow-hidden p-1 shadow-lg shrink-0 transition-colors">
+              <img
+                src={`${CDN_BASE}/TitaniaPrime.png`}
+                alt="Titania Prime"
+                className="w-full h-full object-contain filter drop-shadow-[0_2px_8px_rgba(0,229,255,0.5)] group-hover:scale-105 transition-transform"
+                referrerPolicy="no-referrer"
+              />
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5 text-xs text-slate-400 mt-2">
-              <span className="text-[#00e5ff] font-semibold flex items-center px-2 py-0.5 rounded bg-[#00e5ff]/10 border border-[#00e5ff]/30">
-                <img
-                  src={CDN_ITEM_ICONS.orokinReactor}
-                  alt={t('Reattore Orokin', 'Orokin Reactor')}
-                  className="w-4 h-4 object-contain mr-1.5 shrink-0"
-                  referrerPolicy="no-referrer"
-                />
-                {t('Reattore Orokin Installato (Capacità x2: 74)', 'Orokin Reactor Installed (2x Capacity: 74)')}
-              </span>
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="font-chakra text-xl md:text-2xl font-bold tracking-wider text-white group-hover:text-[#ffd54f] uppercase flex items-center gap-2 transition-colors">
+                  <span>UPGRADES / TITANIA PRIME [30]</span>
+                  <span className="no-print inline-flex items-center gap-1 text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-cyan-500/15 text-[#00e5ff] border border-cyan-400/40 group-hover:bg-cyan-400/25">
+                    <Info className="w-3 h-3" />
+                    <span>{tr('mod.clickHint')}</span>
+                  </span>
+                </h2>
+                {/* Exactly 1 Forma as proven in video screenshot image_5717c670.png */}
+                <div
+                  className="flex items-center space-x-1.5 px-2.5 py-0.5 rounded bg-black/80 border border-[#c5a059]/60 text-[#ffd54f] text-xs font-mono font-bold shadow-sm"
+                  title={t('1 Forma applicato (Capacità 2/74)', '1 Forma applied (Capacity 2/74)')}
+                >
+                  <img
+                    src={CDN_ITEM_ICONS.forma}
+                    alt="Forma"
+                    className="w-4 h-4 object-contain shrink-0"
+                    referrerPolicy="no-referrer"
+                  />
+                  <span>1</span>
+                  <span className="text-[10px] text-slate-300 ml-0.5 uppercase">1 FORMA</span>
+                </div>
+              </div>
 
-              {/* High-visibility Helminth Infused Skill Highlight */}
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-gradient-to-r from-purple-950 via-fuchsia-950/90 to-purple-900 border-2 border-fuchsia-400 text-fuchsia-100 shadow-[0_0_18px_rgba(217,70,239,0.55)]">
-                <span className="relative flex h-2.5 w-2.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-fuchsia-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-fuchsia-400 shadow-[0_0_8px_#e879f9]"></span>
+              <div className="flex flex-wrap items-center gap-2.5 text-xs text-slate-400 mt-2">
+                <span className="text-[#00e5ff] font-semibold flex items-center px-2 py-0.5 rounded bg-[#00e5ff]/10 border border-[#00e5ff]/30">
+                  <img
+                    src={CDN_ITEM_ICONS.orokinReactor}
+                    alt={tr('grid.orokinReactor')}
+                    className="w-4 h-4 object-contain mr-1.5 shrink-0"
+                    referrerPolicy="no-referrer"
+                  />
+                  {tr('grid.reactorInstalledCap')}
                 </span>
-                <span className="font-chakra font-black tracking-widest text-[#f5d0fe] text-xs uppercase drop-shadow-[0_0_10px_rgba(245,208,254,0.9)]">
-                  {t('HELMINTH INFUSA:', 'HELMINTH SUBSUMED:')}
-                </span>
-                <span className="text-white font-mono font-bold text-xs">
-                  Slot 2 (Tribute ➔ Master's Summons)
-                </span>
+
+                {/* High-visibility Helminth Infused Skill Highlight */}
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-gradient-to-r from-purple-950 via-fuchsia-950/90 to-purple-900 border-2 border-fuchsia-400 text-fuchsia-100 shadow-[0_0_18px_rgba(217,70,239,0.55)]">
+                  <span className="relative flex h-2.5 w-2.5">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-fuchsia-400 opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-fuchsia-400 shadow-[0_0_8px_#e879f9]"></span>
+                  </span>
+                  <span className="font-chakra font-black tracking-widest text-[#f5d0fe] text-xs uppercase drop-shadow-[0_0_10px_rgba(245,208,254,0.9)]">
+                    {tr('grid.helminthSubsumed')}
+                  </span>
+                  <span className="text-white font-mono font-bold text-xs">
+                    Slot 2 (Tribute ➔ Master&apos;s Summons)
+                  </span>
+                </div>
               </div>
             </div>
-          </div>
+          </button>
         </div>
 
         {/* Config Switcher Tabs ("Meet The SPY", "Amar's Teleport Hybrid") */}
@@ -122,8 +135,8 @@ export const WarframeModGrid: React.FC = () => {
             {/* Capacity Indicator: Exactly 2/74 as shown in video */}
             <div className="pb-3 mb-3 border-b border-white/10">
               <div className="flex justify-between items-center text-xs font-bold mb-1">
-                <span className="text-slate-400 uppercase tracking-wider font-mono">{t('CAPACITÀ', 'CAPACITY')}</span>
-                <span className="font-mono text-sm text-[#00ff88]">2 / 74 ({t('2 Residua', '2 Remaining')})</span>
+                <span className="text-slate-400 uppercase tracking-wider font-mono">{tr('grid.capacity')}</span>
+                <span className="font-mono text-sm text-[#00ff88]">2 / 74 (2 {tr('grid.remaining')})</span>
               </div>
               <div className="w-full bg-slate-900 h-2 rounded-full overflow-hidden border border-white/10">
                 <div
@@ -210,10 +223,10 @@ export const WarframeModGrid: React.FC = () => {
             <div className="mt-3 pt-3 border-t border-white/10">
               <div className="flex items-center justify-between text-[11px] font-mono text-slate-300 mb-2">
                 <span className="flex items-center uppercase tracking-wider font-bold text-slate-400">
-                  <span className="mr-1 text-[#ffd54f]">ⓘ</span> {t('RANK BONUSES / ABILITÀ', 'RANK BONUSES / ABILITIES')}
+                  <span className="mr-1 text-[#ffd54f]">ⓘ</span> {tr('grid.rankBonuses')}
                 </span>
                 <span className="text-[10px] text-fuchsia-300 font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-fuchsia-950/80 border border-fuchsia-500/60 shadow-[0_0_8px_rgba(217,70,239,0.3)]">
-                  {t('⚡ 1 INFUSA HELMINTH', '⚡ 1 HELMINTH SUBSUMED')}
+                  {tr('grid.oneHelminth')}
                 </span>
               </div>
 
@@ -233,7 +246,7 @@ export const WarframeModGrid: React.FC = () => {
                   </div>
                   <span className="text-[9px] text-fuchsia-200 font-mono font-bold mt-0.5">2</span>
                   <span className="text-[10px] text-white font-bold truncate w-full">M. Summons</span>
-                  <span className="text-[8px] text-fuchsia-300 uppercase font-semibold">{t('Infusa', 'Subsumed')}</span>
+                  <span className="text-[8px] text-fuchsia-300 uppercase font-semibold">{tr('grid.subsumedShort')}</span>
                 </div>
 
                 {/* Ability 3 */}
@@ -274,7 +287,7 @@ export const WarframeModGrid: React.FC = () => {
           {/* Rationale Callout Box */}
           <div className="mt-4 p-2.5 bg-black/60 border border-[#c5a059]/30 rounded-lg text-[11px] leading-relaxed">
             <span className="text-[#ffd54f] font-bold block mb-1 flex items-center">
-              <Info className="w-3 h-3 mr-1" /> {t('Perché 1 Solo Forma è Sufficiente:', 'Why Only 1 Forma Is Needed:')}
+              <Info className="w-3 h-3 mr-1" /> {tr('grid.whyOneForma')}
             </span>
             <p className="text-slate-300 font-sans">
               {t(
@@ -290,8 +303,8 @@ export const WarframeModGrid: React.FC = () => {
           {/* Top Row: Aura Slot + Exilus Slot (Centered in 4-column grid so exact same card dimensions) */}
           <div className="pb-4 border-b border-white/10 overflow-visible">
             <div className="text-xs font-bold uppercase tracking-wider text-slate-300 mb-2 px-1 flex items-center justify-between">
-              <span>{t('ALLOGGIAMENTI SUPERIORI: AURA & EXILUS', 'TOP UTILITY SLOTS: AURA & EXILUS')}</span>
-              <span className="text-[11px] text-cyan-400 font-mono">{t('Stesse identiche dimensioni Arsenal Warframe', 'Exact Warframe Arsenal card dimensions')}</span>
+              <span>{tr('grid.topUtilitySlots')}</span>
+              <span className="text-[11px] text-cyan-400 font-mono">{tr('grid.exactCardDim')}</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 print-grid-4 gap-4 overflow-visible items-end">
               <div className="hidden lg:block print-block pointer-events-none" />
@@ -324,8 +337,8 @@ export const WarframeModGrid: React.FC = () => {
           {/* Main 8 Slots Grid (4 per row matching image_d1296712.png) */}
           <div className="overflow-visible">
             <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-300 mb-3 px-1">
-              <span>{t('ALLOGGIAMENTI MOD PRINCIPALI (2 FILE DA 4 CARD COMPLETE)', 'MAIN MOD SLOTS (2 ROWS OF 4 FULL CARDS)')}</span>
-              <span className="text-[11px] text-cyan-400 font-mono">{t('Tutte le statistiche visibili a schermo', 'All stats visible on screen')}</span>
+              <span>{tr('grid.mainModSlots')}</span>
+              <span className="text-[11px] text-cyan-400 font-mono">{tr('grid.allStatsVisible')}</span>
             </div>
 
             {/* 4 Cards per Row on Large screens matching user screenshot image_d1296712.png */}
@@ -343,17 +356,21 @@ export const WarframeModGrid: React.FC = () => {
 
           {/* Arcanes Section (Arcane Energize + Arcane Pistoleer) */}
           <div className="pt-4 border-t border-white/10 break-inside-avoid">
-            <div className="text-xs font-bold uppercase tracking-wider text-cyan-300 mb-3 px-1 flex items-center">
-              <span>{t('ARCANE EQUIPAGGIATI (RANGO 5)', 'EQUIPPED ARCANES (RANK 5)')}</span>
+            <div className="text-xs font-bold uppercase tracking-wider text-cyan-300 mb-3 px-1 flex items-center justify-between">
+              <span>{tr('grid.equippedArcanes')}</span>
+              <span className="no-print text-[10px] font-mono text-slate-400">{tr('grid.clickForDetails')}</span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 print-grid-2 gap-3">
               {activeConfig.arcanes.map((arcane) => (
-                <div
+                <button
                   key={arcane.id}
-                  className="flex items-center space-x-3 p-3 rounded-lg bg-gradient-to-r from-[#0d1624] via-[#09101b] to-[#040810] border border-cyan-500/30 hover:border-cyan-400 transition-colors shadow-md"
+                  type="button"
+                  onClick={() => openItemInspector({ kind: 'arcane', arcane })}
+                  aria-label={`${arcane.name} — ${tr('grid.clickForDetails')}`}
+                  className="group text-left w-full flex items-center space-x-3 p-3 rounded-lg bg-gradient-to-r from-[#0d1624] via-[#09101b] to-[#040810] border border-cyan-500/30 hover:border-cyan-400 transition-all shadow-md cursor-pointer relative"
                 >
-                  <div className="relative w-12 h-12 rounded-full border-2 border-cyan-400/80 bg-black/60 p-1 flex items-center justify-center shrink-0 shadow-[0_0_10px_rgba(0,229,255,0.3)]">
+                  <div className="relative w-12 h-12 rounded-full border-2 border-cyan-400/80 bg-black/60 p-1 flex items-center justify-center shrink-0 shadow-[0_0_10px_rgba(0,229,255,0.3)] group-hover:scale-105 transition-transform">
                     <img
                       src={arcane.imageUrl}
                       alt={arcane.name}
@@ -366,24 +383,30 @@ export const WarframeModGrid: React.FC = () => {
                   </div>
 
                   <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between">
-                      <h4 className="font-chakra font-bold text-xs uppercase text-white tracking-wider truncate">
+                    <div className="flex items-center justify-between gap-2">
+                      <h4 className="font-chakra font-bold text-xs uppercase text-white group-hover:text-[#00e5ff] tracking-wider truncate transition-colors">
                         {arcane.name}
                       </h4>
-                      <div className="flex space-x-1 shrink-0">
-                        {Array.from({ length: 5 }).map((_, i) => (
-                          <div
-                            key={i}
-                            className="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_4px_#00e5ff]"
-                          />
-                        ))}
+                      <div className="flex items-center space-x-2 shrink-0">
+                        <span className="no-print inline-flex items-center gap-1 text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-cyan-500/15 text-[#00e5ff] border border-cyan-400/40 group-hover:bg-cyan-400/25">
+                          <Info className="w-2.5 h-2.5" />
+                          <span>{tr('mod.clickHint')}</span>
+                        </span>
+                        <div className="flex space-x-1">
+                          {Array.from({ length: 5 }).map((_, i) => (
+                            <div
+                              key={i}
+                              className="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_4px_#00e5ff]"
+                            />
+                          ))}
+                        </div>
                       </div>
                     </div>
                     <p className="text-[11px] text-slate-300 leading-tight mt-0.5 font-sans line-clamp-2">
                       {arcane.description}
                     </p>
                   </div>
-                </div>
+                </button>
               ))}
             </div>
           </div>
@@ -400,11 +423,11 @@ export const WarframeModGrid: React.FC = () => {
           <div className="flex items-center space-x-2">
             <Coins className="w-5 h-5 text-[#ffd54f]" />
             <h3 className="font-chakra text-base md:text-lg font-bold text-white uppercase tracking-wider">
-              {t('Varianti Economiche & Mod Archon (Kahl) — Zero Farm Assurdo', 'Budget Variants & Archon Mods (Kahl) — Zero Burnout Farming')}
+              {tr('grid.budgetTitle')}
             </h3>
           </div>
           <span className="text-xs text-[#00ff88] font-mono bg-emerald-950/50 border border-emerald-500/40 px-2.5 py-0.5 rounded-full self-start sm:self-auto">
-            {t('Stesse Statistiche, Risparmio di oltre 250 Platini', 'Identical Stats, Saves 250+ Platinum')}
+            {tr('grid.budgetSavingsBadge')}
           </span>
         </div>
 

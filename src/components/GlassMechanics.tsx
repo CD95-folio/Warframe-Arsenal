@@ -8,7 +8,7 @@ interface GlassMechanicsProps {
 }
 
 export const GlassMechanics: React.FC<GlassMechanicsProps> = ({ isLightTheme }) => {
-  const { lang, t } = useLanguage();
+  const { lang, t, tr } = useLanguage();
   const mechanics = getLocalizedGlassMechanics(lang);
   return (
     <section id="meccanica-vetro" className="space-y-6">
@@ -20,14 +20,14 @@ export const GlassMechanics: React.FC<GlassMechanicsProps> = ({ isLightTheme }) 
               isLightTheme ? 'text-cyan-900 font-extrabold' : 'text-[#00e5ff]'
             }`}
           >
-            {t('Protocollo Esecutivo Glitchless Speedrun', 'Glitchless Speedrun Execution Protocol')}
+            {tr('glass.kicker')}
           </span>
           <h2
             className={`font-chakra text-2xl md:text-3xl font-bold uppercase tracking-wider flex items-center ${
               isLightTheme ? 'text-slate-900' : 'text-white'
             }`}
           >
-            {t('Come Funziona: La Meccanica del Vetro & Teletrasporto', 'How It Works: Glass & Teleport Mechanics')}
+            {tr('glass.title')}
           </h2>
         </div>
         <div
@@ -74,7 +74,7 @@ export const GlassMechanics: React.FC<GlassMechanicsProps> = ({ isLightTheme }) 
                         : 'bg-[#00e5ff]/15 text-[#00e5ff] border border-[#00e5ff]/30'
                     }`}
                   >
-                    {t('CASO', 'CASE')} 0{idx + 1}
+                    {tr('glass.case')} 0{idx + 1}
                   </span>
                   <span className={`text-[11px] font-mono ${isLightTheme ? 'text-slate-700 font-bold' : 'text-[#94a3b8]'}`}>
                     {rule.illustrationType === 'no-enemy' ? 'FALLBACK PATH' : 'INSTANT TELEPORT'}
@@ -96,8 +96,8 @@ export const GlassMechanics: React.FC<GlassMechanicsProps> = ({ isLightTheme }) 
                 {/* Tactical SVG Visual Diagram */}
                 <div className="my-3 p-3 bg-black/60 rounded-lg border border-white/5 relative">
                   <div className="text-[10px] font-mono uppercase text-[#64748b] mb-1 flex items-center justify-between">
-                    <span>{t('Schema Vettoriale Raycast', 'Raycast Vector Diagram')}</span>
-                    <span className="text-[#00e5ff]">{t('Visuale Isometrica', 'Isometric View')}</span>
+                    <span>{tr('glass.vectorDiagram')}</span>
+                    <span className="text-[#00e5ff]">{tr('glass.isometricView')}</span>
                   </div>
 
                   <div className="h-28 print-diagram-h w-full relative flex items-center justify-center overflow-hidden rounded bg-[#05080d] border border-white/5">
@@ -231,14 +231,14 @@ export const GlassMechanics: React.FC<GlassMechanicsProps> = ({ isLightTheme }) 
                 <div className="space-y-2 text-xs">
                   <div className={`p-2.5 rounded border ${isLightTheme ? 'bg-slate-50 border-slate-200 text-slate-800' : 'bg-black/40 border-white/5'}`}>
                     <span className={`${isLightTheme ? 'text-sky-800 font-bold' : 'text-[#38bdf8] font-bold'} block mb-0.5 flex items-center`}>
-                      <Crosshair className="w-3.5 h-3.5 mr-1" /> {t('Azione Esatta da Eseguire:', 'Exact Action to Take:')}
+                      <Crosshair className="w-3.5 h-3.5 mr-1" /> {tr('glass.exactAction')}
                     </span>
                     <p className={`leading-relaxed ${isLightTheme ? 'text-slate-700' : 'text-[#cbd5e1]'}`}>{rule.actionRequired}</p>
                   </div>
 
                   <div className={`p-2.5 rounded border ${isLightTheme ? 'bg-emerald-50/70 border-emerald-200 text-slate-800' : 'bg-black/40 border-white/5'}`}>
                     <span className={`${isLightTheme ? 'text-emerald-800 font-bold' : 'text-[#00ff88] font-bold'} block mb-0.5 flex items-center`}>
-                      <Check className="w-3.5 h-3.5 mr-1" /> {t('Risultato Ottenuto:', 'Result Obtained:')}
+                      <Check className="w-3.5 h-3.5 mr-1" /> {tr('glass.resultObtained')}
                     </span>
                     <p className={`leading-relaxed ${isLightTheme ? 'text-slate-700' : 'text-[#cbd5e1]'}`}>{rule.outcome}</p>
                   </div>
@@ -247,7 +247,7 @@ export const GlassMechanics: React.FC<GlassMechanicsProps> = ({ isLightTheme }) 
 
               {/* Why It Works (Engine Logic) */}
               <div className={`mt-4 pt-3 border-t text-[11px] ${isLightTheme ? 'border-slate-200 text-slate-600' : 'border-white/10 text-[#94a3b8]'}`}>
-                <strong className={isLightTheme ? 'text-slate-900 font-bold' : 'text-white'}>{t('Meccanica di Gioco:', 'Game Mechanic:')}</strong> {rule.whyItWorks}
+                <strong className={isLightTheme ? 'text-slate-900 font-bold' : 'text-white'}>{tr('glass.gameMechanic')}</strong> {rule.whyItWorks}
               </div>
             </div>
           );

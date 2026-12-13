@@ -18,6 +18,8 @@ import { BuildSummary } from '../utils/buildCatalog';
 import { BuildPrintDossier } from './BuildPrintDossier';
 import { useLanguage, type AppLang } from '../i18n/LanguageContext';
 import { appendLangToUrl } from '../i18n/langUtils';
+import { VideoReferenceCard } from './VideoReferenceCard';
+import { isYouTubeUrl } from '../utils/videoUtils';
 
 interface MockParsedBuild {
   id: string;
@@ -236,7 +238,7 @@ export const BuildImportPrototype: React.FC<{ onNavigateHome: () => void; isLigh
   onNavigateHome,
   isLightTheme = false,
 }) => {
-  const { lang, t } = useLanguage();
+  const { lang, t, tr } = useLanguage();
   const [inputUrl, setInputUrl] = useState('');
   const [isParsing, setIsParsing] = useState(false);
   const [parsingStep, setParsingStep] = useState(0);
@@ -343,13 +345,13 @@ export const BuildImportPrototype: React.FC<{ onNavigateHome: () => void; isLigh
                 : 'bg-black/60 border-white/15 text-slate-300 hover:text-white hover:border-[#00e5ff]'
             }`}
           >
-            <span>{t('← Torna al Catalogo Build', '← Back to Build Catalog')}</span>
+            <span>{tr('importer.backBtn')}</span>
           </button>
           <span className={`hidden sm:inline ${isLightTheme ? 'text-slate-400' : 'text-slate-600'}`}>•</span>
           <div className={`flex items-center space-x-2 text-xs font-chakra ${goldText}`}>
             <Database className={`w-4 h-4 ${cyanText}`} />
             <span className="font-bold uppercase tracking-wider">
-              {t('Piattaforma 2.0 • Prototipo Build Importer', 'Platform 2.0 • Build Importer Prototype')}
+              {tr('importer.breadcrumb')}
             </span>
           </div>
         </div>
@@ -361,7 +363,7 @@ export const BuildImportPrototype: React.FC<{ onNavigateHome: () => void; isLigh
               : 'text-cyan-400 bg-cyan-950/40 border-cyan-500/30'
           }`}
         >
-          {t('MOCKUP SIMULATORE AI & DB READY', 'AI SIMULATOR MOCKUP & DB READY')}
+          {tr('importer.mockupBadge')}
         </span>
       </div>
 
@@ -380,7 +382,7 @@ export const BuildImportPrototype: React.FC<{ onNavigateHome: () => void; isLigh
               <span>AI Build Importer &amp; Link Parser Prototype</span>
             </div>
             <h2 className={`font-chakra text-2xl md:text-3xl font-bold uppercase tracking-wider ${isLightTheme ? 'text-slate-900' : 'text-white'}`}>
-              {t('Importa e Trasforma Qualsiasi Build', 'Import & Transform Any Build')}
+              {tr('importer.title')}
             </h2>
             <p className={`text-xs md:text-sm max-w-2xl leading-relaxed font-sans ${isLightTheme ? 'text-slate-700' : 'text-slate-300'}`}>
               {lang === 'en' ? (
@@ -406,7 +408,7 @@ export const BuildImportPrototype: React.FC<{ onNavigateHome: () => void; isLigh
           >
             <Cpu className={`w-4 h-4 ${emeraldText}`} />
             <span className={isLightTheme ? 'text-slate-700' : 'text-slate-300'}>Parser Status:</span>
-            <span className={`font-bold ${emeraldText}`}>{t('ATTIVO (SIMULATO)', 'ACTIVE (SIMULATED)')}</span>
+            <span className={`font-bold ${emeraldText}`}>{tr('importer.statusActive')}</span>
           </div>
         </div>
 
@@ -422,10 +424,7 @@ export const BuildImportPrototype: React.FC<{ onNavigateHome: () => void; isLigh
                 value={inputUrl}
                 onChange={(e) => setInputUrl(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleStartParsing()}
-                placeholder={t(
-                  "Incolla link YouTube, Overframe o digita es. 'Khora Steel Path 0 Forma'...",
-                  "Paste YouTube or Overframe URL, or type e.g. 'Khora Steel Path 0 Forma'..."
-                )}
+                placeholder={tr('importer.placeholder')}
                 className={`w-full pl-10 pr-4 py-3 rounded-xl border text-xs md:text-sm focus:outline-none transition-all font-mono ${
                   isLightTheme
                     ? 'bg-slate-50 border-slate-300 text-slate-900 placeholder-slate-500 focus:border-sky-700'
@@ -450,12 +449,12 @@ export const BuildImportPrototype: React.FC<{ onNavigateHome: () => void; isLigh
               {isParsing ? (
                 <>
                   <RotateCcw className="w-4 h-4 animate-spin" />
-                  <span>{t('Elaborazione AI...', 'AI Parsing...')}</span>
+                  <span>{tr('importer.parsingBtn')}</span>
                 </>
               ) : (
                 <>
                   <Cpu className="w-4 h-4" />
-                  <span>{t('Elabora Link con AI', 'Parse Link with AI')}</span>
+                  <span>{tr('importer.parseBtn')}</span>
                 </>
               )}
             </button>
@@ -464,7 +463,7 @@ export const BuildImportPrototype: React.FC<{ onNavigateHome: () => void; isLigh
           {/* Quick Preset Buttons for Instant Testing */}
           <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
             <span className={`font-chakra text-[11px] uppercase mr-1 font-semibold ${isLightTheme ? 'text-slate-700' : 'text-slate-400'}`}>
-              {t('Oppure prova un Preset Rapido:', 'Or test a Quick Preset:')}
+              {tr('importer.quickPresetLabel')}
             </span>
             <button
               onClick={() => handleSelectPreset('khora')}
@@ -509,7 +508,7 @@ export const BuildImportPrototype: React.FC<{ onNavigateHome: () => void; isLigh
             <div className="flex items-center justify-between text-xs font-mono">
               <span className={`font-bold flex items-center space-x-2 ${cyanText}`}>
                 <span className={`w-2 h-2 rounded-full animate-ping ${isLightTheme ? 'bg-sky-700' : 'bg-[#00e5ff]'}`} />
-                <span>{t('Simulazione Pipeline di Parsing AI in Corso...', 'Running AI Parsing Pipeline Simulation...')}</span>
+                <span>{tr('importer.pipelineRunning')}</span>
               </span>
               <span className={isLightTheme ? 'text-slate-600' : 'text-slate-400'}>
                 {t(`Step ${parsingStep + 1} di ${simulationSteps.length}`, `Step ${parsingStep + 1} of ${simulationSteps.length}`)}
@@ -552,14 +551,11 @@ export const BuildImportPrototype: React.FC<{ onNavigateHome: () => void; isLigh
                   <div className={`flex flex-wrap items-center gap-2 text-xs font-chakra font-bold uppercase tracking-wider mb-1 ${emeraldText}`}>
                     <CheckCircle2 className={`w-4 h-4 ${emeraldText}`} />
                     <span>
-                      {t(
-                        'Build Parsata con Successo nel Design System Ufficiale',
-                        'Build Parsed Successfully into Official Arsenal UI'
-                      )}
+                      {tr('importer.parsedSuccess')}
                     </span>
                     <span>•</span>
                     <span className={`font-mono ${isLightTheme ? 'text-slate-600' : 'text-slate-400'}`}>
-                      {t('Sorgente:', 'Source:')} {parsedBuild.sourceType.toUpperCase()}
+                      {tr('importer.sourceLabel')} {parsedBuild.sourceType.toUpperCase()}
                     </span>
                   </div>
                   <h3 className={`font-chakra text-2xl md:text-3xl font-extrabold uppercase tracking-wider ${isLightTheme ? 'text-slate-900' : 'text-white'}`}>
@@ -579,13 +575,10 @@ export const BuildImportPrototype: React.FC<{ onNavigateHome: () => void; isLigh
                         ? 'bg-gradient-to-r from-[#b48324] to-[#8d6928] text-white'
                         : 'bg-gradient-to-r from-[#c5a059] to-[#99732e] text-black'
                     }`}
-                    title={t(
-                      'Esporta questa build in PDF mantenendo il tema attivo',
-                      'Export this build as PDF keeping active theme'
-                    )}
+                    title={tr('app.exportBuildPdfTitle')}
                   >
                     <Printer className="w-3.5 h-3.5" />
-                    <span>{t('Esporta Build in PDF', 'Export Build PDF')}</span>
+                    <span>{tr('app.exportBuildPdf')}</span>
                   </button>
 
                   <button
@@ -597,7 +590,7 @@ export const BuildImportPrototype: React.FC<{ onNavigateHome: () => void; isLigh
                     }`}
                   >
                     {copiedLink ? <Check className={`w-3.5 h-3.5 ${emeraldText}`} /> : <Share2 className={`w-3.5 h-3.5 ${cyanText}`} />}
-                    <span>{copiedLink ? t('Link Copiato!', 'Link Copied!') : t('Condividi Link', 'Share Link')}</span>
+                    <span>{copiedLink ? tr('importer.copyLinkCopied') : tr('importer.copyLink')}</span>
                   </button>
 
                   <button
@@ -609,10 +602,20 @@ export const BuildImportPrototype: React.FC<{ onNavigateHome: () => void; isLigh
                     }`}
                   >
                     <Database className="w-3.5 h-3.5" />
-                    <span>{savedSuccess ? t('Salvato su DB!', 'Saved to DB!') : t('Salva nel Database', 'Save to Database')}</span>
+                    <span>{savedSuccess ? tr('importer.savedToDb') : tr('importer.saveToDb')}</span>
                   </button>
                 </div>
               </div>
+
+              {(parsedBuild.sourceType === 'youtube' || isYouTubeUrl(parsedBuild.sourceUrl)) && (
+                <VideoReferenceCard
+                  variant="banner"
+                  videoUrl={parsedBuild.sourceUrl}
+                  title={`${parsedBuild.warframeName} — ${parsedBuild.subtitle}`}
+                  author={parsedBuild.author}
+                  isLightTheme={isLightTheme}
+                />
+              )}
 
               {/* Quick Metrics Bar */}
               <div
@@ -622,7 +625,7 @@ export const BuildImportPrototype: React.FC<{ onNavigateHome: () => void; isLigh
               >
                 <div className={`p-2.5 rounded-lg border ${isLightTheme ? 'bg-slate-50 border-slate-200' : 'bg-black/50 border-white/10'}`}>
                   <span className={`text-[10px] uppercase font-chakra block ${isLightTheme ? 'text-slate-600' : 'text-slate-400'}`}>
-                    {t('Forma Necessari', 'Forma Needed')}
+                    {tr('importer.formaNeeded')}
                   </span>
                   <span className={`font-mono font-bold text-sm flex items-center gap-1.5 mt-0.5 ${isLightTheme ? 'text-slate-900' : 'text-white'}`}>
                     <img
@@ -636,7 +639,7 @@ export const BuildImportPrototype: React.FC<{ onNavigateHome: () => void; isLigh
                 </div>
                 <div className={`p-2.5 rounded-lg border ${isLightTheme ? 'bg-slate-50 border-slate-200' : 'bg-black/50 border-white/10'}`}>
                   <span className={`text-[10px] uppercase font-chakra block ${isLightTheme ? 'text-slate-600' : 'text-slate-400'}`}>
-                    {t('Capacità Reattore', 'Reactor Capacity')}
+                    {tr('importer.reactorCap')}
                   </span>
                   <span className={`font-mono font-bold text-sm flex items-center gap-1.5 mt-0.5 ${emeraldText}`}>
                     <img
@@ -650,25 +653,25 @@ export const BuildImportPrototype: React.FC<{ onNavigateHome: () => void; isLigh
                 </div>
                 <div className={`p-2.5 rounded-lg border ${isLightTheme ? 'bg-slate-50 border-slate-200' : 'bg-black/50 border-white/10'}`}>
                   <span className={`text-[10px] uppercase font-chakra block ${isLightTheme ? 'text-slate-600' : 'text-slate-400'}`}>
-                    {t('Durata Abilità', 'Duration')}
+                    {tr('importer.duration')}
                   </span>
                   <span className={`font-mono font-bold text-sm ${cyanSubText}`}>{parsedBuild.stats.duration}%</span>
                 </div>
                 <div className={`p-2.5 rounded-lg border ${isLightTheme ? 'bg-slate-50 border-slate-200' : 'bg-black/50 border-white/10'}`}>
                   <span className={`text-[10px] uppercase font-chakra block ${isLightTheme ? 'text-slate-600' : 'text-slate-400'}`}>
-                    {t('Efficienza', 'Efficiency')}
+                    {tr('importer.efficiency')}
                   </span>
                   <span className={`font-mono font-bold text-sm ${cyanSubText}`}>{parsedBuild.stats.efficiency}%</span>
                 </div>
                 <div className={`p-2.5 rounded-lg border ${isLightTheme ? 'bg-slate-50 border-slate-200' : 'bg-black/50 border-white/10'}`}>
                   <span className={`text-[10px] uppercase font-chakra block ${isLightTheme ? 'text-slate-600' : 'text-slate-400'}`}>
-                    {t('Portata', 'Range')}
+                    {tr('importer.range')}
                   </span>
                   <span className={`font-mono font-bold text-sm ${cyanSubText}`}>{parsedBuild.stats.range}%</span>
                 </div>
                 <div className={`p-2.5 rounded-lg border ${isLightTheme ? 'bg-slate-50 border-slate-200' : 'bg-black/50 border-white/10'}`}>
                   <span className={`text-[10px] uppercase font-chakra block ${isLightTheme ? 'text-slate-600' : 'text-slate-400'}`}>
-                    {t('Costo Platini Stimato', 'Estimated Plat Cost')}
+                    {tr('importer.estPlatCost')}
                   </span>
                   <span className={`font-mono font-bold text-xs ${goldText}`}>{parsedBuild.marketCostEstimate}</span>
                 </div>
@@ -685,7 +688,7 @@ export const BuildImportPrototype: React.FC<{ onNavigateHome: () => void; isLigh
                 <Zap className={`w-4 h-4 shrink-0 mt-0.5 ${cyanText}`} />
                 <div>
                   <strong className={`font-chakra uppercase tracking-wider block mb-0.5 ${cyanSubText}`}>
-                    {t('Perché & Come Funziona (Sinergia Estratta):', 'Why & How It Works (Extracted Synergy):')}
+                    {tr('importer.synergyHeading')}
                   </strong>
                   <span>{parsedBuild.synergyNote}</span>
                 </div>
@@ -695,21 +698,21 @@ export const BuildImportPrototype: React.FC<{ onNavigateHome: () => void; isLigh
             {/* Slots 1: Aura & Exilus */}
             <div className="space-y-3 break-inside-avoid">
               <div className={`flex items-center justify-between text-xs font-chakra font-bold uppercase tracking-wider ${isLightTheme ? 'text-slate-800' : 'text-slate-300'}`}>
-                <span>{t('Alloggiamenti Speciali (Aura & Exilus)', 'Special Slots (Aura & Exilus)')}</span>
+                <span>{tr('importer.specialSlots')}</span>
                 <span className={`text-[11px] ${goldSubText}`}>
-                  {t('Visualizzazione 1:1 Warframe UI', '1:1 Warframe UI Render')}
+                  {tr('importer.uiRenderLabel')}
                 </span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 print-grid-2 gap-4 max-w-xl">
                 <div>
                   <span className={`text-[10px] font-chakra font-bold uppercase block mb-1 ${goldText}`}>
-                    Aura ({parsedBuild.aura.drain} {t('Capacità', 'Capacity')})
+                    Aura ({parsedBuild.aura.drain} {tr('importer.capacityWord')})
                   </span>
                   <WarframeModCard mod={parsedBuild.aura} isPolarityMatched={true} />
                 </div>
                 <div>
                   <span className={`text-[10px] font-chakra font-bold uppercase block mb-1 ${cyanText}`}>
-                    Exilus ({parsedBuild.exilus.drain} {t('Drenaggio', 'Drain')})
+                    Exilus ({parsedBuild.exilus.drain} {tr('importer.drainWord')})
                   </span>
                   <WarframeModCard mod={parsedBuild.exilus} isPolarityMatched={false} />
                 </div>
@@ -719,9 +722,9 @@ export const BuildImportPrototype: React.FC<{ onNavigateHome: () => void; isLigh
             {/* Slots 2: The 8 Main Mods */}
             <div className="space-y-3 break-inside-avoid">
               <div className={`flex items-center justify-between text-xs font-chakra font-bold uppercase tracking-wider ${isLightTheme ? 'text-slate-800' : 'text-slate-300'}`}>
-                <span>{t('8 Alloggiamenti Principali Parsati', '8 Parsed Core Slots')}</span>
+                <span>{tr('importer.coreSlotsTitle')}</span>
                 <span className={`text-[11px] font-mono ${emeraldText}`}>
-                  {t('8 / 8 Slot Validi', '8 / 8 Valid Slots')}
+                  {tr('importer.validSlotsBadge')}
                 </span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 print-grid-4 gap-4">

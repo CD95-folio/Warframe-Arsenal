@@ -1,6 +1,8 @@
 import React, { useState, useRef } from 'react';
 import { ModItem, ModPolarity, ModRarity } from '../data/warframeData';
 import { useLanguage, type AppLang } from '../i18n/LanguageContext';
+import { useItemInspector } from '../i18n/ItemInspectorContext';
+import { Info } from 'lucide-react';
 
 interface WarframeModCardProps {
   mod: ModItem;
@@ -223,11 +225,27 @@ export const WarframeModCard: React.FC<WarframeModCardProps> = ({
   className = '',
   onClick,
 }) => {
-  const { lang, t } = useLanguage();
+  const { lang, t, tr } = useLanguage();
+  const { openItemInspector } = useItemInspector();
   const [isHovered, setIsHovered] = useState(false);
   const [mousePos, setMousePos] = useState({ x: 50, y: 50 });
   const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0 });
   const cardRef = useRef<HTMLDivElement>(null);
+
+  const handleCardClick = () => {
+    if (onClick) {
+      onClick();
+    } else {
+      openItemInspector({ kind: 'mod', mod });
+    }
+  };
+
+  const handleCardKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      handleCardClick();
+    }
+  };
 
   const theme = getRarityTheme(mod.rarity, mod.isAugment);
   const uniqueGradId = `grad-${mod.id}-${size}`;
@@ -273,11 +291,15 @@ export const WarframeModCard: React.FC<WarframeModCardProps> = ({
     >
       <div
         ref={cardRef}
+        role="button"
+        tabIndex={0}
+        aria-label={`${mod.name} — ${tr('grid.clickForDetails')}`}
         onMouseEnter={() => setIsHovered(true)}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        onClick={onClick}
-        className={`warframe-mod-card relative w-full transition-transform duration-200 cursor-pointer overflow-visible flex flex-col justify-between shadow-2xl bg-[#07090e] ${
+        onClick={handleCardClick}
+        onKeyDown={handleCardKeyDown}
+        className={`warframe-mod-card group relative w-full transition-transform duration-200 cursor-pointer overflow-visible flex flex-col justify-between shadow-2xl bg-[#07090e] focus:outline-none focus:ring-2 focus:ring-[#00e5ff] ${
           size === 'full' ? 'aspect-[1/1.55] min-h-[350px]' : 'aspect-[1/1.55] min-h-[290px] warframe-mod-card-compact'
         }`}
         style={{
@@ -454,6 +476,14 @@ export const WarframeModCard: React.FC<WarframeModCardProps> = ({
                 title={t(`Rango ${mod.rank}/${mod.maxRank}`, `Rank ${mod.rank}/${mod.maxRank}`)}
               />
             ))}
+          </div>
+
+          {/* Discreet Hover Affordance Badge for Item Inspector (hidden in PDF) */}
+          <div className="no-print absolute bottom-2 right-2 z-30 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity pointer-events-none">
+            <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-black/90 border border-[#00e5ff]/60 text-[#00e5ff] text-[9px] font-chakra font-bold uppercase shadow-md">
+              <Info className="w-2.5 h-2.5" />
+              {tr('mod.clickHint')}
+            </span>
           </div>
         </div>
       </div>

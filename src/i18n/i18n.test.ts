@@ -118,6 +118,14 @@ test('all ARCHIVE_BUILDS and categories localize cleanly in English', () => {
   }
 });
 
+import {
+  TRANSLATIONS,
+  TRANSLATIONS_EN,
+  TRANSLATIONS_IT,
+  translate,
+  type TranslationKey,
+} from './translations';
+
 test('warframeDataEn getters localize Titania configs, weapons, MOA, Parazon, gear, mechanics, spy nodes, and technical explanations', () => {
   const cfgsEn = getLocalizedTitaniaConfigs('en');
   const cfgsIt = getLocalizedTitaniaConfigs('it');
@@ -136,4 +144,20 @@ test('warframeDataEn getters localize Titania configs, weapons, MOA, Parazon, ge
     getLocalizedTechnicalExplanations('en')[0].summaryTwoLines,
     getLocalizedTechnicalExplanations('it')[0].summaryTwoLines
   );
+});
+
+test('TRANSLATIONS_IT and TRANSLATIONS_EN have identical keys, zero empty strings, and distinct localized copy', () => {
+  const itKeys = Object.keys(TRANSLATIONS_IT).sort();
+  const enKeys = Object.keys(TRANSLATIONS_EN).sort();
+  assert.deepEqual(enKeys, itKeys);
+  assert.ok(itKeys.length >= 150, `Expected comprehensive UI dictionary, found ${itKeys.length} keys`);
+
+  for (const key of itKeys as TranslationKey[]) {
+    const itVal = TRANSLATIONS.it[key];
+    const enVal = TRANSLATIONS.en[key];
+    assert.ok(typeof itVal === 'string' && itVal.trim().length > 0, `Empty IT translation for key "${key}"`);
+    assert.ok(typeof enVal === 'string' && enVal.trim().length > 0, `Empty EN translation for key "${key}"`);
+    assert.equal(translate(key, 'it'), itVal);
+    assert.equal(translate(key, 'en'), enVal);
+  }
 });

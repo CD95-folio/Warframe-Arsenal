@@ -14,9 +14,12 @@ import { PrivacyPolicyPage } from './components/PrivacyPolicyPage';
 import { Sparkles, ArrowLeft, Printer } from 'lucide-react';
 import { TitaniaPrintCarousel } from './components/TitaniaPrintCarousel';
 import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
+import { ItemInspectorProvider } from './i18n/ItemInspectorContext';
+import { ItemInspectorModal } from './components/ItemInspectorModal';
+import { VideoReferenceCard } from './components/VideoReferenceCard';
 
 const AppShell: React.FC = () => {
-  const { t } = useLanguage();
+  const { tr } = useLanguage();
   const [currentView, setCurrentView] = useState<AppView>('home');
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     if (typeof window !== 'undefined') {
@@ -166,12 +169,12 @@ const AppShell: React.FC = () => {
                   }`}
                 >
                   <ArrowLeft className={`w-3.5 h-3.5 ${isLight ? 'text-amber-700' : 'text-[#c5a059]'}`} />
-                  <span>{t('Torna al Catalogo Build', 'Back to Build Catalog')}</span>
+                  <span>{tr('app.backToCatalog')}</span>
                 </button>
 
                 <div className="flex items-center space-x-3">
                   <div className={`hidden sm:flex items-center space-x-1.5 text-xs font-mono ${isLight ? 'text-slate-700' : 'text-slate-400'}`}>
-                    <span>{t('Scheda Tecnica:', 'Technical Sheet:')}</span>
+                    <span>{tr('app.technicalSheet')}</span>
                     <span className={`font-bold ${isLight ? 'text-amber-800' : 'text-[#ffd54f]'}`}>
                       Titania Prime 1-Forma
                     </span>
@@ -185,13 +188,10 @@ const AppShell: React.FC = () => {
                         ? 'bg-gradient-to-r from-[#b48324] to-[#8d6928] hover:from-[#c5a059] hover:to-[#99732e] text-white shadow-amber-900/15'
                         : 'bg-gradient-to-r from-[#c5a059] to-[#99732e] hover:from-[#e6c175] hover:to-[#b0883b] text-black shadow-[0_0_12px_rgba(197,160,89,0.35)]'
                     }`}
-                    title={t(
-                      'Esporta questa build in PDF con layout compatto A4 (mantiene il tema attuale)',
-                      'Export this build as a compact A4 PDF carousel (keeps active theme)'
-                    )}
+                    title={tr('app.exportBuildPdfTitle')}
                   >
                     <Printer className="w-4 h-4" />
-                    <span>{t('Esporta Build in PDF', 'Export Build PDF')}</span>
+                    <span>{tr('app.exportBuildPdf')}</span>
                   </button>
                 </div>
               </div>
@@ -205,64 +205,38 @@ const AppShell: React.FC = () => {
                 }`}
               >
                 <div className="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
-                <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 relative z-10">
-                  <div>
-                    <div className={`flex flex-wrap items-center gap-2 text-xs font-chakra font-bold uppercase tracking-widest mb-1 ${isLight ? 'text-amber-800' : 'text-[#c5a059]'}`}>
-                      <span>
-                        {t(
-                          'Protocollo Dati Verificati • Aggiornato a Novembre 2026',
-                          'Verified Data Protocol • Updated November 2026'
-                        )}
-                      </span>
+                <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative z-10">
+                  <div className="min-w-0">
+                    <div className={`flex flex-wrap items-center gap-2 text-xs font-chakra font-bold uppercase tracking-widest mb-1.5 ${isLight ? 'text-amber-800' : 'text-[#c5a059]'}`}>
+                      <span>{tr('app.heroProtocol')}</span>
                       <span>•</span>
                       <span className={isLight ? 'text-sky-800 font-extrabold' : 'text-[#00e5ff]'}>
                         Speedrun &amp; Platinum Vault Farm
                       </span>
                     </div>
                     <h1
-                      className={`font-chakra text-3xl md:text-4xl font-extrabold uppercase tracking-wider ${
+                      className={`font-chakra text-3xl md:text-4xl font-extrabold uppercase tracking-wider leading-tight ${
                         isLight ? 'text-slate-900' : 'text-white'
                       }`}
                     >
-                      {t(
-                        'Warframe: Guida Tecnica Spionaggi Vietati',
-                        'Warframe: Forbidden Spy Technical Guide'
-                      )}
+                      {tr('app.heroTitle')}
                     </h1>
                     <p
-                      className={`text-sm mt-1.5 max-w-3xl leading-relaxed ${
+                      className={`text-sm mt-2 max-w-3xl leading-relaxed ${
                         isLight ? 'text-slate-700' : 'text-[#94a3b8]'
                       }`}
                     >
-                      {t(
-                        "Scheda tecnica completa basata sulla strategia di teletrasporto con attacco pesante (Rift Strike + Set Amar) e decifrazione automatica con compagno MOA Oloro. Documento strutturato ad alta fedeltà con visualizzazione grafica originale Arsenal di Warframe, ottimizzato per consultazione a schermo intero e stampa PDF A4.",
-                        'Complete technical dossier built around Heavy Attack glass-blink teleportation (Rift Strike + Amar Set) and 100% auto-hacking via your Oloro MOA companion. Engineered with authentic Warframe Arsenal cards for widescreen reading and 4-page A4 PDF export.'
-                      )}
+                      {tr('app.heroDesc')}
                     </p>
                   </div>
 
-                  <div
-                    className={`flex flex-col items-end text-xs font-mono border p-3 rounded-xl min-w-[200px] ${
-                      isLight ? 'bg-slate-50 border-slate-300 shadow-sm' : 'bg-black/60 border-white/10'
-                    }`}
-                  >
-                    <span className={`text-[10px] uppercase font-bold ${isLight ? 'text-slate-600' : 'text-[#64748b]'}`}>
-                      {t('Riferimento Video Ufficiale:', 'Official Video Reference:')}
-                    </span>
-                    <a
-                      href="https://www.youtube.com/watch?v=cB1pb-rg-Iw"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`font-bold text-xs mt-0.5 truncate max-w-[220px] hover:underline ${
-                        isLight ? 'text-sky-800 hover:text-sky-950' : 'text-[#00e5ff]'
-                      }`}
-                    >
-                      youtube.com/watch?v=cB1pb-rg-Iw
-                    </a>
-                    <span className={`text-[10px] mt-1 font-bold ${isLight ? 'text-emerald-800' : 'text-[#00ff88]'}`}>
-                      IllusionBoi: The Forbidden Spy Farm
-                    </span>
-                  </div>
+                  <VideoReferenceCard
+                    variant="hero"
+                    videoUrl="https://www.youtube.com/watch?v=cB1pb-rg-Iw"
+                    title="The Forbidden Spy Farm"
+                    author="IllusionBoi"
+                    isLightTheme={isLight}
+                  />
                 </div>
               </section>
 
@@ -277,10 +251,7 @@ const AppShell: React.FC = () => {
                 <div className="flex items-center space-x-2.5">
                   <Sparkles className={`w-4 h-4 shrink-0 ${isLight ? 'text-sky-700' : 'text-[#00e5ff]'}`} />
                   <span className={isLight ? 'text-slate-800 font-medium' : 'text-slate-300'}>
-                    {t(
-                      "Vuoi testare l'importazione automatica di un link o video con l'AI nel formato Warframe Arsenal?",
-                      'Want to test importing any guide URL or video with AI into the Warframe Arsenal layout?'
-                    )}
+                    {tr('app.aiBannerPrompt')}
                   </span>
                 </div>
                 <button
@@ -291,7 +262,7 @@ const AppShell: React.FC = () => {
                       : 'bg-gradient-to-r from-[#00e5ff] to-[#0099cc] text-black hover:opacity-90'
                   }`}
                 >
-                  {t('Apri Prototipo Importer →', 'Open AI Importer →')}
+                  {tr('app.aiBannerBtn')}
                 </button>
               </div>
 
@@ -301,7 +272,7 @@ const AppShell: React.FC = () => {
                   isLight ? 'text-cyan-900 font-extrabold' : 'text-[#00e5ff]'
                 }`}>
                   <span className={`w-2.5 h-2.5 rounded-full ${isLight ? 'bg-cyan-700' : 'bg-[#00e5ff]'}`} />
-                  <span>{t('Sezione 1 • Scheda Tecnica Warframe', 'Section 1 • Warframe Technical Sheet')}</span>
+                  <span>{tr('app.sec1Title')}</span>
                 </div>
                 <WarframeModGrid />
               </section>
@@ -312,7 +283,7 @@ const AppShell: React.FC = () => {
                   isLight ? 'text-amber-900 font-extrabold' : 'text-[#f97316]'
                 }`}>
                   <span className={`w-2.5 h-2.5 rounded-full ${isLight ? 'bg-amber-700' : 'bg-[#f97316]'}`} />
-                  <span>{t('Sezione 2 • Scheda Tecnica Arma da Mischia (Teletrasporto)', 'Section 2 • Melee Weapon Technical Sheet (Teleport)')}</span>
+                  <span>{tr('app.sec2Title')}</span>
                 </div>
                 <WeaponModGrid />
               </section>
@@ -323,7 +294,7 @@ const AppShell: React.FC = () => {
                   isLight ? 'text-emerald-900 font-extrabold' : 'text-[#10b981]'
                 }`}>
                   <span className={`w-2.5 h-2.5 rounded-full ${isLight ? 'bg-emerald-700' : 'bg-[#10b981]'}`} />
-                  <span>{t('Sezione 3 • Scheda Tecnica Compagno (Auto-Hacker 100%)', 'Section 3 • Companion Technical Sheet (100% Auto-Hack)')}</span>
+                  <span>{tr('app.sec3Title')}</span>
                 </div>
                 <CompanionModGrid />
               </section>
@@ -334,7 +305,7 @@ const AppShell: React.FC = () => {
                   isLight ? 'text-indigo-900 font-extrabold' : 'text-[#818cf8]'
                 }`}>
                   <span className={`w-2.5 h-2.5 rounded-full ${isLight ? 'bg-indigo-700' : 'bg-[#818cf8]'}`} />
-                  <span>{t('Sezione 4 • Scheda Parazon & Strumenti di Supporto', 'Section 4 • Parazon Loadout & Support Gear')}</span>
+                  <span>{tr('app.sec4Title')}</span>
                 </div>
                 <ParazonAndGear />
               </section>
@@ -372,6 +343,7 @@ const AppShell: React.FC = () => {
           <PrivacyPolicyPage onNavigateHome={() => handleNavigate('home')} isLightTheme={isLight} />
         )}
       </main>
+      <ItemInspectorModal isLightTheme={isLight} />
     </div>
   );
 };
@@ -379,7 +351,9 @@ const AppShell: React.FC = () => {
 export default function App() {
   return (
     <LanguageProvider>
-      <AppShell />
+      <ItemInspectorProvider>
+        <AppShell />
+      </ItemInspectorProvider>
     </LanguageProvider>
   );
 }

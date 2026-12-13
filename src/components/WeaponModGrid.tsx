@@ -4,12 +4,14 @@ import {
   CDN_ITEM_ICONS,
 } from '../data/warframeData';
 import { useLanguage } from '../i18n/LanguageContext';
+import { useItemInspector } from '../i18n/ItemInspectorContext';
 import { getLocalizedWeaponMods } from '../i18n/warframeDataEn';
 import { WarframeModCard } from './WarframeModCard';
-import { Crosshair, Swords, Zap, Timer, Sparkles, ShieldAlert, Layers } from 'lucide-react';
+import { Crosshair, Swords, Zap, Timer, Sparkles, ShieldAlert, Layers, Info } from 'lucide-react';
 
 export const WeaponModGrid: React.FC = () => {
-  const { lang, t } = useLanguage();
+  const { lang, t, tr } = useLanguage();
+  const { openItemInspector } = useItemInspector();
   const { stance, videoMods, optionalUpgrades } = getLocalizedWeaponMods(lang);
   return (
     <div className="bg-[#070b12] border border-[#1e293b] rounded-xl p-4 md:p-6 shadow-2xl relative overflow-visible">
@@ -17,20 +19,29 @@ export const WeaponModGrid: React.FC = () => {
 
       {/* Top Header: Weapon Identity & Exact Video Stats (0 FORMA, 7/40 CAPACITY!) */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between pb-4 mb-5 border-b border-white/10 gap-4">
-        <div className="flex items-center space-x-3.5">
-          <div className="w-12 h-12 md:w-14 md:h-14 rounded-lg bg-gradient-to-br from-[#1f1612] to-[#0a0806] border-2 border-[#d78c58] flex items-center justify-center overflow-hidden p-1 shadow-lg shrink-0">
+        <button
+          type="button"
+          onClick={() => openItemInspector({ kind: 'equipment', id: 'twin-basolk' })}
+          className="flex items-center space-x-3.5 text-left group cursor-pointer focus:outline-none"
+          title={tr('grid.clickForDetails')}
+        >
+          <div className="w-12 h-12 md:w-14 md:h-14 rounded-lg bg-gradient-to-br from-[#1f1612] to-[#0a0806] border-2 border-[#d78c58] group-hover:border-[#ffd54f] flex items-center justify-center overflow-hidden p-1 shadow-lg shrink-0 transition-colors">
             <img
               src={`${CDN_BASE}/TwinBasolk.png`}
               alt="Twin Basolk"
-              className="w-full h-full object-contain filter drop-shadow-[0_2px_8px_rgba(215,140,88,0.6)]"
+              className="w-full h-full object-contain filter drop-shadow-[0_2px_8px_rgba(215,140,88,0.6)] group-hover:scale-105 transition-transform"
               referrerPolicy="no-referrer"
             />
           </div>
 
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h3 className="font-chakra text-xl md:text-2xl font-bold tracking-wider text-white uppercase flex items-center">
-                UPGRADES / TWIN BASOLK [30]
+              <h3 className="font-chakra text-xl md:text-2xl font-bold tracking-wider text-white group-hover:text-[#ffd54f] uppercase flex items-center gap-2 transition-colors">
+                <span>UPGRADES / TWIN BASOLK [30]</span>
+                <span className="no-print inline-flex items-center gap-1 text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-orange-500/15 text-[#fb923c] border border-orange-400/40 group-hover:bg-orange-400/25">
+                  <Info className="w-3 h-3" />
+                  <span>{tr('mod.clickHint')}</span>
+                </span>
               </h3>
               {/* 0 Forma Badge matching image_614d23a4.png */}
               <div
@@ -46,15 +57,15 @@ export const WeaponModGrid: React.FC = () => {
                 <span>0 FORMA</span>
               </div>
               <span className="text-xs font-semibold px-2 py-0.5 rounded bg-[#f97316]/20 text-[#fb923c] border border-[#f97316]/40">
-                {t('TELETRASPORTO RAYCAST', 'RAYCAST TELEPORT')}
+                {tr('weapon.raycastTeleport')}
               </span>
             </div>
 
             <p className="text-xs text-slate-400 mt-1 flex flex-wrap items-center gap-2">
-              <span>{t('Doppie Asce Grineer', 'Grineer Dual Axes')}</span>
+              <span>{tr('weapon.dualAxes')}</span>
               <span>•</span>
               <span className="text-[#00ff88] font-semibold flex items-center">
-                {t('Solo 4 Mod nel Video Originale', 'Only 4 Mods in Original Video')}
+                {tr('weapon.only4Mods')}
               </span>
               <span>•</span>
               <span className="text-[#ffd54f] font-semibold">
@@ -62,13 +73,13 @@ export const WeaponModGrid: React.FC = () => {
               </span>
             </p>
           </div>
-        </div>
+        </button>
 
         {/* Capacity Bar: Exactly 7/40 matching image_614d23a4.png */}
         <div className="flex flex-col justify-end bg-[#0a0f18] border border-white/10 rounded-lg p-3 min-w-[240px]">
           <div className="flex justify-between items-center text-xs font-bold mb-1">
-            <span className="text-slate-400 uppercase tracking-wider font-mono">{t('CAPACITÀ', 'CAPACITY')}</span>
-            <span className="text-[#00ff88] font-mono text-sm">7 / 40 ({t('7 Residua', '7 Remaining')})</span>
+            <span className="text-slate-400 uppercase tracking-wider font-mono">{tr('grid.capacity')}</span>
+            <span className="text-[#00ff88] font-mono text-sm">7 / 40 (7 {tr('grid.remaining')})</span>
           </div>
           <div className="w-full bg-slate-900 h-2 rounded-full overflow-hidden border border-white/10">
             <div
@@ -77,15 +88,15 @@ export const WeaponModGrid: React.FC = () => {
             />
           </div>
           <div className="flex justify-between items-center text-[10px] text-slate-400 mt-1 gap-2">
-            <span>{t('Stance: +10 Capacità (40 totale)', 'Stance: +10 Capacity (40 total)')}</span>
+            <span>{tr('weapon.stanceCap')}</span>
             <span className="text-[#ffd54f] flex items-center gap-1">
               <img
                 src={CDN_ITEM_ICONS.orokinCatalyst}
-                alt={t('Catalizzatore Orokin', 'Orokin Catalyst')}
+                alt={tr('grid.orokinCatalyst')}
                 className="w-3.5 h-3.5 object-contain opacity-80 shrink-0"
                 referrerPolicy="no-referrer"
               />
-              {t('Nessun Catalizzatore Obbligatorio', 'No Catalyst Required')}
+              {tr('weapon.noCatalystReq')}
             </span>
           </div>
         </div>
@@ -97,13 +108,13 @@ export const WeaponModGrid: React.FC = () => {
         <div className="xl:col-span-3 bg-[#0a0f18] border border-white/10 rounded-xl p-4 flex flex-col justify-between shadow-inner">
           <div>
             <h4 className="font-chakra text-xs uppercase tracking-widest text-[#e6c175] font-bold pb-2 mb-3 border-b border-white/10 flex items-center">
-              <Crosshair className="w-4 h-4 mr-1.5 text-[#f97316]" /> {t('Parametri Teletrasporto', 'Teleport Parameters')}
+              <Crosshair className="w-4 h-4 mr-1.5 text-[#f97316]" /> {tr('weapon.teleportParams')}
             </h4>
 
             <div className="space-y-2 text-xs font-mono">
               <div className="flex justify-between items-center py-1 border-b border-white/5">
                 <span className="text-slate-400 flex items-center">
-                  <Crosshair className="w-3.5 h-3.5 mr-1.5 text-[#00ff88]" /> {t('Raggio Salto', 'Blink Range')}
+                  <Crosshair className="w-3.5 h-3.5 mr-1.5 text-[#00ff88]" /> {tr('weapon.blinkRange')}
                 </span>
                 <span className="font-bold text-[#00ff88] text-sm">
                   {t('25 Metri (Rift Strike)', '25 Meters (Rift Strike)')}
@@ -112,7 +123,7 @@ export const WeaponModGrid: React.FC = () => {
 
               <div className="flex justify-between items-center py-1 border-b border-white/5">
                 <span className="text-slate-400 flex items-center">
-                  <Timer className="w-3.5 h-3.5 mr-1.5 text-[#00e5ff]" /> {t('Velocità Carica', 'Wind Up Speed')}
+                  <Timer className="w-3.5 h-3.5 mr-1.5 text-[#00e5ff]" /> {tr('weapon.windUpSpeed')}
                 </span>
                 <span className="font-bold text-[#00e5ff]">
                   0.28s (-180% Wind Up)
@@ -121,27 +132,27 @@ export const WeaponModGrid: React.FC = () => {
 
               <div className="flex justify-between items-center py-1 border-b border-white/5">
                 <span className="text-slate-400 flex items-center">
-                  <Swords className="w-3.5 h-3.5 mr-1.5 text-rose-400" /> {t('Danno Attacco Pesante', 'Heavy Attack Damage')}
+                  <Swords className="w-3.5 h-3.5 mr-1.5 text-rose-400" /> {tr('weapon.heavyDmg')}
                 </span>
                 <span className="font-bold text-white">~4.500 (Killing Blow)</span>
               </div>
 
               <div className="flex justify-between items-center py-1 border-b border-white/5">
-                <span className="text-slate-400">{t('Trapasso Vetro / Grata', 'Glass / Grate Bypass')}</span>
+                <span className="text-slate-400">{tr('weapon.glassBypass')}</span>
                 <span className="font-bold text-[#00ff88]">100% Raycast Line</span>
               </div>
 
               <div className="flex justify-between items-center py-1">
                 <span className="text-slate-400 flex items-center">
-                  <ShieldAlert className="w-3.5 h-3.5 mr-1.5 text-cyan-400" /> {t('Allarme Laser', 'Laser Alarms')}
+                  <ShieldAlert className="w-3.5 h-3.5 mr-1.5 text-cyan-400" /> {tr('weapon.laserAlarms')}
                 </span>
-                <span className="font-bold text-white">{t('Bypass Totale', 'Full Bypass')}</span>
+                <span className="font-bold text-white">{tr('weapon.fullBypass')}</span>
               </div>
             </div>
           </div>
 
           <div className="mt-4 p-2.5 bg-black/60 border border-[#d78c58]/30 rounded-lg text-[11px] leading-relaxed">
-            <span className="text-[#e6c175] font-bold block mb-1">{t('Perché Bastano 4 Mod:', 'Why 4 Mods Suffice:')}</span>
+            <span className="text-[#e6c175] font-bold block mb-1">{tr('weapon.why4Mods')}</span>
             <p className="text-slate-300 font-sans">
               {t(
                 'Nel video non serve una build ad alto costo: bastano Rift Strike per il teletrasporto e le mod di Velocità Attacco Pesante (Amalgam Organ Shatter, Killing Blow, Melee Elementalist) per rendere il salto immediato in 0.28s senza allarmi.',
@@ -156,7 +167,7 @@ export const WeaponModGrid: React.FC = () => {
           {/* Stance Slot (Aligned in 4-column grid for identical dimensions) */}
           <div className="pb-3 border-b border-white/10 overflow-visible">
             <div className="text-xs font-bold uppercase tracking-wider text-slate-300 mb-2 px-1 flex items-center justify-between">
-              <span>{t('SLOT STANCE (+10 CAPACITÀ)', 'STANCE SLOT (+10 CAPACITY)')}</span>
+              <span>{tr('weapon.stanceSlot')}</span>
               <span className="text-[11px] text-[#00ff88]">Zenurik (=) Match</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 print-grid-4 gap-4 overflow-visible">
@@ -167,8 +178,8 @@ export const WeaponModGrid: React.FC = () => {
           {/* 4 Core Video Mods Grid (All 4 cards side by side in full vertical view) */}
           <div className="overflow-visible">
             <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-300 mb-3 px-1">
-              <span>{t('LE 4 MOD ORIGINALI DEL VIDEO (CONFIG A - 0 FORMA)', 'THE 4 CORE VIDEO MODS (CONFIG A - 0 FORMA)')}</span>
-              <span className="text-[11px] text-[#fb923c] font-mono">{t('Esattamente come nello screenshot del video', 'Exact video loadout snapshot')}</span>
+              <span>{tr('weapon.core4Mods')}</span>
+              <span className="text-[11px] text-[#fb923c] font-mono">{tr('weapon.exactVideoSnapshot')}</span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 print-grid-4 gap-4 overflow-visible">
@@ -194,17 +205,17 @@ export const WeaponModGrid: React.FC = () => {
           <div className="flex items-center space-x-2">
             <Layers className="w-5 h-5 text-[#f97316]" />
             <h4 className="font-chakra text-base md:text-lg font-bold text-white uppercase tracking-wider">
-              {t('Potenziamenti Opzionali Avanzati (Set Amar 3/3 & Slot Aggiuntivi)', 'Optional Advanced Upgrades (Amar Set 3/3 & Extra Slots)')}
+              {tr('weapon.optionalUpgrades')}
             </h4>
           </div>
           <span className="text-xs text-slate-300 font-mono bg-black/60 border border-white/10 px-2.5 py-0.5 rounded-full self-start sm:self-auto flex items-center gap-1.5">
             <img
               src={CDN_ITEM_ICONS.orokinCatalyst}
-              alt={t('Catalizzatore Orokin', 'Orokin Catalyst')}
+              alt={tr('grid.orokinCatalyst')}
               className="w-3.5 h-3.5 object-contain shrink-0"
               referrerPolicy="no-referrer"
             />
-            {t('Opzionale per chi installa un Catalizzatore Orokin (8 slot)', 'Optional if installing an Orokin Catalyst (8 slots)')}
+            {tr('weapon.optionalCatalystNote')}
           </span>
         </div>
 

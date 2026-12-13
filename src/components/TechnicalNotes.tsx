@@ -10,7 +10,7 @@ interface TechnicalNotesProps {
 }
 
 export const TechnicalNotes: React.FC<TechnicalNotesProps> = ({ onNavigate, isLightTheme }) => {
-  const { lang, t } = useLanguage();
+  const { lang, t, tr } = useLanguage();
   const explanations = getLocalizedTechnicalExplanations(lang);
   return (
     <footer id="note-tecniche" className="space-y-6 pt-6 border-t-2 border-[#c5a059]/40">
@@ -25,14 +25,14 @@ export const TechnicalNotes: React.FC<TechnicalNotesProps> = ({ onNavigate, isLi
               isLightTheme ? 'text-cyan-900 font-extrabold' : 'text-[#00e5ff]'
             }`}
           >
-            {t('Sintesi Esecutiva Finale', 'Final Executive Summary')}
+            {tr('notes.kicker')}
           </span>
           <h2
             className={`font-chakra text-2xl font-bold uppercase tracking-wider ${
               isLightTheme ? 'text-slate-900' : 'text-white'
             }`}
           >
-            {t('Note Tecniche & Spiegazioni Operative', 'Technical Notes & Operational Briefs')}
+            {tr('notes.title')}
           </h2>
         </div>
       </div>
@@ -82,7 +82,7 @@ export const TechnicalNotes: React.FC<TechnicalNotesProps> = ({ onNavigate, isLi
           }`}
         >
           <Wrench className={`w-4 h-4 ${isLightTheme ? 'text-cyan-800' : 'text-[#00e5ff]'}`} />
-          <span>{t('Guida Reperimento & Assemblaggio Rapido (Novembre 2026)', 'Quick Acquisition & Assembly Guide (November 2026)')}</span>
+          <span>{tr('notes.acqTitle')}</span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 print-grid-4 gap-3 text-xs break-inside-avoid">
@@ -147,7 +147,7 @@ export const TechnicalNotes: React.FC<TechnicalNotesProps> = ({ onNavigate, isLi
         <div className="flex items-center space-x-2">
           <AlertOctagon className={`w-4 h-4 flex-shrink-0 ${isLightTheme ? 'text-rose-700' : 'text-red-400'}`} />
           <span>
-            <strong>{t('Protocollo Anti-Fallimento:', 'Anti-Fail Protocol:')}</strong>{' '}
+            <strong>{tr('notes.antiFail')}</strong>{' '}
             {t(
               "Se durante la missione scatta un allarme in sala dati, usare IMMEDIATAMENTE il tasto rapido del Supporto Aereo Liset per congelare il timer prima di teletrasportarsi.",
               'If a vault alarm triggers mid-run, fire your Liset Air Support hotkey IMMEDIATELY to freeze the data purge countdown while teleporting in.'

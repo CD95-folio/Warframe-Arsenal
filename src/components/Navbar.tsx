@@ -37,7 +37,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onToggleTheme,
 }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { lang, setLang, t } = useLanguage();
+  const { lang, setLang, t, tr } = useLanguage();
 
   const handleFullscreen = () => {
     if (!document.fullscreenElement) {
@@ -124,7 +124,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   isLight ? 'text-slate-600' : 'text-slate-400'
                 }`}
               >
-                {t('Catalogo Build & Farm Speedrun', 'Builds & Speedrun Farm Hub')}
+                {tr('nav.brandSubtitle')}
               </p>
             </div>
           </button>
@@ -144,7 +144,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             }`}
           >
             <Home className="w-3.5 h-3.5" />
-            <span>{t('Catalogo Build', 'Build Catalog')}</span>
+            <span>{tr('nav.catalogTab')}</span>
           </button>
 
           {/* Titania Spy Guide Tab */}
@@ -161,7 +161,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             }`}
           >
             <ShieldCheck className={`w-3.5 h-3.5 ${isLight ? 'text-amber-700' : 'text-[#e6c175]'}`} />
-            <span>{t('Guida Titania Spy', 'Titania Spy Guide')}</span>
+            <span>{tr('nav.titaniaTab')}</span>
           </button>
 
           {/* Prototype Import Build Tab Button (High Contrast in both Dark & Light) */}
@@ -178,7 +178,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             }`}
           >
             <Sparkles className="w-3.5 h-3.5" />
-            <span>{t('Importa Build', 'Import Build')}</span>
+            <span>{tr('nav.importTab')}</span>
             <span
               className={`text-[9px] px-1 py-0.2 rounded border ml-0.5 font-mono ${
                 isLight
@@ -196,7 +196,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Language Switcher: IT / EN */}
           <div
             role="group"
-            aria-label={t('Selettore lingua IT/EN', 'Language selector IT/EN')}
+            aria-label={tr('nav.langSelectorAria')}
             className={`flex items-center rounded-lg border p-0.5 font-chakra font-bold text-[11px] uppercase ${
               isLight
                 ? 'bg-slate-100 border-slate-300 shadow-sm'
@@ -245,10 +245,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             }`}
             title={
               isLight
-                ? t('Passa al Tema Scuro (Void Arsenal)', 'Switch to Dark Theme (Void Arsenal)')
-                : t('Passa al Tema Chiaro (Orokin Celestial)', 'Switch to Light Theme (Orokin Celestial)')
+                ? tr('nav.switchToDark')
+                : tr('nav.switchToLight')
             }
-            aria-label={t('Cambia tema chiaro/scuro', 'Toggle light/dark theme')}
+            aria-label={tr('nav.toggleThemeAria')}
           >
             {isLight ? (
               <Moon className="w-4 h-4 text-slate-800" />
@@ -256,7 +256,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <Sun className="w-4 h-4 text-[#ffd54f]" />
             )}
             <span className="hidden lg:inline text-xs font-chakra font-bold">
-              {isLight ? t('Tema Chiaro', 'Light Theme') : t('Tema Scuro', 'Dark Theme')}
+              {isLight ? tr('nav.lightThemeLabel') : tr('nav.darkThemeLabel')}
             </span>
           </button>
 
@@ -268,8 +268,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                 ? 'bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-300'
                 : 'bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border-white/10'
             }`}
-            title={t('Schermo intero', 'Fullscreen')}
-            aria-label={t('Schermo intero', 'Fullscreen')}
+            title={tr('nav.fullscreen')}
+            aria-label={tr('nav.fullscreen')}
           >
             <Maximize2 className="w-4 h-4" />
           </button>
@@ -284,8 +284,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                 ? 'bg-slate-100 text-slate-800 border-slate-300 hover:bg-slate-200'
                 : 'bg-white/5 text-white border-white/15 hover:bg-white/10'
             }`}
-            title={t('Menu di Navigazione Rapido', 'Quick Navigation Menu')}
-            aria-label={t('Menu di Navigazione', 'Navigation Menu')}
+            title={tr('nav.quickNavTitle')}
+            aria-label={tr('nav.navMenuAria')}
           >
             {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -328,7 +328,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         isLight ? 'text-slate-900' : 'text-white'
                       }`}
                     >
-                      {t('Navigazione Piattaforma', 'Platform Navigation')}
+                      {tr('nav.drawerTitle')}
                     </span>
                   </div>
                   <button
@@ -336,7 +336,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     className={`p-1 rounded transition-colors cursor-pointer ${
                       isLight ? 'text-slate-600 hover:text-slate-900' : 'text-slate-400 hover:text-white'
                     }`}
-                    aria-label={t('Chiudi menu', 'Close menu')}
+                    aria-label={tr('nav.closeMenuAria')}
                   >
                     <X className="w-5 h-5" />
                   </button>
@@ -352,7 +352,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     <div className="flex items-center space-x-2">
                       <Languages className={`w-4 h-4 ${isLight ? 'text-amber-700' : 'text-[#ffd54f]'}`} />
                       <span className="font-chakra text-xs font-bold uppercase">
-                        {t('Lingua:', 'Language:')} {lang === 'it' ? 'Italiano' : 'English'}
+                        {tr('nav.languageLabel')} {lang === 'it' ? 'Italiano' : 'English'}
                       </span>
                     </div>
                     <div className="flex items-center space-x-1">
@@ -393,14 +393,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                     <div className="flex items-center space-x-2">
                       {isLight ? <Sun className="w-4 h-4 text-amber-700" /> : <Moon className="w-4 h-4 text-cyan-400" />}
                       <span className="font-chakra text-xs font-bold uppercase">
-                        {t('Tema:', 'Theme:')} {isLight ? t('Orokin Chiaro', 'Orokin Light') : t('Void Scuro', 'Void Dark')}
+                        {tr('nav.themeLabel')} {isLight ? tr('nav.orokinLight') : tr('nav.voidDark')}
                       </span>
                     </div>
                     <button
                       onClick={onToggleTheme}
                       className="px-2.5 py-1 rounded bg-[#c5a059] text-black font-chakra font-bold text-xs uppercase cursor-pointer"
                     >
-                      {t('Cambia', 'Switch')}
+                      {tr('nav.switchAction')}
                     </button>
                   </div>
                 </div>
@@ -408,7 +408,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 {/* SECTION: PAGINE & SEZIONI RISERVATE */}
                 <div className="space-y-1 font-chakra text-xs">
                   <span className={`text-[10px] uppercase font-bold tracking-widest block px-2 py-1 ${isLight ? 'text-amber-800' : 'text-[#e6c175]'}`}>
-                    {t('Pagine Principali', 'Main Pages')}
+                    {tr('nav.mainPagesHeading')}
                   </span>
 
                   <button
@@ -424,7 +424,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     }`}
                   >
                     <Home className={`w-4 h-4 ${isLight ? 'text-amber-700' : 'text-[#ffd54f]'}`} />
-                    <span>{t('Home / Catalogo Build & Filtri', 'Home / Build Catalog & Filters')}</span>
+                    <span>{tr('nav.drawerHome')}</span>
                   </button>
 
                   <button
@@ -440,7 +440,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     }`}
                   >
                     <ShieldCheck className={`w-4 h-4 ${isLight ? 'text-amber-700' : 'text-[#e6c175]'}`} />
-                    <span>{t('Guida Tecnica Titania Spy (Speedrun)', 'Titania Spy Technical Guide (Speedrun)')}</span>
+                    <span>{tr('nav.drawerTitania')}</span>
                   </button>
 
                   <button
@@ -457,7 +457,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   >
                     <div className="flex items-center space-x-2.5">
                       <Sparkles className={`w-4 h-4 ${isLight ? 'text-sky-700' : 'text-[#00e5ff]'}`} />
-                      <span>{t('Prototipo Importa Build (AI)', 'AI Build Importer Prototype')}</span>
+                      <span>{tr('nav.drawerImporter')}</span>
                     </div>
                     <span
                       className={`text-[9px] px-1.5 py-0.5 rounded border font-mono ${
@@ -466,7 +466,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                           : 'bg-[#00e5ff]/20 text-[#00e5ff] border-[#00e5ff]/40'
                       }`}
                     >
-                      {t('PROTOTIPO', 'PROTOTYPE')}
+                      {tr('nav.prototypeBadge')}
                     </span>
                   </button>
 
@@ -483,7 +483,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     }`}
                   >
                     <Info className={`w-4 h-4 ${isLight ? 'text-amber-700' : 'text-[#ffd54f]'}`} />
-                    <span>{t('Il Progetto, Visione & Scalabilità 2.0', 'Project, Vision & Scalability 2.0')}</span>
+                    <span>{tr('nav.drawerProject')}</span>
                   </button>
 
                   <button
@@ -499,14 +499,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                     }`}
                   >
                     <Shield className={`w-4 h-4 ${isLight ? 'text-emerald-700' : 'text-[#00ff88]'}`} />
-                    <span>{t('Informativa Privacy & Tracciamento Zero', 'Privacy Notice & Zero Tracking')}</span>
+                    <span>{tr('nav.drawerPrivacy')}</span>
                   </button>
                 </div>
 
                 {/* ANCORE DELLA GUIDA SPIONAGGI */}
                 <div className={`pt-2 border-t space-y-1 font-chakra text-xs ${isLight ? 'border-slate-200' : 'border-white/10'}`}>
                   <span className={`text-[10px] uppercase font-bold tracking-widest block px-2 py-1 ${isLight ? 'text-slate-500' : 'text-slate-400'}`}>
-                    {t('Sezioni della Guida Spionaggi', 'Spy Guide Sections')}
+                    {tr('nav.spySectionsHeading')}
                   </span>
 
                   <a
@@ -562,7 +562,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     }`}
                   >
                     <KeyRound className={`w-4 h-4 ${isLight ? 'text-indigo-700' : 'text-[#818cf8]'}`} />
-                    <span>{t('4. Parazon & Strumenti di Supporto', '4. Parazon & Support Gear')}</span>
+                    <span>{tr('nav.spySec4')}</span>
                   </a>
 
                   <a
@@ -576,7 +576,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     }`}
                   >
                     <Eye className={`w-4 h-4 ${isLight ? 'text-sky-700' : 'text-[#38bdf8]'}`} />
-                    <span>{t('5. Meccanica del Vetro & Raycast', '5. Glass Mechanics & Raycast')}</span>
+                    <span>{tr('nav.spySec5')}</span>
                   </a>
 
                   <a
@@ -590,7 +590,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     }`}
                   >
                     <Coins className={`w-4 h-4 ${isLight ? 'text-amber-700' : 'text-[#ffd54f]'}`} />
-                    <span>{t('6. Migliori Nodi & Drop Rotazioni A, B, C', '6. Best Nodes & Rotations A, B, C Drops')}</span>
+                    <span>{tr('nav.spySec6')}</span>
                   </a>
 
                   <a
@@ -604,7 +604,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     }`}
                   >
                     <FileText className={`w-4 h-4 ${isLight ? 'text-emerald-700' : 'text-emerald-400'}`} />
-                    <span>{t('7. Note Tecniche & Sintesi 2 Righe', '7. Technical Notes & 2-Line Summary')}</span>
+                    <span>{tr('nav.spySec7')}</span>
                   </a>
                 </div>
               </div>
@@ -612,7 +612,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               {/* Drawer Footer Status */}
               <div className={`pt-3 border-t text-center ${isLight ? 'border-slate-200' : 'border-white/10'}`}>
                 <span className={`text-[10px] font-mono ${isLight ? 'text-slate-600' : 'text-slate-500'}`}>
-                  {t('Warframe Arsenal • Piattaforma Build 2026', 'Warframe Arsenal • 2026 Build Platform')}
+                  {tr('nav.drawerFooter')}
                 </span>
               </div>
             </div>

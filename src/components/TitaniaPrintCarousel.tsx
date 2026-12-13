@@ -76,8 +76,17 @@ export const TitaniaPrintCarousel: React.FC<TitaniaPrintCarouselProps> = ({
           >
             WARFRAME ARSENAL • TITANIA PRIME [30] — THE FORBIDDEN SPY FARM
           </div>
-          <div className={`text-[8.5px] font-mono mt-0.5 ${mutedText}`}>
-            {sectionLabel} • {t('Build Verificata 1-Forma (IllusionBoi Reference)', 'Verified 1-Forma Build (IllusionBoi Reference)')}
+          <div className={`text-[8.5px] font-mono mt-0.5 flex items-center gap-1.5 flex-wrap ${mutedText}`}>
+            <span>
+              {sectionLabel} • {t('Build Verificata 1-Forma (IllusionBoi Reference)', 'Verified 1-Forma Build (IllusionBoi Reference)')}
+            </span>
+            <span>•</span>
+            <a
+              href="https://www.youtube.com/watch?v=cB1pb-rg-Iw"
+              className="inline-flex items-center gap-1 font-bold text-red-500 no-underline"
+            >
+              <span>▶ YouTube: youtube.com/watch?v=cB1pb-rg-Iw</span>
+            </a>
           </div>
         </div>
       </div>
